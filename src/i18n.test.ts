@@ -18,7 +18,7 @@ describe('i18n', () => {
   it('no string is empty or left in English by accident', () => {
     for (const l of LANGS) for (const [p, s] of leaves(STRINGS[l])) expect(s.trim(), `${l}${p}`).not.toBe('')
     const enMap = new Map(en)
-    const same = leaves(STRINGS.ja).filter(([p, s]) => s === enMap.get(p) && !/^[\w\s·/:.-]+$/.test(s)).map(([p]) => p)
+    const same = leaves(STRINGS.ja).filter(([p, s]) => s === enMap.get(p) && !/^[\w\s·/:.+-]+$/.test(s)).map(([p]) => p)
     expect(same).toEqual([])
   })
 })

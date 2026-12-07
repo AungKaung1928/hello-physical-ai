@@ -63,6 +63,20 @@ const en = {
     drop: 'ACT vs its nominal',
     check: 'Check: on the fitted real-servo physics (real_fit) ACT stays inside its seed spread, but with 3 steps of latency (laggy) it drops while the expert does not. What does the student lack that the teacher has?',
   },
+  ch5: {
+    nav: 'Is the policy fast enough on the device?',
+    title: 'Is the policy fast enough to run on the robot computer?',
+    intro: 'One policy step (camera image + joint state in, a chunk of actions out) was timed 1000 times per round, 5 rounds, on 1 CPU thread: PyTorch, the same network exported to ONNX and run by ONNX Runtime from Python, and the same ONNX file run from C++. The arm is controlled at 20 Hz, so each step has a 50 ms budget. The small ticks under each bar are the other rounds.',
+    statLabel: 'Statistic',
+    stat: { p50: 'p50 (median)', p99: 'p99 (1 in 100 is slower)' },
+    rt: { torch: 'PyTorch', python_ort: 'Python + ORT', cpp: 'C++ + ORT' },
+    axis: 'step time (ms)',
+    round: 'round',
+    speedup: 'PyTorch / C++ this round',
+    share: 'C++ share of the 50 ms budget',
+    parity: 'max |C++ - PyTorch| output',
+    check: 'Check: switch to p99. The C++ p99 moves between 0.66 and 2.75 ms across rounds while its p50 stays near 0.35 to 0.44 ms. Why does a laptop running other jobs make a p99 claim unsafe, and what would you change before claiming one on a Jetson?',
+  },
 }
 type Strings = typeof en
 
@@ -128,6 +142,20 @@ const ja: Strings = {
     drop: 'ACT の既定物理との差',
     check: '確認: 実機サーボに同定した物理（real_fit）では ACT はシードのばらつきの範囲内だが、3 ステップの遅延（laggy）ではエキスパートは落ちないのに ACT は落ちる。教師にあって生徒にないものは何か？',
   },
+  ch5: {
+    nav: '方策はデバイス上で十分速いか？',
+    title: '方策はロボットのコンピュータ上で動くほど速いか？',
+    intro: '方策の 1 ステップ（カメラ画像 + 関節状態を入れ、行動のチャンクを出す）を、1 ラウンドあたり 1000 回、5 ラウンド、CPU 1 スレッドで計測した: PyTorch、同じネットワークを ONNX に書き出して Python から ONNX Runtime で実行、同じ ONNX ファイルを C++ から実行。アームは 20 Hz で制御するので、1 ステップの予算は 50 ms。各バーの下の小さな目盛りは他のラウンドの値。',
+    statLabel: '統計量',
+    stat: { p50: 'p50（中央値）', p99: 'p99（100 回に 1 回はこれより遅い）' },
+    rt: { torch: 'PyTorch', python_ort: 'Python + ORT', cpp: 'C++ + ORT' },
+    axis: 'ステップ時間（ms）',
+    round: 'ラウンド',
+    speedup: 'このラウンドの PyTorch / C++',
+    share: '50 ms 予算に対する C++ の割合',
+    parity: '出力の最大 |C++ - PyTorch|',
+    check: '確認: p99 に切り替える。C++ の p99 はラウンドごとに 0.66 から 2.75 ms まで動くが、p50 は 0.35 から 0.44 ms 付近にとどまる。他のジョブが動くノート PC で p99 を主張するのが危ないのはなぜか？ Jetson で主張する前に何を変えるか？',
+  },
 }
 
 // Burmese: written by the AI assistant, not yet read by a native speaker (study/physical-ai-field-guide.md, open questions).
@@ -192,6 +220,20 @@ const my: Strings = {
     expert: 'expert',
     drop: 'ACT ၏ nominal နှင့် ကွာဟချက်',
     check: 'စစ်ဆေးရန်: fit လုပ်ထားသော servo physics (real_fit) တွင် ACT သည် seed ကွဲပြားမှုအတွင်း ရှိသော်လည်း latency 3 step (laggy) တွင် expert မကျဘဲ ACT ကျသည်။ ဆရာတွင်ရှိပြီး တပည့်တွင် မရှိသည်မှာ ဘာနည်း?',
+  },
+  ch5: {
+    nav: 'Policy သည် device ပေါ်တွင် လုံလောက်စွာ မြန်သလား?',
+    title: 'Policy သည် စက်ရုပ်ကွန်ပျူတာပေါ်တွင် run နိုင်လောက်အောင် မြန်သလား?',
+    intro: 'Policy step တစ်ခု (camera ပုံ + joint state ထည့်၊ action chunk ထုတ်) ကို round တစ်ခုလျှင် 1000 ကြိမ်၊ round 5 ခု၊ CPU thread 1 ခုဖြင့် အချိန်တိုင်းခဲ့သည်: PyTorch၊ တူညီသော network ကို ONNX သို့ export လုပ်ပြီး Python မှ ONNX Runtime ဖြင့် run ခြင်း၊ တူညီသော ONNX ဖိုင်ကို C++ မှ run ခြင်း။ စက်လက်ကို 20 Hz ဖြင့် ထိန်းသောကြောင့် step တစ်ခုစီ၏ budget သည် 50 ms ဖြစ်သည်။ Bar တစ်ခုစီအောက်ရှိ အမှတ်အသားငယ်များသည် အခြား round များ ဖြစ်သည်။',
+    statLabel: 'Statistic',
+    stat: { p50: 'p50 (median)', p99: 'p99 (100 ကြိမ်တွင် 1 ကြိမ် ပိုနှေး)' },
+    rt: { torch: 'PyTorch', python_ort: 'Python + ORT', cpp: 'C++ + ORT' },
+    axis: 'step အချိန် (ms)',
+    round: 'round',
+    speedup: 'ဤ round ၏ PyTorch / C++',
+    share: '50 ms budget ၏ C++ အချိုး',
+    parity: 'output အများဆုံး |C++ - PyTorch|',
+    check: 'စစ်ဆေးရန်: p99 သို့ ပြောင်းပါ။ C++ p99 သည် round အလိုက် 0.66 မှ 2.75 ms အထိ ပြောင်းသော်လည်း p50 သည် 0.35 မှ 0.44 ms ဝန်းကျင်တွင် ရှိနေသည်။ အခြား job များ run နေသော laptop ပေါ်တွင် p99 ကို ကြေညာခြင်းသည် အဘယ်ကြောင့် မလုံခြုံသနည်း? Jetson ပေါ်တွင် ကြေညာမီ ဘာကို ပြောင်းမည်နည်း?',
   },
 }
 

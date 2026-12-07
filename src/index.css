@@ -94,3 +94,4 @@ h2 { font-size: 1.25rem; }
 .deltas td.out { color: var(--worst); font-weight: 600; }
 .bars .dim { opacity: 0.35; }
 .outv { color: var(--worst); }
+.bars .ghost { stroke: var(--muted); stroke-width: 1.5; }
