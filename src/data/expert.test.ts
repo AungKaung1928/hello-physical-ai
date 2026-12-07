@@ -29,4 +29,15 @@ describe('expert success data', () => {
     for (const t of ['lift', 'pick_place']) expect(vsNominal(t, 'small').beyondSpread).toBe(true)
     expect(vsNominal('lift', 'small').delta.toFixed(2)).toBe('-0.20')
   })
+  it('the check question is true: lift rises beyond the spread on real_fit and weak, whose only shared change is a lower kp', () => {
+    for (const p of ['real_fit', 'weak']) {
+      const v = vsNominal('lift', p)
+      expect(v.beyondSpread && v.delta > 0).toBe(true)
+    }
+    const o = (p: string) => JSON.parse(EXPERT.overrides[p]) as Record<string, number>
+    const shared = Object.keys(o('real_fit')).filter((k) => k in o('weak'))
+    expect(shared).toEqual(['kp'])
+    expect(o('real_fit').kp).toBeLessThan(1)
+    expect(o('weak').kp).toBeLessThan(1)
+  })
 })

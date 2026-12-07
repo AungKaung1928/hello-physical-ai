@@ -50,7 +50,7 @@ const en = {
     verdict: 'gap vs seed spread',
     beyond: 'beyond',
     within: 'within',
-    check: 'Check: push sits inside the seed spread under every physics change, while small drops lift by 0.20. Which result says the physics matters, and which says the scripted push itself is the limit?',
+    check: 'Check: push sits inside the seed spread under every physics change, while small drops lift by 0.20. Which result says the physics matters, and which says the scripted push itself is the limit? Then pick real_fit and weak: lift rises beyond the spread in both, and the only setting they share is a lower servo gain (kp). What could a softer servo help at the grasp?',
   },
   imitation: {
     nav: 'Does the learned policy hold up?',
@@ -178,7 +178,7 @@ const ja: Strings = {
     verdict: '差とシードばらつき',
     beyond: '超える',
     within: '範囲内',
-    check: '確認: push はどの物理変更でもシードのばらつきの範囲内に収まるが、small では lift が 0.20 下がる。物理が効いていると示すのはどちらで、スクリプトの push 自体が限界だと示すのはどちらか？',
+    check: '確認: push はどの物理変更でもシードのばらつきの範囲内に収まるが、small では lift が 0.20 下がる。物理が効いていると示すのはどちらで、スクリプトの push 自体が限界だと示すのはどちらか？ 次に real_fit と weak を選ぶ。どちらでも lift がばらつきを超えて上がり、共通する設定はサーボゲイン（kp）が低いことだけ。柔らかいサーボは把持のどこを助けうるか？',
   },
   imitation: {
     nav: '学習した方策は耐えるか？',
@@ -306,7 +306,7 @@ const my: Strings = {
     verdict: 'ကွာဟချက်နဲ့ seed ကွဲပြားမှု',
     beyond: 'ကျော်',
     within: 'အတွင်း',
-    check: 'စစ်ကြည့်ပါ: push က physics ပြောင်းတိုင်း seed ကွဲပြားမှုထဲမှာပဲ ရှိပေမယ့် small မှာ lift က 0.20 ကျပါတယ်။ Physics အရေးကြီးကြောင်း ဘယ်ရလဒ်က ပြပြီး scripted push ကိုယ်တိုင်က ကန့်သတ်ချက်ဖြစ်ကြောင်း ဘယ်ရလဒ်က ပြတာလဲ',
+    check: 'စစ်ကြည့်ပါ: push က physics ပြောင်းတိုင်း seed ကွဲပြားမှုထဲမှာပဲ ရှိပေမယ့် small မှာ lift က 0.20 ကျပါတယ်။ Physics အရေးကြီးကြောင်း ဘယ်ရလဒ်က ပြပြီး scripted push ကိုယ်တိုင်က ကန့်သတ်ချက်ဖြစ်ကြောင်း ဘယ်ရလဒ်က ပြတာလဲ။ ပြီးရင် real_fit နဲ့ weak ကို ရွေးကြည့်ပါ: နှစ်ခုလုံးမှာ lift က ကွဲပြားမှုထက် ကျော်ပြီး တက်ပါတယ်။ တူတဲ့ setting က servo gain (kp) နိမ့်တာ တစ်ခုပဲ ရှိပါတယ်။ ပျော့တဲ့ servo က ဆွဲကိုင်တဲ့အချိန်မှာ ဘာကို ကူညီနိုင်မလဲ',
   },
   imitation: {
     nav: 'သင်ယူထားတဲ့ policy က ခံနိုင်ရဲ့လား',
