@@ -1,5 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 
+/** Arrow-key step: from a fractional cursor, go to the next (d > 0) or previous whole frame, clamped to 0..last. */
+export function stepCursor(x: number, d: number, last: number): number {
+  const n = d > 0 ? Math.floor(x + 1e-6) + 1 : Math.ceil(x - 1e-6) - 1
+  return Math.min(last, Math.max(0, n))
+}
+
 const reduced = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches
 
 /** Shared time cursor 0..last that plays on mount. Reduced motion: still frame at `last`, no autoplay. */
@@ -24,7 +30,7 @@ export function usePlayhead(last: number, speed: number) {
     return () => clearInterval(id)
   }, [playing, last, speed])
 
-  const step = (d: number) => { setPlaying(false); setCursor((x) => Math.min(last, Math.max(0, d > 0 ? Math.floor(x + 1e-6) + 1 : Math.ceil(x - 1e-6) - 1))) }
+  const step = (d: number) => { setPlaying(false); setCursor((x) => stepCursor(x, d, last)) }
   const toggle = () => { if (!playing && cursor >= last) setCursor(0); setPlaying((p) => !p) }
   const scrub = (v: number) => { setPlaying(false); setCursor(v) }
   const onKey = (e: React.KeyboardEvent) => {
