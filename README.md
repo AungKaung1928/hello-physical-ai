@@ -35,9 +35,11 @@ from C++ with ONNX Runtime, under 1 % of the 50 ms control period. The C++ p99 m
 rounds on a laptop running other jobs, so the chapter makes no p99 claim.
 
 Chapter 8 scores a language-conditioned policy on instructions it was not trained on, 20 episodes on each of 5 seeds
-per cell. With a MiniLM text encoder and FiLM, success is 0.110 on training sentences, 0.097 on new sentence templates
-and 0.027 on task and colour pairs never trained together; the seed spread (0.081, 0.060, 0.046) is as large as the
-values, and the seen split is already low, which limits what the held-out splits can show.
+per (task, colour) cell. With a MiniLM text encoder and FiLM, success is 0.110 on training sentences, 0.097 on new
+sentence templates and 0.027 on task and colour pairs never trained together. The combo split holds no reach cell, and
+reach is the easiest task (0.247 on seen). With reach dropped from every split it is 0.042 on seen against 0.027 on
+combo, and the hashed-words encoder scores higher on combo (0.027) than on seen (0.017), so the combo drop is mostly
+the task mix, not the words.
 
 ## Run it
 

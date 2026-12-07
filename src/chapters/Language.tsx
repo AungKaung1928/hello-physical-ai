@@ -1,6 +1,7 @@
+import { useState } from 'react'
 import type { Strings } from '../i18n'
 import { usePlayhead } from '../usePlayhead'
-import { LANGUAGE, cell, kept } from '../data/language'
+import { LANGUAGE, kept, score, type Tasks } from '../data/language'
 
 const SPEED = 1 // splits per second while playing
 const XMAX = 0.25
@@ -8,6 +9,7 @@ const XMAX = 0.25
 export function Language({ t }: { t: Strings }) {
   const c = t.language
   const S = LANGUAGE.splits
+  const [tasks, setTasks] = useState<Tasks>('all')
   const { cursor, playing, toggle, scrub, onKey } = usePlayhead(S.length - 1, SPEED)
   const shown = Math.floor(cursor + 1e-6) + 1
   const W = 400, left = 110, right = 16, rowH = 54
@@ -21,6 +23,11 @@ export function Language({ t }: { t: Strings }) {
 
       <div id="language-instrument" className="instrument" tabIndex={0} onKeyDown={onKey} aria-label={c.title} data-cursor={cursor.toFixed(2)}>
         <div className="controls">
+          <div className="seg" role="group" aria-label={c.taskLabel}>
+            {(['all', 'noReach'] as const).map((k) => (
+              <button key={k} id={`language-tasks-${k}`} aria-pressed={k === tasks} onClick={() => setTasks(k)}>{c.tasks[k]}</button>
+            ))}
+          </div>
           <button id="language-play" className="play" onClick={toggle} aria-label={playing ? t.pause : t.play}>{playing ? '❚❚' : '▶'}</button>
         </div>
 
@@ -37,11 +44,11 @@ export function Language({ t }: { t: Strings }) {
               <g key={e}>
                 <text x={left - 10} y={y + 24} textAnchor="end" className="jname">{c.enc[e]}</text>
                 {S.slice(0, shown).map((s, k) => {
-                  const cl = cell(e, s), cy = y + 8 + k * 14
+                  const cl = score(e, s, tasks), cy = y + 8 + k * 14
                   return (
                     <g key={s} className={['base', 'alt', 'third'][k]}>
-                      <line x1={x(cl.success_rate - cl.success_std_mean)} x2={x(cl.success_rate + cl.success_std_mean)} y1={cy} y2={cy} className="sd" />
-                      <circle cx={x(cl.success_rate)} cy={cy} r={4} className="seed" />
+                      <line x1={x(cl.rate - cl.sd)} x2={x(cl.rate + cl.sd)} y1={cy} y2={cy} className="sd" />
+                      <circle cx={x(cl.rate)} cy={cy} r={4} className="seed" />
                     </g>
                   )
                 })}
@@ -57,12 +64,12 @@ export function Language({ t }: { t: Strings }) {
         </div>
 
         <table className="deltas">
-          <thead><tr><th>{c.encLabel}</th>{S.map((s) => <th key={s}>{c.split[s]}</th>)}<th>{c.kept}</th></tr></thead>
+          <thead><tr><th>{c.encLabel}</th>{S.map((s) => <th key={s}>{c.split[s]} ({score('minilm', s, tasks).n})</th>)}<th>{c.kept}</th></tr></thead>
           <tbody>{LANGUAGE.encoders.map((e) => (
             <tr key={e}>
               <td>{c.enc[e]}</td>
-              {S.map((s) => <td key={s}>{cell(e, s).success_rate.toFixed(3)}</td>)}
-              <td>{Math.round(kept(e, 'combo') * 100)} %</td>
+              {S.map((s) => <td key={s}>{score(e, s, tasks).rate.toFixed(3)}</td>)}
+              <td>{Math.round(kept(e, tasks) * 100)} %</td>
             </tr>
           ))}</tbody>
         </table>
