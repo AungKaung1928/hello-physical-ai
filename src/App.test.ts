@@ -7,6 +7,6 @@ describe('chapter cross-references', () => {
     const n = CHAPTERS.findIndex((c) => c.id === 'spread') + 1
     expect(STRINGS.en.drab.intro).toContain(`from chapter ${n}.`)
     expect(STRINGS.ja.drab.intro).toContain(`第 ${n} 章`)
-    expect(STRINGS.my.drab.intro).toContain(`အခန်း ${n} မှ`)
+    expect(STRINGS.my.drab.intro).toContain(`အခန်း ${n} က`)
   })
 })
