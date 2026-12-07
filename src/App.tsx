@@ -3,11 +3,13 @@ import { LANGS, STRINGS, type Lang, type Strings } from './i18n'
 import { Real2Sim } from './chapters/Real2Sim'
 import { Spread } from './chapters/Spread'
 import { Seeds } from './chapters/Seeds'
+import { Imitation } from './chapters/Imitation'
 
 const CHAPTERS = [
   { id: 'real2sim', nav: (t: Strings) => t.ch1.nav, View: Real2Sim },
   { id: 'spread', nav: (t: Strings) => t.ch2.nav, View: Spread },
   { id: 'seeds', nav: (t: Strings) => t.ch3.nav, View: Seeds },
+  { id: 'imitation', nav: (t: Strings) => t.ch4.nav, View: Imitation },
 ] as const
 const chapterFromHash = () => Math.max(0, CHAPTERS.findIndex((c) => '#' + c.id === location.hash))
 

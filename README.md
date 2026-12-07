@@ -17,6 +17,10 @@ Chapter 3 asks whether a success-rate gap is real or seed noise. A scripted expe
 a smaller cube drops lift from 0.93 to 0.73, beyond the seed spread, while push stays inside the spread under every
 physics change.
 
+Chapter 4 puts an ACT imitation policy next to the scripted expert it learned from (lift task). On the fitted
+real-servo physics it stays inside its seed spread (0.77 to 0.75). With 3 control steps of latency it drops to 0.65
+while the expert holds 0.92.
+
 ## Run it
 
 Node 22.
@@ -38,6 +42,7 @@ layout, and saves screenshots to `verify-out/`.
 No number is typed in by hand. Each data file in `src/data/` records its source repo, file and commit in `_source`,
 and a vitest test pins every number shown on screen. Chapters 1 to 3 read `runs/real2sim_fit.json`,
 `runs/real2sim_transfer.json`, `runs/real2sim_spread.json`, `runs/expert_success*.json` and the physics settings in `so_arm100_sim/dr.py` from [so-arm100-sim](https://github.com/AungKaung1928/so-arm100-sim).
+Chapter 4 reads `runs/eval_bc_act_lift*.json` from [so-arm100-il](https://github.com/AungKaung1928/so-arm100-il).
 
 ## License
 

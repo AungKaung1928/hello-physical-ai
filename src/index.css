@@ -92,3 +92,5 @@ h2 { font-size: 1.25rem; }
 .deltas th:first-child, .deltas td:first-child { text-align: left; }
 .deltas th { color: var(--muted); font-weight: 600; font-family: var(--font); }
 .deltas td.out { color: var(--worst); font-weight: 600; }
+.bars .dim { opacity: 0.35; }
+.outv { color: var(--worst); }

@@ -52,6 +52,17 @@ const en = {
     within: 'within',
     check: 'Check: push sits inside the seed spread under every physics change, while small drops lift by 0.20. Which result says the physics matters, and which says the scripted push itself is the limit?',
   },
+  ch4: {
+    nav: 'Does the learned policy hold up?',
+    title: 'Does the imitation policy hold up when physics changes?',
+    intro: 'ACT (Action Chunking with Transformers) was trained by behaviour cloning: it copies the scripted expert from recorded demonstrations on the lift task. Both were run on the same physics cells, 100 episodes on each of 5 seeds. Blue = expert (the teacher), orange = ACT (the student).',
+    physLabel: 'Physics',
+    axis: 'lift success rate per seed',
+    seeds: 'seeds shown',
+    expert: 'expert',
+    drop: 'ACT vs its nominal',
+    check: 'Check: on the fitted real-servo physics (real_fit) ACT stays inside its seed spread, but with 3 steps of latency (laggy) it drops while the expert does not. What does the student lack that the teacher has?',
+  },
 }
 type Strings = typeof en
 
@@ -106,6 +117,17 @@ const ja: Strings = {
     within: '範囲内',
     check: '確認: push はどの物理変更でもシードのばらつきの範囲内に収まるが、small では lift が 0.20 下がる。物理が効いていると示すのはどちらで、スクリプトの push 自体が限界だと示すのはどちらか？',
   },
+  ch4: {
+    nav: '学習した方策は耐えるか？',
+    title: '模倣学習の方策は物理が変わっても耐えるか？',
+    intro: 'ACT（Action Chunking with Transformers）は行動模倣で学習した: lift タスクで記録したデモから、スクリプトのエキスパートを真似る。両者を同じ物理セルで、シード 5 個それぞれ 100 エピソード実行した。青 = エキスパート（教師）、橙 = ACT（生徒）。',
+    physLabel: '物理',
+    axis: 'シードごとの lift 成功率',
+    seeds: '表示中のシード',
+    expert: 'エキスパート',
+    drop: 'ACT の既定物理との差',
+    check: '確認: 実機サーボに同定した物理（real_fit）では ACT はシードのばらつきの範囲内だが、3 ステップの遅延（laggy）ではエキスパートは落ちないのに ACT は落ちる。教師にあって生徒にないものは何か？',
+  },
 }
 
 // Burmese: written by the AI assistant, not yet read by a native speaker (study/physical-ai-field-guide.md, open questions).
@@ -159,6 +181,17 @@ const my: Strings = {
     beyond: 'ကျော်',
     within: 'အတွင်း',
     check: 'စစ်ဆေးရန်: push သည် physics ပြောင်းလဲမှုတိုင်းတွင် seed ကွဲပြားမှုအတွင်း ရှိသော်လည်း small တွင် lift သည် 0.20 ကျသည်။ Physics အရေးကြီးကြောင်း မည်သည့်ရလဒ်က ပြပြီး scripted push ကိုယ်တိုင်က ကန့်သတ်ချက်ဖြစ်ကြောင်း မည်သည့်ရလဒ်က ပြသနည်း?',
+  },
+  ch4: {
+    nav: 'သင်ယူထားသော policy သည် ခံနိုင်သလား?',
+    title: 'Physics ပြောင်းသောအခါ imitation policy သည် ခံနိုင်သလား?',
+    intro: 'ACT (Action Chunking with Transformers) ကို behaviour cloning ဖြင့် လေ့ကျင့်ခဲ့သည်: lift task တွင် မှတ်တမ်းတင်ထားသော demonstration များမှ scripted expert ကို အတုခိုးသည်။ နှစ်ခုလုံးကို physics cell တူတူတွင် seed 5 ခု တစ်ခုစီ၌ episode 100 စီ run ခဲ့သည်။ အပြာ = expert (ဆရာ)၊ လိမ္မော် = ACT (တပည့်)။',
+    physLabel: 'Physics',
+    axis: 'seed တစ်ခုချင်း၏ lift success rate',
+    seeds: 'ပြထားသော seed',
+    expert: 'expert',
+    drop: 'ACT ၏ nominal နှင့် ကွာဟချက်',
+    check: 'စစ်ဆေးရန်: fit လုပ်ထားသော servo physics (real_fit) တွင် ACT သည် seed ကွဲပြားမှုအတွင်း ရှိသော်လည်း latency 3 step (laggy) တွင် expert မကျဘဲ ACT ကျသည်။ ဆရာတွင်ရှိပြီး တပည့်တွင် မရှိသည်မှာ ဘာနည်း?',
   },
 }
 
