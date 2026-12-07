@@ -72,8 +72,8 @@ function ReplayView({ t, m }: { t: Strings; m: Mod }) {
         </div>
 
         <svg viewBox={`0 0 ${PW} ${PH}`} className="bars" role="img" aria-label={`${R.joints[joint]}: ${c.real} ${realJ[f].toFixed(2)}°, ${c.sim} ${simJ[f].toFixed(2)}°`}>
-          <text x={pl - 4} y={py(hi) + 4} className="tick" textAnchor="end">{hi.toFixed(0)}°</text>
-          <text x={pl - 4} y={py(lo)} className="tick" textAnchor="end">{lo.toFixed(0)}°</text>
+          <text x={pl - 4} y={py(hi) + 4} className="tick" textAnchor="end">{Math.round(hi)}°</text>
+          <text x={pl - 4} y={py(lo)} className="tick" textAnchor="end">{Math.round(lo)}°</text>
           <line x1={px(worst.frame)} x2={px(worst.frame)} y1={0} y2={PH - pb} className="failmark" />
           <polyline points={line(realJ)} className="trace real" />
           <polyline points={line(simJ)} className="trace sim" />
