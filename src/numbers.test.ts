@@ -1,0 +1,55 @@
+import { describe, expect, it } from 'vitest'
+import { CHAPTERS } from './App'
+import { STRINGS } from './i18n'
+import { ACT } from './data/act'
+import { DRAB, paired } from './data/drab'
+import { EDGE, periodMs, range } from './data/edge'
+import { EXPERT, vsNominal } from './data/expert'
+import { DELAYS, REPLAY, meanErr } from './data/replay'
+import { SPREAD, outsideCount } from './data/spread'
+
+// Every number in the English text, string by string. Each is either computed from a data file or marked DEF:
+// fixed by definition (p50 / p99, mean ± 1 std, the 5 % level, ×1 = the simulator value, stage index, the SO-ARM100 name).
+// A new number in a string fails here until it is listed with its source. JA / MY follow through i18n.test.ts parity.
+const DEF = (n: number | string) => String(n)
+const f = (x: number, d: number) => x.toFixed(d)
+const laggySteps = JSON.parse(EXPERT.overrides.laggy).latency as number
+const lag = paired('laggy')
+const seeds = DRAB.train_seeds
+
+const EXPECTED: Record<string, string[]> = {
+  '.real2sim.intro': [DEF(100)],
+  '.real2sim.stages.0': [DEF(0)],
+  '.real2sim.stages.1': [DEF(1)],
+  '.real2sim.stages.2': [DEF(2)],
+  '.replay.intro': [String(REPLAY.episode), f((REPLAY.real_deg.length - 1) / REPLAY.fps, 2), String(REPLAY.fps)],
+  '.replay.check': [f(meanErr(DELAYS[0]), 3), String(DELAYS[0]), f(meanErr(DELAYS.at(-1)!), 3), String(DELAYS.at(-1)), String(DELAYS[0])],
+  '.spread.intro': [String(SPREAD.episodes.length), DEF(1)],
+  '.spread.check': [String(outsideCount('default'))],
+  '.seeds.intro': [String(EXPERT.n_episodes), String(EXPERT.cells['lift/nominal'].per_seed.length), DEF(1)],
+  '.seeds.check': [f(-vsNominal('lift', 'small').delta, 2)],
+  '.imitation.intro': [String(ACT.n_episodes), String(ACT.cells.nominal.per_seed.length)],
+  '.imitation.check': [String(laggySteps)],
+  '.drab.intro': [String(CHAPTERS.findIndex((c) => c.id === 'spread') + 1)],
+  '.drab.tLabel': [DEF(5)],
+  '.drab.check': [String(lag.bAhead), String(lag.n), f(lag.mean, 3), f(lag.t, 2), f(DRAB.t_crit_4df_p05, 2),
+    String(seeds[0]), String(seeds.at(-2)), String(seeds.at(-1))],
+  '.edge.intro': [String(EDGE.n_time), String(EDGE.rounds.length), String(EDGE.threads), String(EDGE.control_hz), String(periodMs)],
+  '.edge.stat.p50': [DEF(50)],
+  '.edge.stat.p99': [DEF(99), DEF(1), DEF(100)],
+  '.edge.share': [String(periodMs)],
+  '.edge.check': [DEF(99), DEF(99), ...range('cpp', 'p99').map((x) => f(x, 2)), DEF(50), ...range('cpp', 'p50').map((x) => f(x, 2)), DEF(99)],
+}
+
+const leaves = (v: unknown, p = ''): [string, string][] =>
+  typeof v === 'string' ? [[p, v]] : v && typeof v === 'object' ? Object.entries(v).flatMap(([k, x]) => leaves(x, `${p}.${k}`)) : []
+const nums = (s: string) => (s.match(/\d+(?:\.\d+)?/g) ?? []).sort()
+
+describe('no hand-typed numbers in the text', () => {
+  const en = leaves(STRINGS.en)
+  it.each(en)('%s', (path, s) => expect(nums(s)).toEqual([...(EXPECTED[path] ?? [])].sort()))
+  it('every EXPECTED entry names a real string', () => {
+    const paths = new Set(en.map(([p]) => p))
+    expect(Object.keys(EXPECTED).filter((p) => !paths.has(p))).toEqual([])
+  })
+})
