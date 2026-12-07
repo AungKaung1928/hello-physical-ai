@@ -1,0 +1,53 @@
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { describe, expect, it } from 'vitest'
+import { ACT, teacher } from './data/act'
+import { DRAB, paired } from './data/drab'
+import { EDGE, periodMs, range } from './data/edge'
+import { EXPERT, cell as expert } from './data/expert'
+import { LANGUAGE, cell as lang, score } from './data/language'
+import { R2S, mean } from './data/real2sim'
+import { DELAYS, REPLAY, meanErr } from './data/replay'
+import { SPREAD, factor } from './data/spread'
+
+// The README chapter paragraphs repeat numbers from the data, so they are held to the same rule as the app text:
+// every number is computed from a data file or marked DEF (fixed by definition: chapter index, SO-ARM100 name, p50/p99).
+const DEF = (n: number | string) => String(n)
+const f = (x: number, d: number) => x.toFixed(d)
+const laggySteps = String(JSON.parse(EXPERT.overrides.laggy).latency)
+const fric = SPREAD.episodes.map((_, i) => factor('frictionloss', i))
+const lag = paired('laggy')
+const pp = R2S.sets.pickplace.stages
+
+const EXPECTED: Record<string, string[]> = {
+  intro: [DEF(100)],
+  figure: [DEF(1), DEF(1)],
+  1: [DEF(1), f(mean(pp[0]), 3), f(mean(pp.at(-1)!), 3)],
+  2: [DEF(2), String(REPLAY.real_deg.length), String(DELAYS[0]), String(DELAYS.at(-1)), f(meanErr(DELAYS[0]), 3), f(meanErr(DELAYS.at(-1)!), 3), DEF(100)],
+  3: [DEF(3), String(fric.length), f(Math.min(...fric), 2), f(Math.max(...fric), 2), String(fric.length),
+    f(SPREAD.dr.default.frictionloss[1], 1), f(SPREAD.dr.real_informed.frictionloss[1], 1)],
+  4: [DEF(4), String(EXPERT.n_episodes), String(expert('lift', 'nominal').per_seed.length),
+    f(expert('lift', 'nominal').success_rate, 2), f(expert('lift', 'small').success_rate, 2)],
+  5: [DEF(5), f(ACT.cells.nominal.success_rate, 2), f(ACT.cells.real_fit.success_rate, 2), laggySteps,
+    f(ACT.cells.laggy.success_rate, 2), f(teacher('laggy').success_rate, 2)],
+  6: [DEF(6), String(DRAB.train_seeds.length), laggySteps, String(lag.bAhead), String(lag.n), f(lag.mean, 3), f(lag.sd, 3),
+    f(lag.t, 2), f(DRAB.t_crit_4df_p05, 2), DEF(5)],
+  7: [DEF(7), String(EDGE.threads), String(EDGE.rounds.length), ...range('torch', 'p50').map((x) => f(x, 2)),
+    ...range('cpp', 'p50').map((x) => f(x, 2)), DEF(1), String(periodMs), DEF(99), ...range('cpp', 'p99').map((x) => f(x, 2)), DEF(99)],
+  8: [DEF(8), String(LANGUAGE.n_episodes), String(LANGUAGE.n_seeds),
+    ...(['seen', 'paraphrase', 'combo'] as const).map((s) => f(score('minilm', s, 'all').rate, 3)),
+    f(lang('minilm', 'seen').by_task.reach, 3), f(score('minilm', 'seen', 'noReach').rate, 3), f(score('minilm', 'combo', 'noReach').rate, 3),
+    f(score('hash', 'combo', 'noReach').rate, 3), f(score('hash', 'seen', 'noReach').rate, 3)],
+}
+
+const readme = readFileSync(join(import.meta.dirname, '../README.md'), 'utf8')
+const paras = readme.slice(0, readme.indexOf('## Run it')).split(/\n\n+/).filter((p) => /\d/.test(p))
+const key = (p: string) => p.match(/^Chapter (\d+)/)?.[1] ?? (p.startsWith('![') ? 'figure' : 'intro')
+const nums = (s: string) => (s.match(/\d+(?:\.\d+)?/g) ?? []).sort()
+
+describe('README numbers come from the data', () => {
+  it.each(paras.map((p) => [key(p), p]))('paragraph %s', (k, p) => expect(nums(p)).toEqual([...(EXPECTED[k] ?? [])].sort()))
+  it('every chapter has a README paragraph', () => {
+    expect(paras.map(key).filter((k) => /^\d+$/.test(k))).toEqual(['1', '2', '3', '4', '5', '6', '7', '8'])
+  })
+})
