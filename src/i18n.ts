@@ -39,6 +39,19 @@ const en = {
     outsideLabel: 'episodes outside the band',
     check: 'Check: with the default DR, all 20 real friction fits sit above the band. What does a policy trained on that band never see, and why does widening only frictionloss fix it?',
   },
+  ch3: {
+    nav: 'Is the gap real or seed noise?',
+    title: 'Is the gap real, or seed noise?',
+    intro: 'A scripted expert (hand-written controller, no learning) ran each task under nominal physics and under changed physics. Each cell is 100 episodes on each of 5 random seeds. A gap only counts if it is wider than the seed spread: here, the two mean ± 1 std bands do not touch.',
+    physLabel: 'Physics',
+    axis: 'success rate per seed',
+    seeds: 'seeds shown',
+    task: 'task',
+    verdict: 'gap vs seed spread',
+    beyond: 'beyond',
+    within: 'within',
+    check: 'Check: push sits inside the seed spread under every physics change, while small drops lift by 0.20. Which result says the physics matters, and which says the scripted push itself is the limit?',
+  },
 }
 type Strings = typeof en
 
@@ -80,6 +93,19 @@ const ja: Strings = {
     outsideLabel: '帯の外のエピソード',
     check: '確認: 既定の DR では、実機の摩擦同定 20 個すべてが帯より上にある。この帯で学習した方策が一度も見ないものは何か？ なぜ frictionloss だけを広げれば解決するのか？',
   },
+  ch3: {
+    nav: '差は本物か、シードのばらつきか？',
+    title: '差は本物か、それともシードのばらつきか？',
+    intro: 'スクリプトのエキスパート（手書きの制御器、学習なし）で各タスクを既定の物理と変更した物理の下で実行した。各セルは乱数シード 5 個それぞれで 100 エピソード。差として数えるのは、シードのばらつきより大きい場合だけ: ここでは平均 ± 1 標準偏差の帯どうしが重ならないこと。',
+    physLabel: '物理',
+    axis: 'シードごとの成功率',
+    seeds: '表示中のシード',
+    task: 'タスク',
+    verdict: '差とシードばらつき',
+    beyond: '超える',
+    within: '範囲内',
+    check: '確認: push はどの物理変更でもシードのばらつきの範囲内に収まるが、small では lift が 0.20 下がる。物理が効いていると示すのはどちらで、スクリプトの push 自体が限界だと示すのはどちらか？',
+  },
 }
 
 // Burmese: written by the AI assistant, not yet read by a native speaker (study/physical-ai-field-guide.md, open questions).
@@ -120,6 +146,19 @@ const my: Strings = {
     episode: 'episode',
     outsideLabel: 'ဘန်းအပြင်ဘက်ရှိ episode များ',
     check: 'စစ်ဆေးရန်: default DR တွင် friction fit အစစ် 20 ခုလုံးသည် ဘန်းအထက်တွင် ရှိသည်။ ဤဘန်းဖြင့် လေ့ကျင့်ထားသော policy သည် ဘာကို တစ်ခါမှ မမြင်ရသနည်း? frictionloss တစ်ခုတည်းကို ချဲ့ခြင်းဖြင့် အဘယ်ကြောင့် ပြေလည်သနည်း?',
+  },
+  ch3: {
+    nav: 'ကွာဟချက်သည် အစစ်လား၊ seed ကွဲပြားမှုလား?',
+    title: 'ကွာဟချက်သည် အစစ်လား၊ seed ကွဲပြားမှုလား?',
+    intro: 'Scripted expert (လက်ဖြင့်ရေးထားသော controller၊ learning မပါ) ဖြင့် task တစ်ခုစီကို nominal physics နှင့် ပြောင်းထားသော physics အောက်တွင် run ခဲ့သည်။ Cell တစ်ခုစီသည် random seed 5 ခု တစ်ခုစီတွင် episode 100 ဖြစ်သည်။ Seed ကွဲပြားမှုထက် ကျယ်မှသာ ကွာဟချက်အဖြစ် ရေတွက်သည်: ဤနေရာတွင် mean ± 1 std ဘန်း နှစ်ခု မထိခြင်း ဖြစ်သည်။',
+    physLabel: 'Physics',
+    axis: 'seed တစ်ခုချင်း၏ success rate',
+    seeds: 'ပြထားသော seed',
+    task: 'task',
+    verdict: 'ကွာဟချက်နှင့် seed ကွဲပြားမှု',
+    beyond: 'ကျော်',
+    within: 'အတွင်း',
+    check: 'စစ်ဆေးရန်: push သည် physics ပြောင်းလဲမှုတိုင်းတွင် seed ကွဲပြားမှုအတွင်း ရှိသော်လည်း small တွင် lift သည် 0.20 ကျသည်။ Physics အရေးကြီးကြောင်း မည်သည့်ရလဒ်က ပြပြီး scripted push ကိုယ်တိုင်က ကန့်သတ်ချက်ဖြစ်ကြောင်း မည်သည့်ရလဒ်က ပြသနည်း?',
   },
 }
 

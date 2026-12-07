@@ -13,6 +13,10 @@ Chapter 2 asks whether domain randomization covers the real arm. The joint frict
 episodes alone comes out at 2.13 to 2.96 times the simulator value, so all 20 fall outside the default randomization
 range (up to 2.0 times). The real-informed range (up to 3.5 times) covers all of them.
 
+Chapter 3 asks whether a success-rate gap is real or seed noise. A scripted expert, 100 episodes on each of 5 seeds:
+a smaller cube drops lift from 0.93 to 0.73, beyond the seed spread, while push stays inside the spread under every
+physics change.
+
 ## Run it
 
 Node 22.
@@ -32,8 +36,8 @@ layout, and saves screenshots to `verify-out/`.
 ## Where the numbers come from
 
 No number is typed in by hand. Each data file in `src/data/` records its source repo, file and commit in `_source`,
-and a vitest test pins every number shown on screen. Chapters 1 and 2 read `runs/real2sim_fit.json`,
-`runs/real2sim_transfer.json`, `runs/real2sim_spread.json` and the DR ranges in `so_arm100_sim/dr.py` from [so-arm100-sim](https://github.com/AungKaung1928/so-arm100-sim).
+and a vitest test pins every number shown on screen. Chapters 1 to 3 read `runs/real2sim_fit.json`,
+`runs/real2sim_transfer.json`, `runs/real2sim_spread.json`, `runs/expert_success*.json` and the physics settings in `so_arm100_sim/dr.py` from [so-arm100-sim](https://github.com/AungKaung1928/so-arm100-sim).
 
 ## License
 

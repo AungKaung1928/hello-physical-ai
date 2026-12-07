@@ -1,0 +1,300 @@
+{
+ "_source": {
+  "repo": "so-arm100-sim",
+  "commit": "a6f1691088e95b5f97bad4bb111203077ff2b60e",
+  "files": [
+   "runs/expert_success.json",
+   "runs/expert_success_realfit.json",
+   "so_arm100_sim/dr.py"
+  ]
+ },
+ "tasks": [
+  "reach",
+  "push",
+  "lift",
+  "pick_place"
+ ],
+ "physics": [
+  "nominal",
+  "real_fit",
+  "heavy",
+  "weak",
+  "laggy",
+  "small"
+ ],
+ "n_episodes": 100,
+ "cells": {
+  "reach/nominal": {
+   "per_seed": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "success_rate": 1.0,
+   "success_std": 0.0
+  },
+  "reach/real_fit": {
+   "per_seed": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "success_rate": 1.0,
+   "success_std": 0.0
+  },
+  "reach/heavy": {
+   "per_seed": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "success_rate": 1.0,
+   "success_std": 0.0
+  },
+  "reach/weak": {
+   "per_seed": [
+    0.99,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "success_rate": 0.998,
+   "success_std": 0.004472135954999583
+  },
+  "reach/laggy": {
+   "per_seed": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "success_rate": 1.0,
+   "success_std": 0.0
+  },
+  "reach/small": {
+   "per_seed": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "success_rate": 1.0,
+   "success_std": 0.0
+  },
+  "push/nominal": {
+   "per_seed": [
+    0.83,
+    0.82,
+    0.7,
+    0.67,
+    0.77
+   ],
+   "success_rate": 0.7579999999999999,
+   "success_std": 0.07120393247567157
+  },
+  "push/real_fit": {
+   "per_seed": [
+    0.75,
+    0.82,
+    0.76,
+    0.69,
+    0.73
+   ],
+   "success_rate": 0.75,
+   "success_std": 0.047434164902525694
+  },
+  "push/heavy": {
+   "per_seed": [
+    0.82,
+    0.89,
+    0.73,
+    0.72,
+    0.81
+   ],
+   "success_rate": 0.794,
+   "success_std": 0.07021395872616785
+  },
+  "push/weak": {
+   "per_seed": [
+    0.71,
+    0.82,
+    0.76,
+    0.74,
+    0.68
+   ],
+   "success_rate": 0.7420000000000001,
+   "success_std": 0.05310367218940699
+  },
+  "push/laggy": {
+   "per_seed": [
+    0.75,
+    0.8,
+    0.66,
+    0.73,
+    0.74
+   ],
+   "success_rate": 0.736,
+   "success_std": 0.05029910535983717
+  },
+  "push/small": {
+   "per_seed": [
+    0.74,
+    0.82,
+    0.67,
+    0.68,
+    0.73
+   ],
+   "success_rate": 0.728,
+   "success_std": 0.05974947698515858
+  },
+  "lift/nominal": {
+   "per_seed": [
+    0.94,
+    0.95,
+    0.94,
+    0.93,
+    0.91
+   ],
+   "success_rate": 0.9339999999999999,
+   "success_std": 0.015165750888103064
+  },
+  "lift/real_fit": {
+   "per_seed": [
+    0.97,
+    0.97,
+    0.95,
+    0.97,
+    0.99
+   ],
+   "success_rate": 0.97,
+   "success_std": 0.014142135623730963
+  },
+  "lift/heavy": {
+   "per_seed": [
+    0.92,
+    0.88,
+    0.89,
+    0.91,
+    0.91
+   ],
+   "success_rate": 0.9019999999999999,
+   "success_std": 0.016431676725155
+  },
+  "lift/weak": {
+   "per_seed": [
+    0.99,
+    0.96,
+    0.97,
+    0.96,
+    0.95
+   ],
+   "success_rate": 0.966,
+   "success_std": 0.015165750888103114
+  },
+  "lift/laggy": {
+   "per_seed": [
+    0.93,
+    0.89,
+    0.9,
+    0.97,
+    0.92
+   ],
+   "success_rate": 0.922,
+   "success_std": 0.03114482300479486
+  },
+  "lift/small": {
+   "per_seed": [
+    0.8,
+    0.69,
+    0.76,
+    0.72,
+    0.69
+   ],
+   "success_rate": 0.732,
+   "success_std": 0.047644516998286424
+  },
+  "pick_place/nominal": {
+   "per_seed": [
+    0.93,
+    0.91,
+    0.93,
+    0.93,
+    0.93
+   ],
+   "success_rate": 0.9259999999999999,
+   "success_std": 0.008944271909999168
+  },
+  "pick_place/real_fit": {
+   "per_seed": [
+    0.96,
+    0.98,
+    0.95,
+    0.96,
+    0.98
+   ],
+   "success_rate": 0.966,
+   "success_std": 0.013416407864998751
+  },
+  "pick_place/heavy": {
+   "per_seed": [
+    0.88,
+    0.82,
+    0.85,
+    0.86,
+    0.84
+   ],
+   "success_rate": 0.85,
+   "success_std": 0.022360679774997918
+  },
+  "pick_place/weak": {
+   "per_seed": [
+    0.97,
+    0.96,
+    0.96,
+    0.96,
+    0.94
+   ],
+   "success_rate": 0.9579999999999999,
+   "success_std": 0.010954451150103333
+  },
+  "pick_place/laggy": {
+   "per_seed": [
+    0.91,
+    0.88,
+    0.89,
+    0.97,
+    0.87
+   ],
+   "success_rate": 0.9040000000000001,
+   "success_std": 0.03974921382870357
+  },
+  "pick_place/small": {
+   "per_seed": [
+    0.78,
+    0.68,
+    0.76,
+    0.68,
+    0.68
+   ],
+   "success_rate": 0.716,
+   "success_std": 0.04979959839195491
+  }
+ },
+ "overrides": {
+  "nominal": "{}",
+  "real_fit": "{\"kp\": 0.78, \"frictionloss\": 2.5}",
+  "heavy": "{\"cube_mass\": 3.0}",
+  "weak": "{\"kp\": 0.45}",
+  "laggy": "{\"latency\": 3}",
+  "small": "{\"cube_size\": 0.009}"
+ }
+}

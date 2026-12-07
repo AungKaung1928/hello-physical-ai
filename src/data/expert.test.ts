@@ -1,0 +1,32 @@
+import { execFileSync } from 'node:child_process'
+import { existsSync } from 'node:fs'
+import { join } from 'node:path'
+import { describe, expect, it } from 'vitest'
+import { EXPERT, vsNominal } from './expert'
+
+// Sibling source repo on the author's machine; CI has no copy, so the cross-check skips there.
+const SRC = join(import.meta.dirname, '../../../ml/so-arm100-sim')
+const show = (f: string) => execFileSync('git', ['-C', SRC, 'show', `${EXPERT._source.commit}:${f}`], { encoding: 'utf8' })
+
+describe('expert success data', () => {
+  it.skipIf(!existsSync(SRC))('matches the source files at the recorded commit', () => {
+    const src = { ...JSON.parse(show('runs/expert_success.json')).cells, ...JSON.parse(show('runs/expert_success_realfit.json')).cells }
+    for (const [k, v] of Object.entries(EXPERT.cells)) {
+      expect(v).toEqual({ per_seed: src[k].per_seed, success_rate: src[k].success_rate, success_std: src[k].success_std })
+      expect(src[k].n_episodes).toBe(EXPERT.n_episodes)
+    }
+    const dr = show('so_arm100_sim/dr.py')
+    for (const [p, o] of Object.entries(EXPERT.overrides)) expect(dr).toMatch(new RegExp(`"${p}":\\s*${o.replace(/[{}.]/g, '\\$&')},`))
+  })
+  it('pins the numbers on screen', () => {
+    expect(EXPERT.cells['lift/small'].success_rate.toFixed(2)).toBe('0.73')
+    expect(EXPERT.cells['lift/nominal'].success_rate.toFixed(2)).toBe('0.93')
+    expect(EXPERT.cells['pick_place/real_fit'].success_rate.toFixed(2)).toBe('0.97')
+    expect(EXPERT.cells['push/nominal'].per_seed).toEqual([0.83, 0.82, 0.7, 0.67, 0.77])
+  })
+  it('the check question is true: push stays inside the seed spread in every column, small drops lift and pick_place', () => {
+    for (const p of EXPERT.physics.slice(1)) expect(vsNominal('push', p).beyondSpread).toBe(false)
+    for (const t of ['lift', 'pick_place']) expect(vsNominal(t, 'small').beyondSpread).toBe(true)
+    expect(vsNominal('lift', 'small').delta.toFixed(2)).toBe('-0.20')
+  })
+})
