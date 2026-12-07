@@ -3,7 +3,7 @@ export const LANGS: Lang[] = ['en', 'ja', 'my']
 
 const en = {
   title: 'Physical AI field guide',
-  tagline: 'One robot arm, followed from real logs to a fitted simulator. Every number comes from a tracked result file.',
+  tagline: 'One robot arm, followed from real logs to a fitted simulator, then to the policies trained and tested on it. Every number comes from a tracked result file.',
   langLabel: 'Language',
   chapters: 'Chapters',
   play: 'Play',
@@ -131,7 +131,7 @@ type Strings = typeof en
 
 const ja: Strings = {
   title: 'フィジカル AI フィールドガイド',
-  tagline: '1 台のロボットアームを、実機ログから同定済みシミュレータまで追う。数値はすべて追跡されている結果ファイルから。',
+  tagline: '1 台のロボットアームを、実機ログから同定済みシミュレータへ、さらにその上で学習・評価した方策まで追う。数値はすべて追跡されている結果ファイルから。',
   langLabel: '言語',
   chapters: '章',
   play: '再生',
@@ -259,7 +259,7 @@ const ja: Strings = {
 // Burmese: plain spoken register, enforced by src/i18n.my.test.ts; not yet read by a native speaker.
 const my: Strings = {
   title: 'Physical AI လက်စွဲ',
-  tagline: 'စက်လက်တစ်ခုကို အစစ်မှတ်တမ်းကနေ ချိန်ညှိထားတဲ့ ဆင်မျူလေတာ အထိ လိုက်ကြည့်ပါမယ်။ ဂဏန်းတိုင်းဟာ ခြေရာခံထားတဲ့ ရလဒ်ဖိုင်က လာပါတယ်။',
+  tagline: 'စက်လက်တစ်ခုကို အစစ်မှတ်တမ်းကနေ ချိန်ညှိထားတဲ့ ဆင်မျူလေတာ၊ ပြီးတော့ အဲဒီပေါ်မှာ train ပြီး စမ်းထားတဲ့ policy တွေ အထိ လိုက်ကြည့်ပါမယ်။ ဂဏန်းတိုင်းဟာ ခြေရာခံထားတဲ့ ရလဒ်ဖိုင်က လာပါတယ်။',
   langLabel: 'ဘာသာစကား',
   chapters: 'အခန်းတွေ',
   play: 'ဖွင့်',
