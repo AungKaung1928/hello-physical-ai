@@ -25,21 +25,28 @@ function ReplayView({ t, m }: { t: Strings; m: Mod }) {
   const worst = useMemo(() => m.worstMoment(delay), [m, delay])
 
   // Arm view: side view in the arm's own plane, one scale for every frame and delay.
-  const all = [R.real_arm_mm, ...m.DELAYS.map((d) => R.sim_by_delay[d].arm_mm)].flat(2)
-  const [r0, r1] = [Math.min(...all.map((p) => p[0])), Math.max(...all.map((p) => p[0]))]
-  const [z0, z1] = [Math.min(...all.map((p) => p[1])), Math.max(...all.map((p) => p[1]))]
   const AW = 220, AH = 200, pad = 12
-  const s = Math.min((AW - 2 * pad) / (r1 - r0), (AH - 2 * pad) / (z1 - z0))
-  const ax = (p: [number, number]) => `${pad + (p[0] - r0) * s},${AH - pad - (p[1] - z0) * s}`
-  const trail = R.real_arm_mm.slice(0, f + 1).map((fr) => ax(fr[3])).join(' ')
+  const ax = useMemo(() => {
+    const all = [R.real_arm_mm, ...m.DELAYS.map((d) => R.sim_by_delay[d].arm_mm)].flat()
+    let [r0, r1, z0, z1] = [Infinity, -Infinity, Infinity, -Infinity]
+    for (const fr of all) for (const [r, z] of fr) { r0 = Math.min(r0, r); r1 = Math.max(r1, r); z0 = Math.min(z0, z); z1 = Math.max(z1, z) }
+    const s = Math.min((AW - 2 * pad) / (r1 - r0), (AH - 2 * pad) / (z1 - z0))
+    return (p: [number, number]): [number, number] => [pad + (p[0] - r0) * s, AH - pad - (p[1] - z0) * s]
+  }, [R, m])
+  const pts = (fr: [number, number][]) => fr.map((p) => ax(p).join(',')).join(' ')
+  const trail = pts(R.real_arm_mm.slice(0, f + 1).map((fr) => fr[3]))
 
   // Joint plot: real vs sim angle of one joint over the whole episode.
   const PW = 400, PH = 150, pl = 36, pb = 18
-  const realJ = R.real_deg.map((r) => r[joint]), simJ = sim.deg.map((r) => r[joint])
-  const lo = Math.min(...realJ, ...simJ), hi = Math.max(...realJ, ...simJ)
+  const plot = useMemo(() => {
+    const realJ = R.real_deg.map((r) => r[joint]), simJ = sim.deg.map((r) => r[joint])
+    const lo = Math.min(...realJ, ...simJ), hi = Math.max(...realJ, ...simJ)
+    const py = (v: number) => 6 + (1 - (v - lo) / (hi - lo || 1)) * (PH - pb - 6)
+    const line = (v: number[]) => v.map((y, i) => `${(pl + (i / (N - 1)) * (PW - pl - 6)).toFixed(1)},${py(y).toFixed(1)}`).join(' ')
+    return { realJ, simJ, lo, hi, py, realLine: line(realJ), simLine: line(simJ) }
+  }, [R, sim, joint, N])
+  const { realJ, simJ, lo, hi, py, realLine, simLine } = plot
   const px = (i: number) => pl + (i / (N - 1)) * (PW - pl - 6)
-  const py = (v: number) => 6 + (1 - (v - lo) / (hi - lo || 1)) * (PH - pb - 6)
-  const line = (v: number[]) => v.map((y, i) => `${px(i).toFixed(1)},${py(y).toFixed(1)}`).join(' ')
   const sec = (fr: number) => (fr / R.fps).toFixed(2)
   const gapNow = Math.abs(simJ[f] - realJ[f])
   const lag = m.lagPrediction(f, joint, delay)
@@ -62,9 +69,9 @@ function ReplayView({ t, m }: { t: Strings; m: Mod }) {
         <div className="replay-grid">
           <svg viewBox={`0 0 ${AW} ${AH}`} className="arm" role="img" aria-label={`${c.armLabel}, ${sec(f)} s`}>
             <polyline points={trail} className="trail" />
-            <polyline points={R.real_arm_mm[f].map(ax).join(' ')} className="link real" />
-            <polyline points={sim.arm_mm[f].map(ax).join(' ')} className="link sim" />
-            {R.real_arm_mm[f].map((p, i) => <circle key={i} cx={ax(p).split(',')[0]} cy={ax(p).split(',')[1]} r={3} className="jointdot" />)}
+            <polyline points={pts(R.real_arm_mm[f])} className="link real" />
+            <polyline points={pts(sim.arm_mm[f])} className="link sim" />
+            {R.real_arm_mm[f].map((p, i) => { const [x, y] = ax(p); return <circle key={i} cx={x} cy={y} r={3} className="jointdot" /> })}
           </svg>
           <div className="seg vertical" role="group" aria-label={c.jointLabel}>
             {R.joints.map((j, i) => <button key={j} id={`replay-joint-${j}`} aria-pressed={i === joint} onClick={() => setJoint(i)}>{j}</button>)}
@@ -75,8 +82,8 @@ function ReplayView({ t, m }: { t: Strings; m: Mod }) {
           <text x={pl - 4} y={py(hi) + 4} className="tick" textAnchor="end">{Math.round(hi)}°</text>
           <text x={pl - 4} y={py(lo)} className="tick" textAnchor="end">{Math.round(lo)}°</text>
           <line x1={px(worst.frame)} x2={px(worst.frame)} y1={0} y2={PH - pb} className="failmark" />
-          <polyline points={line(realJ)} className="trace real" />
-          <polyline points={line(simJ)} className="trace sim" />
+          <polyline points={realLine} className="trace real" />
+          <polyline points={simLine} className="trace sim" />
           <line x1={px(f)} x2={px(f)} y1={0} y2={PH - pb} className="cursor" />
           <text x={pl} y={PH - 4} className="tick">0 s</text>
           <text x={PW - 6} y={PH - 4} className="tick" textAnchor="end">{sec(N - 1)} s</text>
