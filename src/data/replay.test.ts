@@ -28,6 +28,11 @@ describe('replay data', () => {
     expect(REPLAY._source.commit).toMatch(/^[0-9a-f]{40}$/)
     expect(REPLAY._source.dataset_sha256).toMatch(/^[0-9a-f]{64}$/)
   })
+  it('pins the event-log worst moments: delay 0 peaks on Elbow, longer delays on Rotation at one fast move', () => {
+    const got = DELAYS.map((d) => { const w = worstMoment(d); return [w.frame, REPLAY.joints[w.joint], w.gap.toFixed(2)] })
+    expect(got).toEqual([[297, 'Elbow', '3.62'], [390, 'Rotation', '3.27'], [398, 'Rotation', '6.27'],
+      [398, 'Rotation', '9.41'], [398, 'Rotation', '12.53'], [398, 'Rotation', '15.54']])
+  })
   it('the check question is true: error grows with every added frame of delay, and so does the worst gap', () => {
     for (const d of DELAYS.slice(1)) expect(meanErr(d)).toBeGreaterThan(meanErr(d - 1))
     expect(worstMoment(5).gap).toBeGreaterThan(worstMoment(0).gap)
