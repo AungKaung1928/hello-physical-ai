@@ -230,7 +230,7 @@ const ja: Strings = {
   },
 }
 
-// Burmese: written by the AI assistant, not yet read by a native speaker (study/physical-ai-field-guide.md, open questions).
+// Burmese: plain spoken register, enforced by src/i18n.my.test.ts; not yet read by a native speaker.
 const my: Strings = {
   title: 'Physical AI လက်စွဲ',
   tagline: 'စက်လက်တစ်ခုကို အစစ်မှတ်တမ်းကနေ ချိန်ညှိထားတဲ့ simulator အထိ လိုက်ကြည့်ပါမယ်။ ဂဏန်းတိုင်းဟာ ခြေရာခံထားတဲ့ ရလဒ်ဖိုင်က လာပါတယ်။',
