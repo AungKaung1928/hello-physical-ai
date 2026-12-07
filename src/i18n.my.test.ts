@@ -28,5 +28,7 @@ describe('Burmese register', () => {
   it('uses the same UI verbs as the earlier app', () => {
     expect(STRINGS.my.play).toBe('ဖွင့်')
     expect(STRINGS.my.pause).toBe('ခဏရပ်')
+    expect(STRINGS.my.keys).toContain('တစ်ဆင့်ချင်း') // Step
+    expect(STRINGS.my.keys).toContain(`Space: ${STRINGS.my.play}`)
   })
 })
