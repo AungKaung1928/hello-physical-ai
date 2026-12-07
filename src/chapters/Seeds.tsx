@@ -8,7 +8,7 @@ const SPEED = 3 // seeds per second while playing
 const XMIN = 0.6, XMAX = 1.0
 
 export function Seeds({ t }: { t: Strings }) {
-  const c = t.ch3
+  const c = t.seeds
   const [phys, setPhys] = useState('small')
   const { cursor, playing, toggle, scrub, onKey } = usePlayhead(SEEDS - 1, SPEED)
   const shown = Math.floor(cursor + 1e-6) + 1
@@ -17,18 +17,18 @@ export function Seeds({ t }: { t: Strings }) {
   const x = (v: number) => left + ((Math.max(v, XMIN) - XMIN) / (XMAX - XMIN)) * (W - left - right)
 
   return (
-    <section id="seeds" className="chapter" aria-labelledby="ch3-title">
-      <h2 id="ch3-title">{c.title}</h2>
+    <section id="seeds" className="chapter" aria-labelledby="seeds-title">
+      <h2 id="seeds-title">{c.title}</h2>
       <p className="lede">{c.intro}</p>
 
-      <div id="ch3-instrument" className="instrument" tabIndex={0} onKeyDown={onKey} aria-label={c.title} data-cursor={cursor.toFixed(2)}>
+      <div id="seeds-instrument" className="instrument" tabIndex={0} onKeyDown={onKey} aria-label={c.title} data-cursor={cursor.toFixed(2)}>
         <div className="controls">
           <div className="seg" role="group" aria-label={c.physLabel}>
             {EXPERT.physics.slice(1).map((p) => (
-              <button key={p} id={`ch3-phys-${p}`} aria-pressed={p === phys} onClick={() => setPhys(p)}>{p}</button>
+              <button key={p} id={`seeds-phys-${p}`} aria-pressed={p === phys} onClick={() => setPhys(p)}>{p}</button>
             ))}
           </div>
-          <button id="ch3-play" className="play" onClick={toggle} aria-label={playing ? t.pause : t.play}>{playing ? '❚❚' : '▶'}</button>
+          <button id="seeds-play" className="play" onClick={toggle} aria-label={playing ? t.pause : t.play}>{playing ? '❚❚' : '▶'}</button>
         </div>
         <p className="mono override">{phys} = {EXPERT.overrides[phys]}</p>
 
@@ -59,7 +59,7 @@ export function Seeds({ t }: { t: Strings }) {
         </svg>
 
         <div className="scrub">
-          <input id="ch3-cursor" type="range" min={0} max={SEEDS - 1} step={0.01} value={cursor} aria-label={`${c.seeds} ${shown} / ${SEEDS}`}
+          <input id="seeds-cursor" type="range" min={0} max={SEEDS - 1} step={0.01} value={cursor} aria-label={`${c.seeds} ${shown} / ${SEEDS}`}
             onChange={(e) => scrub(Number(e.target.value))} />
           <div className="ticks"><span className="on">{c.seeds} {shown} / {SEEDS}</span><span><i className="key base" /> nominal  <i className="key alt" /> {phys}</span></div>
         </div>

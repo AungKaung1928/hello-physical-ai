@@ -7,7 +7,7 @@ const N = EDGE.rounds.length
 const SPEED = 2 // rounds per second while playing
 
 export function Edge({ t }: { t: Strings }) {
-  const c = t.ch6
+  const c = t.edge
   const [stat, setStat] = useState<Stat>('p50')
   const { cursor, playing, toggle, scrub, onKey } = usePlayhead(N - 1, SPEED)
   const cur = Math.round(cursor)
@@ -19,18 +19,18 @@ export function Edge({ t }: { t: Strings }) {
   const cpp = ms(cur, 'cpp', stat), torch = ms(cur, 'torch', stat)
 
   return (
-    <section id="edge" className="chapter" aria-labelledby="ch6-title">
-      <h2 id="ch6-title">{c.title}</h2>
+    <section id="edge" className="chapter" aria-labelledby="edge-title">
+      <h2 id="edge-title">{c.title}</h2>
       <p className="lede">{c.intro}</p>
 
-      <div id="ch6-instrument" className="instrument" tabIndex={0} onKeyDown={onKey} aria-label={c.title} data-cursor={cursor.toFixed(2)}>
+      <div id="edge-instrument" className="instrument" tabIndex={0} onKeyDown={onKey} aria-label={c.title} data-cursor={cursor.toFixed(2)}>
         <div className="controls">
           <div className="seg" role="group" aria-label={c.statLabel}>
             {(['p50', 'p99'] as const).map((s) => (
-              <button key={s} id={`ch6-stat-${s}`} aria-pressed={s === stat} onClick={() => setStat(s)}>{c.stat[s]}</button>
+              <button key={s} id={`edge-stat-${s}`} aria-pressed={s === stat} onClick={() => setStat(s)}>{c.stat[s]}</button>
             ))}
           </div>
-          <button id="ch6-play" className="play" onClick={toggle} aria-label={playing ? t.pause : t.play}>{playing ? '❚❚' : '▶'}</button>
+          <button id="edge-play" className="play" onClick={toggle} aria-label={playing ? t.pause : t.play}>{playing ? '❚❚' : '▶'}</button>
         </div>
 
         <svg viewBox={`0 0 ${W} ${H}`} className="bars" role="img"
@@ -55,7 +55,7 @@ export function Edge({ t }: { t: Strings }) {
         </svg>
 
         <div className="scrub">
-          <input id="ch6-cursor" type="range" min={0} max={N - 1} step={0.01} value={cursor} aria-label={`${c.round} ${cur + 1} / ${N}`}
+          <input id="edge-cursor" type="range" min={0} max={N - 1} step={0.01} value={cursor} aria-label={`${c.round} ${cur + 1} / ${N}`}
             onChange={(e) => scrub(Number(e.target.value))} />
           <div className="ticks">{EDGE.rounds.map((_, k) => <span key={k} className={k === cur ? 'on' : ''}>{c.round} {k + 1}</span>)}</div>
         </div>

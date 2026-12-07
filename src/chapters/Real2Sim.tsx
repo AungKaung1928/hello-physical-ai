@@ -7,7 +7,7 @@ const LAST = STAGE_COUNT - 1
 const SPEED = 0.6 // stages per second while playing
 
 export function Real2Sim({ t }: { t: Strings }) {
-  const c = t.ch1
+  const c = t.real2sim
   const [set, setSet] = useState<SetId>('pickplace')
   const { cursor, playing, toggle, scrub, onKey } = usePlayhead(LAST, SPEED)
 
@@ -19,18 +19,18 @@ export function Real2Sim({ t }: { t: Strings }) {
   const scale = barMax / maxErr
 
   return (
-    <section id="real2sim" className="chapter" aria-labelledby="ch1-title">
-      <h2 id="ch1-title">{c.title}</h2>
+    <section id="real2sim" className="chapter" aria-labelledby="real2sim-title">
+      <h2 id="real2sim-title">{c.title}</h2>
       <p className="lede">{c.intro}</p>
 
-      <div id="ch1-instrument" className="instrument" tabIndex={0} onKeyDown={onKey} aria-label={c.title} data-cursor={cursor.toFixed(2)}>
+      <div id="real2sim-instrument" className="instrument" tabIndex={0} onKeyDown={onKey} aria-label={c.title} data-cursor={cursor.toFixed(2)}>
         <div className="controls">
           <div className="seg" role="group" aria-label={c.setLabel}>
             {(Object.keys(R2S.sets) as SetId[]).map((s) => (
-              <button key={s} id={`ch1-set-${s}`} aria-pressed={s === set} onClick={() => setSet(s)}>{c.sets[s]}</button>
+              <button key={s} id={`real2sim-set-${s}`} aria-pressed={s === set} onClick={() => setSet(s)}>{c.sets[s]}</button>
             ))}
           </div>
-          <button id="ch1-play" className="play" onClick={toggle} aria-label={playing ? t.pause : t.play}>{playing ? '❚❚' : '▶'}</button>
+          <button id="real2sim-play" className="play" onClick={toggle} aria-label={playing ? t.pause : t.play}>{playing ? '❚❚' : '▶'}</button>
         </div>
 
         <svg viewBox={`0 0 ${W} ${H}`} className="bars" role="img" aria-label={`${c.axis}: ${R2S.joints.map((j, i) => `${j} ${errs[i].toFixed(3)}`).join(', ')}`}>
@@ -54,7 +54,7 @@ export function Real2Sim({ t }: { t: Strings }) {
         </svg>
 
         <div className="scrub">
-          <input id="ch1-cursor" type="range" min={0} max={LAST} step={0.01} value={cursor} aria-label={c.stages[stageNow]}
+          <input id="real2sim-cursor" type="range" min={0} max={LAST} step={0.01} value={cursor} aria-label={c.stages[stageNow]}
             onChange={(e) => scrub(Number(e.target.value))} />
           <div className="ticks">{c.stageShort.map((s, i) => <span key={s} className={i === stageNow ? 'on' : ''}>{i} · {s}</span>)}</div>
         </div>

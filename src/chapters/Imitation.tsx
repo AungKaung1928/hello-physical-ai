@@ -8,7 +8,7 @@ const SPEED = 3 // seeds per second while playing
 const XMIN = 0.3, XMAX = 1.0
 
 export function Imitation({ t }: { t: Strings }) {
-  const c = t.ch4
+  const c = t.imitation
   const [phys, setPhys] = useState('laggy')
   const { cursor, playing, toggle, scrub, onKey } = usePlayhead(SEEDS - 1, SPEED)
   const shown = Math.floor(cursor + 1e-6) + 1
@@ -18,18 +18,18 @@ export function Imitation({ t }: { t: Strings }) {
   const v = actVsNominal(phys)
 
   return (
-    <section id="imitation" className="chapter" aria-labelledby="ch4-title">
-      <h2 id="ch4-title">{c.title}</h2>
+    <section id="imitation" className="chapter" aria-labelledby="imitation-title">
+      <h2 id="imitation-title">{c.title}</h2>
       <p className="lede">{c.intro}</p>
 
-      <div id="ch4-instrument" className="instrument" tabIndex={0} onKeyDown={onKey} aria-label={c.title} data-cursor={cursor.toFixed(2)}>
+      <div id="imitation-instrument" className="instrument" tabIndex={0} onKeyDown={onKey} aria-label={c.title} data-cursor={cursor.toFixed(2)}>
         <div className="controls">
           <div className="seg" role="group" aria-label={c.physLabel}>
             {ACT.physics.slice(1).map((p) => (
-              <button key={p} id={`ch4-phys-${p}`} aria-pressed={p === phys} onClick={() => setPhys(p)}>{p}</button>
+              <button key={p} id={`imitation-phys-${p}`} aria-pressed={p === phys} onClick={() => setPhys(p)}>{p}</button>
             ))}
           </div>
-          <button id="ch4-play" className="play" onClick={toggle} aria-label={playing ? t.pause : t.play}>{playing ? '❚❚' : '▶'}</button>
+          <button id="imitation-play" className="play" onClick={toggle} aria-label={playing ? t.pause : t.play}>{playing ? '❚❚' : '▶'}</button>
         </div>
 
         <svg viewBox={`0 0 ${W} ${H}`} className="bars" role="img" aria-label={`${c.axis}. ${phys}: ACT ${ACT.cells[phys].success_rate.toFixed(2)}, expert ${teacher(phys).success_rate.toFixed(2)}`}>
@@ -55,7 +55,7 @@ export function Imitation({ t }: { t: Strings }) {
         </svg>
 
         <div className="scrub">
-          <input id="ch4-cursor" type="range" min={0} max={SEEDS - 1} step={0.01} value={cursor} aria-label={`${c.seeds} ${shown} / ${SEEDS}`}
+          <input id="imitation-cursor" type="range" min={0} max={SEEDS - 1} step={0.01} value={cursor} aria-label={`${c.seeds} ${shown} / ${SEEDS}`}
             onChange={(e) => scrub(Number(e.target.value))} />
           <div className="ticks"><span className="on">{c.seeds} {shown} / {SEEDS}</span><span><i className="key base" /> {c.expert}  <i className="key alt" /> ACT</span></div>
         </div>
@@ -63,7 +63,7 @@ export function Imitation({ t }: { t: Strings }) {
         <div className="readout">
           <div><span className="k">{c.expert} · {phys}</span><span className="v">{teacher(phys).success_rate.toFixed(2)}</span></div>
           <div><span className="k">ACT · {phys}</span><span className="v">{ACT.cells[phys].success_rate.toFixed(2)}</span></div>
-          <div><span className="k">{c.drop}</span><span className={`v${v.beyondSpread ? ' outv' : ''}`}>{(v.delta >= 0 ? '+' : '') + v.delta.toFixed(2)} · {v.beyondSpread ? t.ch3.beyond : t.ch3.within}</span></div>
+          <div><span className="k">{c.drop}</span><span className={`v${v.beyondSpread ? ' outv' : ''}`}>{(v.delta >= 0 ? '+' : '') + v.delta.toFixed(2)} · {v.beyondSpread ? t.seeds.beyond : t.seeds.within}</span></div>
         </div>
         <p className="keys">{t.keys}</p>
       </div>

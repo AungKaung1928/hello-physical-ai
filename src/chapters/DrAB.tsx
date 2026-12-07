@@ -8,7 +8,7 @@ const SPEED = 3 // training seeds per second while playing
 const YMIN = 0.3, YMAX = 1.0
 
 export function DrAB({ t }: { t: Strings }) {
-  const c = t.ch5
+  const c = t.drab
   const [cellId, setCellId] = useState('laggy')
   const { cursor, playing, toggle, scrub, onKey } = usePlayhead(N - 1, SPEED)
   const shown = Math.floor(cursor + 1e-6) + 1
@@ -19,18 +19,18 @@ export function DrAB({ t }: { t: Strings }) {
   const sig = Math.abs(p.t) >= DRAB.t_crit_4df_p05
 
   return (
-    <section id="drab" className="chapter" aria-labelledby="ch5-title">
-      <h2 id="ch5-title">{c.title}</h2>
+    <section id="drab" className="chapter" aria-labelledby="drab-title">
+      <h2 id="drab-title">{c.title}</h2>
       <p className="lede">{c.intro}</p>
 
-      <div id="ch5-instrument" className="instrument" tabIndex={0} onKeyDown={onKey} aria-label={c.title} data-cursor={cursor.toFixed(2)}>
+      <div id="drab-instrument" className="instrument" tabIndex={0} onKeyDown={onKey} aria-label={c.title} data-cursor={cursor.toFixed(2)}>
         <div className="controls">
           <div className="seg" role="group" aria-label={c.physLabel}>
             {CELLS.map((k) => (
-              <button key={k} id={`ch5-cell-${k}`} aria-pressed={k === cellId} onClick={() => setCellId(k)}>{k}</button>
+              <button key={k} id={`drab-cell-${k}`} aria-pressed={k === cellId} onClick={() => setCellId(k)}>{k}</button>
             ))}
           </div>
-          <button id="ch5-play" className="play" onClick={toggle} aria-label={playing ? t.pause : t.play}>{playing ? '❚❚' : '▶'}</button>
+          <button id="drab-play" className="play" onClick={toggle} aria-label={playing ? t.pause : t.play}>{playing ? '❚❚' : '▶'}</button>
         </div>
 
         <svg viewBox={`0 0 ${W} ${H}`} className="bars" role="img"
@@ -58,7 +58,7 @@ export function DrAB({ t }: { t: Strings }) {
         <p className="mono override">B − A: {cell.diff.slice(0, shown).map((d, i) => `${c.seed} ${DRAB.train_seeds[i]} ${(d >= 0 ? '+' : '') + d.toFixed(3)}`).join(' · ')}</p>
 
         <div className="scrub">
-          <input id="ch5-cursor" type="range" min={0} max={N - 1} step={0.01} value={cursor} aria-label={`${c.seeds} ${shown} / ${N}`}
+          <input id="drab-cursor" type="range" min={0} max={N - 1} step={0.01} value={cursor} aria-label={`${c.seeds} ${shown} / ${N}`}
             onChange={(e) => scrub(Number(e.target.value))} />
           <div className="ticks"><span className="on">{c.seeds} {shown} / {N}</span><span><i className="key alt" /> {c.bAheadKey}  <i className="key base" /> {c.aAheadKey}</span></div>
         </div>

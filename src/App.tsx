@@ -8,12 +8,12 @@ import { DrAB } from './chapters/DrAB'
 import { Edge } from './chapters/Edge'
 
 const CHAPTERS = [
-  { id: 'real2sim', nav: (t: Strings) => t.ch1.nav, View: Real2Sim },
-  { id: 'spread', nav: (t: Strings) => t.ch2.nav, View: Spread },
-  { id: 'seeds', nav: (t: Strings) => t.ch3.nav, View: Seeds },
-  { id: 'imitation', nav: (t: Strings) => t.ch4.nav, View: Imitation },
-  { id: 'drab', nav: (t: Strings) => t.ch5.nav, View: DrAB },
-  { id: 'edge', nav: (t: Strings) => t.ch6.nav, View: Edge },
+  { id: 'real2sim', nav: (t: Strings) => t.real2sim.nav, View: Real2Sim },
+  { id: 'spread', nav: (t: Strings) => t.spread.nav, View: Spread },
+  { id: 'seeds', nav: (t: Strings) => t.seeds.nav, View: Seeds },
+  { id: 'imitation', nav: (t: Strings) => t.imitation.nav, View: Imitation },
+  { id: 'drab', nav: (t: Strings) => t.drab.nav, View: DrAB },
+  { id: 'edge', nav: (t: Strings) => t.edge.nav, View: Edge },
 ] as const
 const chapterFromHash = () => Math.max(0, CHAPTERS.findIndex((c) => '#' + c.id === location.hash))
 

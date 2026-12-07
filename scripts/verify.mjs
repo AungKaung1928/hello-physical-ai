@@ -63,7 +63,8 @@ try {
     const phone = chrome(`${BASE}phone.html?lang=${lang}${hash}`, { size: '600,1500', budget: 4000 }).dom.match(/PHONE (\d+)/)
     check(phone && Number(phone[1]) <= 390, `390 px ${lang} ${hash}: no horizontal scroll (scrollWidth ${phone?.[1]})`)
   }
-  for (const [n, hash] of [['ch1', '#real2sim'], ['ch2', '#spread'], ['ch3', '#seeds'], ['ch4', '#imitation'], ['ch5', '#drab'], ['ch6', '#edge']]) for (const theme of ['light', 'dark']) {
+  for (const hash of HASHES) for (const theme of ['light', 'dark']) {
+    const n = hash.slice(1)
     chrome(`${BASE}?theme=${theme}${hash}`, { size: '1280,1200', shot: `${n}-1280-${theme}.png`, budget: 6000 })
     chrome(`${BASE}phone.html?theme=${theme}${hash}`, { size: '390,1500', shot: `${n}-390-${theme}.png`, budget: 6000 })
     for (const w of ['1280', '390']) check(existsSync(join(OUT, `${n}-${w}-${theme}.png`)), `screenshot ${n}-${w}-${theme}.png`)

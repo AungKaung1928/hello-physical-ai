@@ -10,7 +10,7 @@ const en = {
   pause: 'Pause',
   keys: 'Left / Right: step  ·  Space: play',
   source: 'Source',
-  ch1: {
+  real2sim: {
     nav: 'Does the sim match the real arm?',
     title: 'Does the simulator match the real arm?',
     intro: 'A real SO-ARM100 arm was driven by recorded commands. The same commands were replayed in MuJoCo, and the joint angles were compared. Tracking error = mean absolute angle difference, in degrees, on held-out episodes (episodes the fit never saw). Fitting = searching for simulator settings that make the replay match the real log: first the joint offsets (the constant angle between the real servo reading and the simulator zero), then the motor and friction parameters.',
@@ -28,7 +28,7 @@ const en = {
     log: 'Event log',
     check: 'Check: after the full fit, Elbow is still the worst joint on both tasks. Offsets only shift the zero angle; why can a constant shift not remove an error that changes with load?',
   },
-  ch2: {
+  spread: {
     nav: 'Does training cover the real arm?',
     title: 'Does domain randomization cover the real arm?',
     intro: 'A policy is the controller that turns what the robot senses into its next command. Domain randomization (DR) trains a policy on many random versions of the simulator, so the real robot looks like one more version. Here the motor gain (kp) and joint friction (frictionloss) were refitted on each of 20 real episodes alone. Each dot is one episode, as a factor of the simulator value (dashed line = ×1). The shaded band is the range the DR config samples.',
@@ -39,7 +39,7 @@ const en = {
     outsideLabel: 'episodes outside the band',
     check: 'Check: with the default DR, all 20 real friction fits sit above the band. What does a policy trained on that band never see, and why does widening only frictionloss fix it?',
   },
-  ch3: {
+  seeds: {
     nav: 'Is the gap real or seed noise?',
     title: 'Is the gap real, or seed noise?',
     intro: 'A scripted expert (hand-written controller, no learning) ran each task under nominal physics and under changed physics. Each cell is 100 episodes on each of 5 random seeds (a seed fixes the random start of every episode: the arm start pose and the cube angle). A gap only counts if it is wider than the seed spread: here, the two mean ± 1 std (standard deviation) bands do not touch.',
@@ -52,7 +52,7 @@ const en = {
     within: 'within',
     check: 'Check: push sits inside the seed spread under every physics change, while small drops lift by 0.20. Which result says the physics matters, and which says the scripted push itself is the limit?',
   },
-  ch4: {
+  imitation: {
     nav: 'Does the learned policy hold up?',
     title: 'Does the imitation policy hold up when physics changes?',
     intro: 'ACT (Action Chunking with Transformers) was trained by behaviour cloning: it copies the scripted expert from recorded demonstrations on the lift task. Both were run on the same physics cells, 100 episodes on each of 5 seeds. Blue = expert (the teacher), orange = ACT (the student).',
@@ -63,7 +63,7 @@ const en = {
     drop: 'ACT vs its nominal',
     check: 'Check: on the fitted real-servo physics (real_fit) ACT stays inside its seed spread, but with 3 steps of latency (laggy) it drops while the expert does not. What does the student lack that the teacher has?',
   },
-  ch6: {
+  edge: {
     nav: 'Is the policy fast enough on the device?',
     title: 'Is the policy fast enough to run on the robot computer?',
     intro: 'One policy step (camera image + joint state in, a chunk of actions out) was timed 1000 times per round, 5 rounds, on 1 CPU thread: PyTorch, the same network exported to ONNX and run by ONNX Runtime from Python, and the same ONNX file run from C++. ONNX is a file format for trained networks that runtimes other than PyTorch can load. The arm is controlled at 20 Hz, so each step has a 50 ms budget. The small ticks under each bar are the other rounds.',
@@ -77,7 +77,7 @@ const en = {
     parity: 'max |C++ - PyTorch| output',
     check: 'Check: switch to p99. The C++ p99 moves between 0.66 and 2.75 ms across rounds while its p50 stays near 0.35 to 0.44 ms. Why does a laptop running other jobs make a p99 claim unsafe, and what would you change before claiming one on a Jetson?',
   },
-  ch5: {
+  drab: {
     nav: 'Did centring DR on the real fit help?',
     title: 'Did centring domain randomization on the real fit help?',
     intro: 'A reinforcement learning (RL) policy for lift was fine-tuned twice per training seed with the same recipe. Arm A used the default DR ranges. Arm B narrowed motor gain and friction onto the band of real per-episode fits from chapter 2. Both were then scored on the same physics cells. Each line is one training seed: A on the left, B on the right. A paired test compares B with A inside each seed.',
@@ -106,7 +106,7 @@ const ja: Strings = {
   pause: '一時停止',
   keys: '← / →: 1 段階移動  ·  Space: 再生',
   source: '出典',
-  ch1: {
+  real2sim: {
     nav: 'シミュレータは実機と一致するか？',
     title: 'シミュレータは実機アームと一致するか？',
     intro: '実機の SO-ARM100 を記録済みの指令で動かした。同じ指令を MuJoCo で再生し、関節角を比較する。追従誤差 = 角度差の絶対値の平均（度）。評価はホールドアウトのエピソード（同定に使っていないエピソード）で行う。同定 = 再生が実機ログに合うようにシミュレータの設定を探すこと: まず関節オフセット（実機サーボの読み値とシミュレータのゼロとの一定の角度差）、次にモータと摩擦のパラメータ。',
@@ -124,7 +124,7 @@ const ja: Strings = {
     log: 'イベントログ',
     check: '確認: 全同定の後も、両タスクで最悪の関節は Elbow のまま。オフセットはゼロ角をずらすだけ。負荷で変わる誤差を一定のずれで消せないのはなぜか？',
   },
-  ch2: {
+  spread: {
     nav: '学習は実機をカバーしているか？',
     title: 'ドメインランダム化は実機をカバーしているか？',
     intro: '方策（policy）とは、ロボットが感じ取ったものを次の指令に変える制御器のこと。ドメインランダム化（DR）は、ランダムに変えた多数のシミュレータで方策を学習させ、実機をその 1 つとして扱えるようにする手法。ここでは実機 20 エピソードそれぞれ単独で、モータゲイン（kp）と関節摩擦（frictionloss）を再同定した。点 1 つが 1 エピソードで、シミュレータ値に対する倍率で示す（破線 = ×1）。網掛けの帯が DR 設定のサンプル範囲。',
@@ -135,7 +135,7 @@ const ja: Strings = {
     outsideLabel: '帯の外のエピソード',
     check: '確認: 既定の DR では、実機の摩擦同定 20 個すべてが帯より上にある。この帯で学習した方策が一度も見ないものは何か？ なぜ frictionloss だけを広げれば解決するのか？',
   },
-  ch3: {
+  seeds: {
     nav: '差は本物か、シードのばらつきか？',
     title: '差は本物か、それともシードのばらつきか？',
     intro: 'スクリプトのエキスパート（手書きの制御器、学習なし）で各タスクを既定の物理と変更した物理の下で実行した。各セルは乱数シード 5 個それぞれで 100 エピソード（シードは各エピソードのランダムな初期状態を固定する: アームの初期姿勢とキューブの角度）。差として数えるのは、シードのばらつきより大きい場合だけ: ここでは平均 ± 1 標準偏差の帯どうしが重ならないこと。',
@@ -148,7 +148,7 @@ const ja: Strings = {
     within: '範囲内',
     check: '確認: push はどの物理変更でもシードのばらつきの範囲内に収まるが、small では lift が 0.20 下がる。物理が効いていると示すのはどちらで、スクリプトの push 自体が限界だと示すのはどちらか？',
   },
-  ch4: {
+  imitation: {
     nav: '学習した方策は耐えるか？',
     title: '模倣学習の方策は物理が変わっても耐えるか？',
     intro: 'ACT（Action Chunking with Transformers）は行動模倣で学習した: lift タスクで記録したデモから、スクリプトのエキスパートを真似る。両者を同じ物理セルで、シード 5 個それぞれ 100 エピソード実行した。青 = エキスパート（教師）、橙 = ACT（生徒）。',
@@ -159,7 +159,7 @@ const ja: Strings = {
     drop: 'ACT の既定物理との差',
     check: '確認: 実機サーボに同定した物理（real_fit）では ACT はシードのばらつきの範囲内だが、3 ステップの遅延（laggy）ではエキスパートは落ちないのに ACT は落ちる。教師にあって生徒にないものは何か？',
   },
-  ch6: {
+  edge: {
     nav: '方策はデバイス上で十分速いか？',
     title: '方策はロボットのコンピュータ上で動くほど速いか？',
     intro: '方策の 1 ステップ（カメラ画像 + 関節状態を入れ、行動のチャンクを出す）を、1 ラウンドあたり 1000 回、5 ラウンド、CPU 1 スレッドで計測した: PyTorch、同じネットワークを ONNX に書き出して Python から ONNX Runtime で実行、同じ ONNX ファイルを C++ から実行。ONNX は学習済みネットワークのファイル形式で、PyTorch 以外のランタイムでも読み込める。アームは 20 Hz で制御するので、1 ステップの予算は 50 ms。各バーの下の小さな目盛りは他のラウンドの値。',
@@ -173,7 +173,7 @@ const ja: Strings = {
     parity: '出力の最大 |C++ - PyTorch|',
     check: '確認: p99 に切り替える。C++ の p99 はラウンドごとに 0.66 から 2.75 ms まで動くが、p50 は 0.35 から 0.44 ms 付近にとどまる。他のジョブが動くノート PC で p99 を主張するのが危ないのはなぜか？ Jetson で主張する前に何を変えるか？',
   },
-  ch5: {
+  drab: {
     nav: 'DR を実機同定に寄せて効果はあったか？',
     title: 'ドメインランダム化を実機同定の値に寄せて効果はあったか？',
     intro: 'lift の強化学習（RL）方策を、学習シードごとに同じレシピで二度ファインチューニングした。アーム A は既定の DR 範囲、アーム B はモータゲインと摩擦を第 2 章の実機エピソードごとの同定値の帯に狭めた。その後、両方を同じ物理セルで評価した。線 1 本が学習シード 1 個: 左が A、右が B。対応のある検定で、各シードの中で B と A を比べる。',
@@ -202,7 +202,7 @@ const my: Strings = {
   pause: 'ခဏရပ်ရန်',
   keys: '← / →: တစ်ဆင့်ရွှေ့  ·  Space: ဖွင့်',
   source: 'ရင်းမြစ်',
-  ch1: {
+  real2sim: {
     nav: 'Simulator သည် စက်လက်အစစ်နှင့် ကိုက်ညီသလား?',
     title: 'Simulator သည် စက်လက်အစစ်နှင့် ကိုက်ညီသလား?',
     intro: 'SO-ARM100 စက်လက်အစစ်ကို မှတ်တမ်းတင်ထားသော command များဖြင့် မောင်းခဲ့သည်။ တူညီသော command များကို MuJoCo တွင် ပြန်ဖွင့်ပြီး joint ထောင့်များကို နှိုင်းယှဉ်သည်။ Tracking error = ထောင့်ကွာခြားချက် absolute တန်ဖိုး၏ ပျမ်းမျှ (ဒီဂရီ)၊ held-out episode များ (fit တွင် မသုံးခဲ့သော episode များ) ပေါ်တွင် တိုင်းသည်။ Fit လုပ်ခြင်း = ပြန်ဖွင့်ချက်သည် မှတ်တမ်းအစစ်နှင့် ကိုက်ညီစေမည့် simulator setting များကို ရှာခြင်း: ပထမ joint offset (servo အစစ်၏ ဖတ်ချက်နှင့် simulator သုည ကြားရှိ ကိန်းသေ ထောင့်ကွာ)၊ ထို့နောက် motor နှင့် friction parameter များ။',
@@ -220,7 +220,7 @@ const my: Strings = {
     log: 'ဖြစ်ရပ်မှတ်တမ်း',
     check: 'စစ်ဆေးရန်: အပြည့် fit ပြီးနောက်တွင်လည်း task နှစ်ခုလုံး၌ Elbow သည် အဆိုးဆုံး joint ဖြစ်နေဆဲ။ Offset သည် သုည ထောင့်ကိုသာ ရွှေ့သည်။ ဝန်အလိုက် ပြောင်းလဲသော error ကို ကိန်းသေ ရွှေ့ခြင်းဖြင့် အဘယ်ကြောင့် မဖယ်ရှားနိုင်သနည်း?',
   },
-  ch2: {
+  spread: {
     nav: 'Training သည် စက်လက်အစစ်ကို လွှမ်းခြုံသလား?',
     title: 'Domain randomization သည် စက်လက်အစစ်ကို လွှမ်းခြုံသလား?',
     intro: 'Policy ဆိုသည်မှာ စက်ရုပ်၏ အာရုံခံချက်ကို နောက် command အဖြစ် ပြောင်းပေးသော controller ဖြစ်သည်။ Domain randomization (DR) သည် ကျပန်းပြောင်းထားသော simulator များစွာပေါ်တွင် policy ကို လေ့ကျင့်ပြီး စက်ရုပ်အစစ်ကို နောက်ထပ် ဗားရှင်းတစ်ခုလို မြင်စေသည်။ ဤနေရာတွင် motor gain (kp) နှင့် joint friction (frictionloss) ကို episode အစစ် 20 ခု တစ်ခုချင်းစီဖြင့် သီးခြား ပြန် fit လုပ်ခဲ့သည်။ အစက်တစ်ခုစီသည် episode တစ်ခုဖြစ်ပြီး simulator တန်ဖိုး၏ အဆ ဖြင့် ပြသည် (မျဉ်းပြတ် = ×1)။ အရိပ်ခြယ်ထားသော ဘန်းသည် DR config ၏ sample အပိုင်းအခြား ဖြစ်သည်။',
@@ -231,7 +231,7 @@ const my: Strings = {
     outsideLabel: 'ဘန်းအပြင်ဘက်ရှိ episode များ',
     check: 'စစ်ဆေးရန်: default DR တွင် friction fit အစစ် 20 ခုလုံးသည် ဘန်းအထက်တွင် ရှိသည်။ ဤဘန်းဖြင့် လေ့ကျင့်ထားသော policy သည် ဘာကို တစ်ခါမှ မမြင်ရသနည်း? frictionloss တစ်ခုတည်းကို ချဲ့ခြင်းဖြင့် အဘယ်ကြောင့် ပြေလည်သနည်း?',
   },
-  ch3: {
+  seeds: {
     nav: 'ကွာဟချက်သည် အစစ်လား၊ seed ကွဲပြားမှုလား?',
     title: 'ကွာဟချက်သည် အစစ်လား၊ seed ကွဲပြားမှုလား?',
     intro: 'Scripted expert (လက်ဖြင့်ရေးထားသော controller၊ learning မပါ) ဖြင့် task တစ်ခုစီကို nominal physics နှင့် ပြောင်းထားသော physics အောက်တွင် run ခဲ့သည်။ Cell တစ်ခုစီသည် random seed 5 ခု တစ်ခုစီတွင် episode 100 ဖြစ်သည် (seed သည် episode တိုင်း၏ ကျပန်း အစအနေအထားကို သတ်မှတ်သည်: စက်လက်၏ စတင်ပုံစံနှင့် cube ၏ ထောင့်)။ Seed ကွဲပြားမှုထက် ကျယ်မှသာ ကွာဟချက်အဖြစ် ရေတွက်သည်: ဤနေရာတွင် mean ± 1 std (standard deviation) ဘန်း နှစ်ခု မထိခြင်း ဖြစ်သည်။',
@@ -244,7 +244,7 @@ const my: Strings = {
     within: 'အတွင်း',
     check: 'စစ်ဆေးရန်: push သည် physics ပြောင်းလဲမှုတိုင်းတွင် seed ကွဲပြားမှုအတွင်း ရှိသော်လည်း small တွင် lift သည် 0.20 ကျသည်။ Physics အရေးကြီးကြောင်း မည်သည့်ရလဒ်က ပြပြီး scripted push ကိုယ်တိုင်က ကန့်သတ်ချက်ဖြစ်ကြောင်း မည်သည့်ရလဒ်က ပြသနည်း?',
   },
-  ch4: {
+  imitation: {
     nav: 'သင်ယူထားသော policy သည် ခံနိုင်သလား?',
     title: 'Physics ပြောင်းသောအခါ imitation policy သည် ခံနိုင်သလား?',
     intro: 'ACT (Action Chunking with Transformers) ကို behaviour cloning ဖြင့် လေ့ကျင့်ခဲ့သည်: lift task တွင် မှတ်တမ်းတင်ထားသော demonstration များမှ scripted expert ကို အတုခိုးသည်။ နှစ်ခုလုံးကို physics cell တူတူတွင် seed 5 ခု တစ်ခုစီ၌ episode 100 စီ run ခဲ့သည်။ အပြာ = expert (ဆရာ)၊ လိမ္မော် = ACT (တပည့်)။',
@@ -255,7 +255,7 @@ const my: Strings = {
     drop: 'ACT ၏ nominal နှင့် ကွာဟချက်',
     check: 'စစ်ဆေးရန်: fit လုပ်ထားသော servo physics (real_fit) တွင် ACT သည် seed ကွဲပြားမှုအတွင်း ရှိသော်လည်း latency 3 step (laggy) တွင် expert မကျဘဲ ACT ကျသည်။ ဆရာတွင်ရှိပြီး တပည့်တွင် မရှိသည်မှာ ဘာနည်း?',
   },
-  ch6: {
+  edge: {
     nav: 'Policy သည် device ပေါ်တွင် လုံလောက်စွာ မြန်သလား?',
     title: 'Policy သည် စက်ရုပ်ကွန်ပျူတာပေါ်တွင် run နိုင်လောက်အောင် မြန်သလား?',
     intro: 'Policy step တစ်ခု (camera ပုံ + joint state ထည့်၊ action chunk ထုတ်) ကို round တစ်ခုလျှင် 1000 ကြိမ်၊ round 5 ခု၊ CPU thread 1 ခုဖြင့် အချိန်တိုင်းခဲ့သည်: PyTorch၊ တူညီသော network ကို ONNX သို့ export လုပ်ပြီး Python မှ ONNX Runtime ဖြင့် run ခြင်း၊ တူညီသော ONNX ဖိုင်ကို C++ မှ run ခြင်း။ ONNX သည် လေ့ကျင့်ပြီး network များအတွက် ဖိုင်ပုံစံဖြစ်ပြီး PyTorch မဟုတ်သော runtime များကလည်း ဖွင့်နိုင်သည်။ စက်လက်ကို 20 Hz ဖြင့် ထိန်းသောကြောင့် step တစ်ခုစီ၏ budget သည် 50 ms ဖြစ်သည်။ Bar တစ်ခုစီအောက်ရှိ အမှတ်အသားငယ်များသည် အခြား round များ ဖြစ်သည်။',
@@ -269,7 +269,7 @@ const my: Strings = {
     parity: 'output အများဆုံး |C++ - PyTorch|',
     check: 'စစ်ဆေးရန်: p99 သို့ ပြောင်းပါ။ C++ p99 သည် round အလိုက် 0.66 မှ 2.75 ms အထိ ပြောင်းသော်လည်း p50 သည် 0.35 မှ 0.44 ms ဝန်းကျင်တွင် ရှိနေသည်။ အခြား job များ run နေသော laptop ပေါ်တွင် p99 ကို ကြေညာခြင်းသည် အဘယ်ကြောင့် မလုံခြုံသနည်း? Jetson ပေါ်တွင် ကြေညာမီ ဘာကို ပြောင်းမည်နည်း?',
   },
-  ch5: {
+  drab: {
     nav: 'DR ကို fit အစစ်ပေါ် ဗဟိုပြုခြင်း အကျိုးရှိသလား?',
     title: 'Domain randomization ကို fit အစစ်ပေါ် ဗဟိုပြုခြင်း အကျိုးရှိသလား?',
     intro: 'lift အတွက် reinforcement learning (RL) policy ကို training seed တစ်ခုစီတွင် recipe တူဖြင့် နှစ်ကြိမ် fine-tune လုပ်ခဲ့သည်။ Arm A သည် default DR range များကို သုံးသည်။ Arm B သည် motor gain နှင့် friction ကို အခန်း 2 မှ episode အစစ်တစ်ခုချင်း fit ဘန်းပေါ်သို့ ကျဉ်းထားသည်။ ထို့နောက် နှစ်ခုလုံးကို physics cell တူတူတွင် အမှတ်ပေးခဲ့သည်။ မျဉ်းတစ်ကြောင်းစီသည် training seed တစ်ခုဖြစ်သည်: ဘယ်ဘက် A၊ ညာဘက် B။ Paired test သည် seed တစ်ခုစီအတွင်း B ကို A နှင့် နှိုင်းယှဉ်သည်။',

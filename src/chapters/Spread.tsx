@@ -8,7 +8,7 @@ const SPEED = 6 // episodes per second while playing
 const XMAX = 3.6
 
 export function Spread({ t }: { t: Strings }) {
-  const c = t.ch2
+  const c = t.spread
   const [dr, setDr] = useState<DrId>('default')
   const { cursor, playing, toggle, scrub, onKey } = usePlayhead(N - 1, SPEED)
   const cur = Math.round(cursor)
@@ -17,18 +17,18 @@ export function Spread({ t }: { t: Strings }) {
   const x = (f: number) => left + (f / XMAX) * (W - left - right)
 
   return (
-    <section id="spread" className="chapter" aria-labelledby="ch2-title">
-      <h2 id="ch2-title">{c.title}</h2>
+    <section id="spread" className="chapter" aria-labelledby="spread-title">
+      <h2 id="spread-title">{c.title}</h2>
       <p className="lede">{c.intro}</p>
 
-      <div id="ch2-instrument" className="instrument" tabIndex={0} onKeyDown={onKey} aria-label={c.title} data-cursor={cursor.toFixed(2)}>
+      <div id="spread-instrument" className="instrument" tabIndex={0} onKeyDown={onKey} aria-label={c.title} data-cursor={cursor.toFixed(2)}>
         <div className="controls">
           <div className="seg" role="group" aria-label={c.drLabel}>
             {(Object.keys(SPREAD.dr) as DrId[]).map((d) => (
-              <button key={d} id={`ch2-dr-${d}`} aria-pressed={d === dr} onClick={() => setDr(d)}>{c.dr[d]}</button>
+              <button key={d} id={`spread-dr-${d}`} aria-pressed={d === dr} onClick={() => setDr(d)}>{c.dr[d]}</button>
             ))}
           </div>
-          <button id="ch2-play" className="play" onClick={toggle} aria-label={playing ? t.pause : t.play}>{playing ? '❚❚' : '▶'}</button>
+          <button id="spread-play" className="play" onClick={toggle} aria-label={playing ? t.pause : t.play}>{playing ? '❚❚' : '▶'}</button>
         </div>
 
         <svg viewBox={`0 0 ${W} ${H}`} className="bars" role="img"
@@ -56,7 +56,7 @@ export function Spread({ t }: { t: Strings }) {
         </svg>
 
         <div className="scrub">
-          <input id="ch2-cursor" type="range" min={0} max={N - 1} step={0.01} value={cursor} aria-label={`${c.episode} ${SPREAD.episodes[cur]}`}
+          <input id="spread-cursor" type="range" min={0} max={N - 1} step={0.01} value={cursor} aria-label={`${c.episode} ${SPREAD.episodes[cur]}`}
             onChange={(e) => scrub(Number(e.target.value))} />
           <div className="ticks"><span>{c.episode} {SPREAD.episodes[0]}</span><span className="on">{c.episode} {SPREAD.episodes[cur]}</span><span>{c.episode} {SPREAD.episodes[N - 1]}</span></div>
         </div>
