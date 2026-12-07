@@ -86,6 +86,8 @@ h2 { font-size: 1.25rem; }
 .alt .seed, .key.alt { fill: var(--worst); background: var(--worst); }
 .base .sd { stroke: var(--bar); stroke-width: 2; }
 .alt .sd { stroke: var(--worst); stroke-width: 2; }
+.third .seed, .key.third { fill: var(--target); background: var(--target); }
+.third .sd { stroke: var(--target); stroke-width: 2; }
 .key { display: inline-block; width: 8px; height: 8px; border-radius: 50%; }
 .deltas { width: 100%; border-collapse: collapse; font: 13px var(--mono); font-variant-numeric: tabular-nums; }
 .deltas th, .deltas td { text-align: right; padding: 4px 6px; border-bottom: 1px solid var(--line); }

@@ -4,6 +4,7 @@ import { STRINGS } from './i18n'
 import { ACT } from './data/act'
 import { DRAB, paired } from './data/drab'
 import { EDGE, periodMs, range } from './data/edge'
+import { LANGUAGE, cell } from './data/language'
 import { EXPERT, vsNominal } from './data/expert'
 import { DELAYS, REPLAY, meanErr } from './data/replay'
 import { SPREAD, outsideCount } from './data/spread'
@@ -39,6 +40,8 @@ const EXPECTED: Record<string, string[]> = {
   '.edge.stat.p99': [DEF(99), DEF(1), DEF(100)],
   '.edge.share': [String(periodMs)],
   '.edge.check': [DEF(99), DEF(99), ...range('cpp', 'p99').map((x) => f(x, 2)), DEF(50), ...range('cpp', 'p50').map((x) => f(x, 2)), DEF(99)],
+  '.language.intro': [String(LANGUAGE.n_episodes), String(LANGUAGE.n_seeds), DEF(1)],
+  '.language.check': [f(cell('minilm', 'seen').success_rate, 3), f(cell('minilm', 'combo').success_rate, 3)],
 }
 
 const leaves = (v: unknown, p = ''): [string, string][] =>

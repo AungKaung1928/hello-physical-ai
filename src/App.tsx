@@ -7,6 +7,7 @@ import { Seeds } from './chapters/Seeds'
 import { Imitation } from './chapters/Imitation'
 import { DrAB } from './chapters/DrAB'
 import { Edge } from './chapters/Edge'
+import { Language } from './chapters/Language'
 
 export const CHAPTERS = [
   { id: 'real2sim', nav: (t: Strings) => t.real2sim.nav, View: Real2Sim },
@@ -16,6 +17,7 @@ export const CHAPTERS = [
   { id: 'imitation', nav: (t: Strings) => t.imitation.nav, View: Imitation },
   { id: 'drab', nav: (t: Strings) => t.drab.nav, View: DrAB },
   { id: 'edge', nav: (t: Strings) => t.edge.nav, View: Edge },
+  { id: 'language', nav: (t: Strings) => t.language.nav, View: Language },
 ] as const
 const chapterFromHash = () => Math.max(0, CHAPTERS.findIndex((c) => '#' + c.id === location.hash))
 

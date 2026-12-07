@@ -42,7 +42,7 @@ writeFileSync(join(ROOT, 'dist/phone.html'), `<!doctype html><html><body style="
 const vite = spawn(join(ROOT, 'node_modules/.bin/vite'), ['preview', '--port', String(PORT), '--strictPort', '--host', '127.0.0.1'], { cwd: ROOT, stdio: 'ignore' })
 try {
   for (let i = 0; i < 50; i++) { try { await fetch(BASE); break } catch { await new Promise((r) => setTimeout(r, 200)) } }
-  const HASHES = ['#real2sim', '#replay', '#spread', '#seeds', '#imitation', '#drab', '#edge']
+  const HASHES = ['#real2sim', '#replay', '#spread', '#seeds', '#imitation', '#drab', '#edge', '#language']
   const TITLES = { en: 'Physical AI field guide', ja: 'フィジカル AI フィールドガイド', my: 'Physical AI လက်စွဲ' }
   for (const [lang, title] of Object.entries(TITLES)) {
     for (const hash of HASHES) {
@@ -54,7 +54,7 @@ try {
     }
   }
   // Reduced motion: every chapter opens on its last frame (stage / episode / seed / round), no autoplay.
-  const LAST = { '#real2sim': 2, '#replay': 472, '#spread': 19, '#seeds': 4, '#imitation': 4, '#drab': 4, '#edge': 4 }
+  const LAST = { '#real2sim': 2, '#replay': 472, '#spread': 19, '#seeds': 4, '#imitation': 4, '#drab': 4, '#edge': 4, '#language': 2 }
   for (const hash of HASHES) {
     const c = cursorOf(chrome(BASE + hash, { reduce: true }).dom)
     check(c === LAST[hash], `reduced motion ${hash}: still frame at the last step (cursor ${c})`)
