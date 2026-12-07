@@ -34,6 +34,11 @@ Chapter 7 times one policy step on 1 CPU thread over 5 rounds: median 1.28 to 2.
 from C++ with ONNX Runtime, under 1 % of the 50 ms control period. The C++ p99 moves between 0.66 and 2.75 ms across
 rounds on a laptop running other jobs, so the chapter makes no p99 claim.
 
+Chapter 8 scores a language-conditioned policy on instructions it was not trained on, 20 episodes on each of 5 seeds
+per cell. With a MiniLM text encoder and FiLM, success is 0.110 on training sentences, 0.097 on new sentence templates
+and 0.027 on task and colour pairs never trained together; the seed spread (0.081, 0.060, 0.046) is as large as the
+values, and the seen split is already low, which limits what the held-out splits can show.
+
 ## Run it
 
 Node 22.
