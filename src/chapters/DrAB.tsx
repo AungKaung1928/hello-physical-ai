@@ -41,8 +41,8 @@ export function DrAB({ t }: { t: Strings }) {
               <text x={52} y={y(g) + 4} className="tick" textAnchor="end">{g.toFixed(1)}</text>
             </g>
           ))}
-          <text x={xa} y={H - 8} textAnchor="middle" className="jname">A · {c.armA}</text>
-          <text x={xb} y={H - 8} textAnchor="middle" className="jname">B · {c.armB}</text>
+          <text x={60} y={H - 8} textAnchor="start" className="jname">A · {c.armA}</text>
+          <text x={W - 4} y={H - 8} textAnchor="end" className="jname">B · {c.armB}</text>
           {cell.a.slice(0, shown).map((a, i) => {
             const b = cell.b[i], up = b > a, cur = i === shown - 1
             return (
