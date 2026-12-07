@@ -21,3 +21,9 @@ export function worstMoment(d: number) {
   REPLAY.real_deg.forEach((r, f) => r.forEach((v, j) => { const g = Math.abs(sim[f][j] - v); if (g > best.gap) best = { frame: f, joint: j, gap: g } }))
   return best
 }
+/** Real joint speed at a frame (deg per frame, backward difference) times the delay: the gap a pure command lag predicts. */
+export function lagPrediction(frame: number, joint: number, delay: number) {
+  const r = REPLAY.real_deg
+  const speed = frame > 0 ? Math.abs(r[frame][joint] - r[frame - 1][joint]) : 0
+  return { speed, predicted: speed * delay }
+}

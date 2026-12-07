@@ -42,6 +42,7 @@ function ReplayView({ t, m }: { t: Strings; m: Mod }) {
   const line = (v: number[]) => v.map((y, i) => `${px(i).toFixed(1)},${py(y).toFixed(1)}`).join(' ')
   const sec = (fr: number) => (fr / R.fps).toFixed(2)
   const gapNow = Math.abs(simJ[f] - realJ[f])
+  const lag = m.lagPrediction(f, joint, delay)
 
   return (
     <section id="replay" className="chapter" aria-labelledby="replay-title">
@@ -88,6 +89,7 @@ function ReplayView({ t, m }: { t: Strings; m: Mod }) {
 
         <div className="readout">
           <div><span className="k">{c.gapNow} · {R.joints[joint]}</span><span className="v">{gapNow.toFixed(2)}°</span></div>
+          <div><span className="k">{c.lagPred}</span><span className="v">{lag.speed.toFixed(2)} × {delay} = {lag.predicted.toFixed(2)}°</span></div>
           <div><span className="k">{c.meanErr}</span><span className="v">{m.meanErr(delay).toFixed(3)}°</span></div>
         </div>
 
