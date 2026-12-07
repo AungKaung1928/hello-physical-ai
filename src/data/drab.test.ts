@@ -32,5 +32,9 @@ describe('DR A/B data', () => {
   })
   it('the check question is true: no cell reaches the 5 % critical value', () => {
     for (const k of Object.keys(DRAB.cells)) expect(Math.abs(paired(k).t)).toBeLessThan(DRAB.t_crit_4df_p05)
+    // laggy: B led on every seed but the last, which reversed it
+    const d = DRAB.cells.laggy.diff
+    expect(d.slice(0, -1).every((x) => x > 0)).toBe(true)
+    expect(d.at(-1)!).toBeLessThan(0)
   })
 })

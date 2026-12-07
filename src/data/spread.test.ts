@@ -32,4 +32,9 @@ describe('spread data', () => {
     expect(outsideCount('default')).toBe(20)
     expect(outsideCount('real_informed')).toBe(0)
   })
+  it('the check question is true: every fit sits above the default friction band, and only frictionloss is widened', () => {
+    for (let i = 0; i < SPREAD.episodes.length; i++) expect(factor('frictionloss', i)).toBeGreaterThan(SPREAD.dr.default.frictionloss[1])
+    expect(SPREAD.dr.real_informed.kp).toEqual(SPREAD.dr.default.kp)
+    expect(SPREAD.dr.real_informed.frictionloss[1]).toBeGreaterThan(SPREAD.dr.default.frictionloss[1])
+  })
 })

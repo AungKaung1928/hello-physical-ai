@@ -3,7 +3,7 @@ import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { ACT, actVsNominal, teacher } from './act'
-import { EXPERT } from './expert'
+import { EXPERT, vsNominal } from './expert'
 
 // Sibling source repo on the author's machine; CI has no copy, so the cross-check skips there.
 const SRC = join(import.meta.dirname, '../../../ml/so-arm100-il')
@@ -36,5 +36,7 @@ describe('ACT eval data', () => {
     expect(actVsNominal('real_fit').beyondSpread).toBe(false)
     expect(actVsNominal('laggy').beyondSpread).toBe(true)
     expect(actVsNominal('small').beyondSpread).toBe(true)
+    // ...while the expert does not drop on laggy
+    expect(vsNominal(ACT.task, 'laggy').beyondSpread).toBe(false)
   })
 })
