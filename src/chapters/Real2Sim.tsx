@@ -1,42 +1,15 @@
-import { useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
+import { usePlayhead } from '../usePlayhead'
 import type { Strings } from '../i18n'
 import { R2S, STAGE_COUNT, errAt, maxErr, mean, type SetId } from '../data/real2sim'
 
 const LAST = STAGE_COUNT - 1
 const SPEED = 0.6 // stages per second while playing
-const reduced = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches
 
 export function Real2Sim({ t }: { t: Strings }) {
   const c = t.ch1
   const [set, setSet] = useState<SetId>('pickplace')
-  // Reduced motion: start on the final measured stage, no autoplay (still frame).
-  const [cursor, setCursor] = useState(() => (reduced() ? LAST : 0))
-  const [playing, setPlaying] = useState(() => !reduced())
-  const last = useRef<number | null>(null)
-
-  // setInterval, not requestAnimationFrame: headless Chrome's virtual time (scripts/verify.mjs) barely runs rAF frames.
-  useEffect(() => {
-    if (!playing) { last.current = null; return }
-    const id = setInterval(() => {
-      const now = performance.now()
-      const dt = last.current == null ? 0 : (now - last.current) / 1000
-      last.current = now
-      setCursor((x) => {
-        const n = x + dt * SPEED
-        if (n >= LAST) { setPlaying(false); return LAST }
-        return n
-      })
-    }, 16)
-    return () => clearInterval(id)
-  }, [playing])
-
-  const step = (d: number) => { setPlaying(false); setCursor((x) => Math.min(LAST, Math.max(0, d > 0 ? Math.floor(x + 1e-6) + 1 : Math.ceil(x - 1e-6) - 1))) }
-  const toggle = () => { if (!playing && cursor >= LAST) setCursor(0); setPlaying((p) => !p) }
-  const onKey = (e: React.KeyboardEvent) => {
-    if (e.key === 'ArrowRight') { e.preventDefault(); step(1) }
-    else if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1) }
-    else if (e.key === ' ') { e.preventDefault(); toggle() }
-  }
+  const { cursor, playing, toggle, scrub, onKey } = usePlayhead(LAST, SPEED)
 
   const errs = errAt(set, cursor)
   const worst = errs.indexOf(Math.max(...errs))
@@ -82,7 +55,7 @@ export function Real2Sim({ t }: { t: Strings }) {
 
         <div className="scrub">
           <input id="ch1-cursor" type="range" min={0} max={LAST} step={0.01} value={cursor} aria-label={c.stages[stageNow]}
-            onChange={(e) => { setPlaying(false); setCursor(Number(e.target.value)) }} />
+            onChange={(e) => scrub(Number(e.target.value))} />
           <div className="ticks">{c.stageShort.map((s, i) => <span key={s} className={i === stageNow ? 'on' : ''}>{i} · {s}</span>)}</div>
         </div>
 

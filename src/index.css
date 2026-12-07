@@ -40,7 +40,8 @@ h1 { font-size: 1.5rem; letter-spacing: -0.01em; }
 .langs { display: flex; gap: 6px; flex-wrap: wrap; }
 .shell > * { min-width: 0; }
 .chapters ol { list-style: none; padding: 0; display: flex; gap: 12px; flex-wrap: wrap; }
-.chapters a { color: var(--text); text-decoration: none; border-bottom: 2px solid var(--text); padding-bottom: 2px; }
+.chapters a { color: var(--muted); text-decoration: none; border-bottom: 2px solid transparent; padding-bottom: 2px; }
+.chapters a[aria-current='page'] { color: var(--text); border-bottom-color: var(--text); }
 
 .chapter { display: grid; gap: 16px; }
 .chapter > * { min-width: 0; }
@@ -75,3 +76,8 @@ h2 { font-size: 1.25rem; }
 .check { border-left: 2px solid var(--text); padding-left: 12px; }
 .src { font-size: 12px; font-family: var(--mono); overflow-wrap: anywhere; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+.bars .nominal { stroke: var(--muted); stroke-dasharray: 3 3; }
+.band { fill: var(--bar); opacity: 0.18; }
+.dot { fill: var(--bar); }
+.dot.out { fill: var(--worst); }
+.dot.cur { stroke: var(--text); stroke-width: 1.5; }

@@ -9,6 +9,10 @@ Chapter 1 asks whether the simulator matches the real arm. Fitting the joint off
 parameters cuts the mean held-out tracking error on the pick-and-place data from 0.370° to 0.294°. Elbow stays the
 worst joint, on the fit task and on a new stacking task.
 
+Chapter 2 asks whether domain randomization covers the real arm. The joint friction refitted on each of 20 real
+episodes alone comes out at 2.13 to 2.96 times the simulator value, so all 20 fall outside the default randomization
+range (up to 2.0 times). The real-informed range (up to 3.5 times) covers all of them.
+
 ## Run it
 
 Node 22.
@@ -28,8 +32,8 @@ layout, and saves screenshots to `verify-out/`.
 ## Where the numbers come from
 
 No number is typed in by hand. Each data file in `src/data/` records its source repo, file and commit in `_source`,
-and a vitest test pins every number shown on screen. Chapter 1 reads `runs/real2sim_fit.json` and
-`runs/real2sim_transfer.json` from [so-arm100-sim](https://github.com/AungKaung1928/so-arm100-sim).
+and a vitest test pins every number shown on screen. Chapters 1 and 2 read `runs/real2sim_fit.json`,
+`runs/real2sim_transfer.json`, `runs/real2sim_spread.json` and the DR ranges in `so_arm100_sim/dr.py` from [so-arm100-sim](https://github.com/AungKaung1928/so-arm100-sim).
 
 ## License
 

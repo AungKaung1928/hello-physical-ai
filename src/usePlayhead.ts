@@ -1,0 +1,36 @@
+import { useEffect, useRef, useState } from 'react'
+
+const reduced = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches
+
+/** Shared time cursor 0..last that plays on mount. Reduced motion: still frame at `last`, no autoplay. */
+export function usePlayhead(last: number, speed: number) {
+  const [cursor, setCursor] = useState(() => (reduced() ? last : 0))
+  const [playing, setPlaying] = useState(() => !reduced())
+  const prev = useRef<number | null>(null)
+
+  // setInterval, not requestAnimationFrame: headless Chrome's virtual time (scripts/verify.mjs) barely runs rAF frames.
+  useEffect(() => {
+    if (!playing) { prev.current = null; return }
+    const id = setInterval(() => {
+      const now = performance.now()
+      const dt = prev.current == null ? 0 : (now - prev.current) / 1000
+      prev.current = now
+      setCursor((x) => {
+        const n = x + dt * speed
+        if (n >= last) { setPlaying(false); return last }
+        return n
+      })
+    }, 16)
+    return () => clearInterval(id)
+  }, [playing, last, speed])
+
+  const step = (d: number) => { setPlaying(false); setCursor((x) => Math.min(last, Math.max(0, d > 0 ? Math.floor(x + 1e-6) + 1 : Math.ceil(x - 1e-6) - 1))) }
+  const toggle = () => { if (!playing && cursor >= last) setCursor(0); setPlaying((p) => !p) }
+  const scrub = (v: number) => { setPlaying(false); setCursor(v) }
+  const onKey = (e: React.KeyboardEvent) => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); step(1) }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1) }
+    else if (e.key === ' ') { e.preventDefault(); toggle() }
+  }
+  return { cursor, playing, toggle, scrub, onKey }
+}

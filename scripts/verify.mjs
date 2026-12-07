@@ -36,26 +36,30 @@ const cursorOf = (dom) => Number((dom.match(/data-cursor="([\d.]+)"/) ?? [])[1] 
 // Headless Chrome will not shrink its window below ~500 px, so the phone check loads the app in a 390 px iframe
 // and reports the iframe document's scroll width.
 writeFileSync(join(ROOT, 'dist/phone.html'), `<!doctype html><html><body style="margin:0"><iframe id="f" style="width:390px;height:1500px;border:0"></iframe>
-<script>f.src='./'+location.search;f.onload=()=>setTimeout(()=>{const d=f.contentDocument.documentElement;document.title='PHONE '+d.scrollWidth},500)</script></body></html>`)
+<script>f.src='./'+location.search+location.hash;f.onload=()=>setTimeout(()=>{const d=f.contentDocument.documentElement;document.title='PHONE '+d.scrollWidth},500)</script></body></html>`)
 const vite = spawn(join(ROOT, 'node_modules/.bin/vite'), ['preview', '--port', String(PORT), '--strictPort', '--host', '127.0.0.1'], { cwd: ROOT, stdio: 'ignore' })
 try {
   for (let i = 0; i < 50; i++) { try { await fetch(BASE); break } catch { await new Promise((r) => setTimeout(r, 200)) } }
   const TITLES = { en: 'Physical AI field guide', ja: 'フィジカル AI フィールドガイド', my: 'Physical AI လက်စွဲ' }
   for (const [lang, title] of Object.entries(TITLES)) {
-    const { dom, errors } = chrome(`${BASE}?lang=${lang}`, { budget: 1000 })
-    check(dom.includes(`<html lang="${lang}"`) && dom.includes(title), `${lang}: page renders in ${lang}`)
+    for (const hash of ['#real2sim', '#spread']) {
+    const { dom, errors } = chrome(`${BASE}?lang=${lang}${hash}`, { budget: 1000 })
+    check(dom.includes(`<html lang="${lang}"`) && dom.includes(title), `${lang} ${hash}: page renders in ${lang}`)
     const c = cursorOf(dom)
-    check(c > 0, `${lang}: figure moves within 1 s, no click (cursor ${c})`)
-    check(errors.length === 0, `${lang}: no console error${errors.length ? ': ' + errors[0] : ''}`)
+    check(c > 0, `${lang} ${hash}: figure moves within 1 s, no click (cursor ${c})`)
+    check(errors.length === 0, `${lang} ${hash}: no console error${errors.length ? ': ' + errors[0] : ''}`)
+    }
   }
   const still = chrome(BASE, { reduce: true })
   check(cursorOf(still.dom) === 2, `reduced motion: still frame on the final stage (cursor ${cursorOf(still.dom)})`)
+  const still2 = chrome(BASE + '#spread', { reduce: true })
+  check(cursorOf(still2.dom) === 19, `reduced motion #spread: still frame on the last episode (cursor ${cursorOf(still2.dom)})`)
   const phone = chrome(`${BASE}phone.html?theme=light`, { size: '600,1500', budget: 4000 }).dom.match(/PHONE (\d+)/)
   check(phone && Number(phone[1]) <= 390, `390 px: no horizontal scroll (scrollWidth ${phone?.[1]})`)
-  for (const theme of ['light', 'dark']) {
-    chrome(`${BASE}?theme=${theme}`, { size: '1280,1200', shot: `ch1-1280-${theme}.png`, budget: 6000 })
-    chrome(`${BASE}phone.html?theme=${theme}`, { size: '390,1500', shot: `ch1-390-${theme}.png`, budget: 6000 })
-    for (const w of ['1280', '390']) check(existsSync(join(OUT, `ch1-${w}-${theme}.png`)), `screenshot ch1-${w}-${theme}.png`)
+  for (const [n, hash] of [['ch1', '#real2sim'], ['ch2', '#spread']]) for (const theme of ['light', 'dark']) {
+    chrome(`${BASE}?theme=${theme}${hash}`, { size: '1280,1200', shot: `${n}-1280-${theme}.png`, budget: 6000 })
+    chrome(`${BASE}phone.html?theme=${theme}${hash}`, { size: '390,1500', shot: `${n}-390-${theme}.png`, budget: 6000 })
+    for (const w of ['1280', '390']) check(existsSync(join(OUT, `${n}-${w}-${theme}.png`)), `screenshot ${n}-${w}-${theme}.png`)
   }
 } finally {
   vite.kill()

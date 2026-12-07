@@ -1,6 +1,13 @@
 import { useEffect, useState } from 'react'
-import { LANGS, STRINGS, type Lang } from './i18n'
+import { LANGS, STRINGS, type Lang, type Strings } from './i18n'
 import { Real2Sim } from './chapters/Real2Sim'
+import { Spread } from './chapters/Spread'
+
+const CHAPTERS = [
+  { id: 'real2sim', nav: (t: Strings) => t.ch1.nav, View: Real2Sim },
+  { id: 'spread', nav: (t: Strings) => t.ch2.nav, View: Spread },
+] as const
+const chapterFromHash = () => Math.max(0, CHAPTERS.findIndex((c) => '#' + c.id === location.hash))
 
 function initialLang(): Lang {
   const q = new URLSearchParams(location.search).get('lang')
@@ -13,7 +20,9 @@ const LANG_NAME: Record<Lang, string> = { en: 'EN', ja: '日本語', my: 'မြ
 
 export function App() {
   const [lang, setLang] = useState<Lang>(initialLang)
+  const [ch, setCh] = useState(chapterFromHash)
   const t = STRINGS[lang]
+  useEffect(() => { const on = () => setCh(chapterFromHash()); addEventListener('hashchange', on); return () => removeEventListener('hashchange', on) }, [])
   useEffect(() => { document.documentElement.lang = lang; document.title = t.title }, [lang, t.title])
   return (
     <div className="shell">
@@ -29,9 +38,11 @@ export function App() {
         </div>
       </header>
       <nav aria-label={t.chapters} className="chapters">
-        <ol><li><a href="#real2sim" aria-current="page">1 · {t.ch1.nav}</a></li></ol>
+        <ol>{CHAPTERS.map((c, i) => (
+          <li key={c.id}><a id={`nav-${c.id}`} href={`#${c.id}`} aria-current={i === ch ? 'page' : undefined}>{i + 1} · {c.nav(t)}</a></li>
+        ))}</ol>
       </nav>
-      <main><Real2Sim t={t} /></main>
+      <main>{(() => { const View = CHAPTERS[ch].View; return <View key={CHAPTERS[ch].id} t={t} /> })()}</main>
     </div>
   )
 }

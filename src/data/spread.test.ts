@@ -1,0 +1,35 @@
+import { execFileSync } from 'node:child_process'
+import { existsSync } from 'node:fs'
+import { join } from 'node:path'
+import { describe, expect, it } from 'vitest'
+import { SPREAD, factor, outsideCount } from './spread'
+
+// Sibling source repo on the author's machine; CI has no copy, so the cross-check skips there.
+const SRC = join(import.meta.dirname, '../../../ml/so-arm100-sim')
+const show = (f: string) => execFileSync('git', ['-C', SRC, 'show', `${SPREAD._source.commit}:${f}`], { encoding: 'utf8' })
+
+describe('spread data', () => {
+  it.skipIf(!existsSync(SRC))('matches the source files at the recorded commit', () => {
+    const src = JSON.parse(show('runs/real2sim_spread.json'))
+    const col = (p: string) => src.per_episode.map((e: number[]) => e[src.params.indexOf(p)])
+    expect(SPREAD.episodes).toEqual(src.episodes)
+    expect(SPREAD.kp).toEqual(col('kp'))
+    expect(SPREAD.frictionloss).toEqual(col('frictionloss'))
+    const xml = show('so_arm100_sim/assets/trs_so_arm100/so_arm100.xml')
+    expect(xml).toContain(`kp="${SPREAD.nominal.kp}"`)
+    expect(xml).toContain(`frictionloss="${SPREAD.nominal.frictionloss}"`)
+    const dr = show('so_arm100_sim/dr.py')
+    expect(dr).toContain(`kp: tuple = (${SPREAD.dr.default.kp.join(', ')})`)
+    expect(dr).toContain(`frictionloss: tuple = (${SPREAD.dr.default.frictionloss.map((x) => x.toFixed(1)).join(', ')})`)
+    expect(dr).toContain(`return cls(frictionloss=(${SPREAD.dr.real_informed.frictionloss.join(', ')}))`)
+  })
+  it('pins the numbers on screen', () => {
+    const kp = SPREAD.episodes.map((_, i) => factor('kp', i))
+    const fl = SPREAD.episodes.map((_, i) => factor('frictionloss', i))
+    expect([Math.min(...kp), Math.max(...kp)].map((x) => x.toFixed(2))).toEqual(['0.64', '0.89'])
+    expect([Math.min(...fl), Math.max(...fl)].map((x) => x.toFixed(2))).toEqual(['2.13', '2.96'])
+    expect(SPREAD.episodes.length).toBe(20)
+    expect(outsideCount('default')).toBe(20)
+    expect(outsideCount('real_informed')).toBe(0)
+  })
+})
