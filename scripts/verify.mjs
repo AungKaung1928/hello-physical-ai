@@ -40,7 +40,7 @@ writeFileSync(join(ROOT, 'dist/phone.html'), `<!doctype html><html><body style="
 const vite = spawn(join(ROOT, 'node_modules/.bin/vite'), ['preview', '--port', String(PORT), '--strictPort', '--host', '127.0.0.1'], { cwd: ROOT, stdio: 'ignore' })
 try {
   for (let i = 0; i < 50; i++) { try { await fetch(BASE); break } catch { await new Promise((r) => setTimeout(r, 200)) } }
-  const TITLES = { en: 'Physical AI field guide', ja: 'フィジカル AI フィールドガイド', my: 'Physical AI လက်စွဲ' }
+  const TITLES = { en: 'From demonstrations to intelligent robots.', ja: 'デモンストレーションから、賢いロボットへ。', my: 'သရုပ်ပြမှုများမှ ဉာဏ်ရည်ထက်မြက်သော စက်ရုပ်များဆီသို့။' }
   for (const [lang, title] of Object.entries(TITLES)) {
     const { dom, errors } = chrome(`${BASE}?lang=${lang}`, { budget: 1000 })
     check(dom.includes(`<html lang="${lang}"`) && dom.includes(title), `${lang}: page renders in ${lang}`)
