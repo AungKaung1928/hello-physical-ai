@@ -1,14 +1,16 @@
 import { useEffect, useState } from 'react'
 import { LANGS, STRINGS, type Lang, type Strings } from './i18n'
 import { Real2Sim } from './chapters/Real2Sim'
+import { Replay } from './chapters/Replay'
 import { Spread } from './chapters/Spread'
 import { Seeds } from './chapters/Seeds'
 import { Imitation } from './chapters/Imitation'
 import { DrAB } from './chapters/DrAB'
 import { Edge } from './chapters/Edge'
 
-const CHAPTERS = [
+export const CHAPTERS = [
   { id: 'real2sim', nav: (t: Strings) => t.real2sim.nav, View: Real2Sim },
+  { id: 'replay', nav: (t: Strings) => t.replay.nav, View: Replay },
   { id: 'spread', nav: (t: Strings) => t.spread.nav, View: Spread },
   { id: 'seeds', nav: (t: Strings) => t.seeds.nav, View: Seeds },
   { id: 'imitation', nav: (t: Strings) => t.imitation.nav, View: Imitation },

@@ -1,0 +1,23 @@
+import raw from './replay_ep40.json'
+
+type Pt = [number, number]
+export type ReplayData = {
+  _source: { repo: string; commit: string; files: string[]; generated_by: string; dataset_file: string; dataset_sha256: string; mujoco: string }
+  episode: number
+  fps: number
+  joints: string[]
+  fitted: Record<string, number>
+  real_deg: number[][]
+  real_arm_mm: Pt[][]
+  sim_by_delay: Record<string, { deg: number[][]; err_deg: number[]; arm_mm: Pt[][] }>
+}
+export const REPLAY = raw as unknown as ReplayData
+export const DELAYS = Object.keys(REPLAY.sim_by_delay).map(Number)
+export const meanErr = (d: number) => { const e = REPLAY.sim_by_delay[d].err_deg; return e.reduce((a, b) => a + b, 0) / e.length }
+/** Frame with the largest |sim - real| over all arm joints for one delay: the moment the replay is furthest off. */
+export function worstMoment(d: number) {
+  const sim = REPLAY.sim_by_delay[d].deg
+  let best = { frame: 0, joint: 0, gap: 0 }
+  REPLAY.real_deg.forEach((r, f) => r.forEach((v, j) => { const g = Math.abs(sim[f][j] - v); if (g > best.gap) best = { frame: f, joint: j, gap: g } }))
+  return best
+}

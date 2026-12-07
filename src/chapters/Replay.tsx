@@ -1,0 +1,113 @@
+import { useEffect, useMemo, useState } from 'react'
+import type { Strings } from '../i18n'
+import { usePlayhead } from '../usePlayhead'
+import type { ReplayData } from '../data/replay'
+
+type Mod = typeof import('../data/replay')
+
+// The episode JSON is ~290 kB, so it loads with this chapter instead of with the first page.
+export function Replay({ t }: { t: Strings }) {
+  const [mod, setMod] = useState<Mod | null>(null)
+  useEffect(() => { let live = true; import('../data/replay').then((m) => { if (live) setMod(m) }); return () => { live = false } }, [])
+  return mod ? <ReplayView t={t} m={mod} /> : <section id="replay" className="chapter"><h2>{t.replay.title}</h2><p className="lede">{t.replay.loading}</p></section>
+}
+
+function ReplayView({ t, m }: { t: Strings; m: Mod }) {
+  const c = t.replay
+  const R: ReplayData = m.REPLAY
+  const N = R.real_deg.length
+  const [delay, setDelay] = useState(2)
+  // Start on the joint with the largest gap, so the dashed marker and the plotted joint agree.
+  const [joint, setJoint] = useState(() => m.worstMoment(2).joint)
+  const { cursor, playing, toggle, scrub, onKey } = usePlayhead(N - 1, R.fps)
+  const f = Math.round(cursor)
+  const sim = R.sim_by_delay[delay]
+  const worst = useMemo(() => m.worstMoment(delay), [m, delay])
+
+  // Arm view: side view in the arm's own plane, one scale for every frame and delay.
+  const all = [R.real_arm_mm, ...m.DELAYS.map((d) => R.sim_by_delay[d].arm_mm)].flat(2)
+  const [r0, r1] = [Math.min(...all.map((p) => p[0])), Math.max(...all.map((p) => p[0]))]
+  const [z0, z1] = [Math.min(...all.map((p) => p[1])), Math.max(...all.map((p) => p[1]))]
+  const AW = 220, AH = 200, pad = 12
+  const s = Math.min((AW - 2 * pad) / (r1 - r0), (AH - 2 * pad) / (z1 - z0))
+  const ax = (p: [number, number]) => `${pad + (p[0] - r0) * s},${AH - pad - (p[1] - z0) * s}`
+  const trail = R.real_arm_mm.slice(0, f + 1).map((fr) => ax(fr[3])).join(' ')
+
+  // Joint plot: real vs sim angle of one joint over the whole episode.
+  const PW = 400, PH = 150, pl = 36, pb = 18
+  const realJ = R.real_deg.map((r) => r[joint]), simJ = sim.deg.map((r) => r[joint])
+  const lo = Math.min(...realJ, ...simJ), hi = Math.max(...realJ, ...simJ)
+  const px = (i: number) => pl + (i / (N - 1)) * (PW - pl - 6)
+  const py = (v: number) => 6 + (1 - (v - lo) / (hi - lo || 1)) * (PH - pb - 6)
+  const line = (v: number[]) => v.map((y, i) => `${px(i).toFixed(1)},${py(y).toFixed(1)}`).join(' ')
+  const sec = (fr: number) => (fr / R.fps).toFixed(2)
+  const gapNow = Math.abs(simJ[f] - realJ[f])
+
+  return (
+    <section id="replay" className="chapter" aria-labelledby="replay-title">
+      <h2 id="replay-title">{c.title}</h2>
+      <p className="lede">{c.intro}</p>
+
+      <div id="replay-instrument" className="instrument" tabIndex={0} onKeyDown={onKey} aria-label={c.title} data-cursor={cursor.toFixed(2)}>
+        <div className="controls">
+          <div className="seg" role="group" aria-label={c.delayLabel}>
+            {m.DELAYS.map((d) => (
+              <button key={d} id={`replay-delay-${d}`} aria-pressed={d === delay} onClick={() => setDelay(d)}>{d} · {Math.round((d / R.fps) * 1000)} ms</button>
+            ))}
+          </div>
+          <button id="replay-play" className="play" onClick={toggle} aria-label={playing ? t.pause : t.play}>{playing ? '❚❚' : '▶'}</button>
+        </div>
+
+        <div className="replay-grid">
+          <svg viewBox={`0 0 ${AW} ${AH}`} className="arm" role="img" aria-label={`${c.armLabel}, ${sec(f)} s`}>
+            <polyline points={trail} className="trail" />
+            <polyline points={R.real_arm_mm[f].map(ax).join(' ')} className="link real" />
+            <polyline points={sim.arm_mm[f].map(ax).join(' ')} className="link sim" />
+            {R.real_arm_mm[f].map((p, i) => <circle key={i} cx={ax(p).split(',')[0]} cy={ax(p).split(',')[1]} r={3} className="jointdot" />)}
+          </svg>
+          <div className="seg vertical" role="group" aria-label={c.jointLabel}>
+            {R.joints.map((j, i) => <button key={j} id={`replay-joint-${j}`} aria-pressed={i === joint} onClick={() => setJoint(i)}>{j}</button>)}
+          </div>
+        </div>
+
+        <svg viewBox={`0 0 ${PW} ${PH}`} className="bars" role="img" aria-label={`${R.joints[joint]}: ${c.real} ${realJ[f].toFixed(2)}°, ${c.sim} ${simJ[f].toFixed(2)}°`}>
+          <text x={pl - 4} y={py(hi) + 4} className="tick" textAnchor="end">{hi.toFixed(0)}°</text>
+          <text x={pl - 4} y={py(lo)} className="tick" textAnchor="end">{lo.toFixed(0)}°</text>
+          <line x1={px(worst.frame)} x2={px(worst.frame)} y1={0} y2={PH - pb} className="failmark" />
+          <polyline points={line(realJ)} className="trace real" />
+          <polyline points={line(simJ)} className="trace sim" />
+          <line x1={px(f)} x2={px(f)} y1={0} y2={PH - pb} className="cursor" />
+          <text x={pl} y={PH - 4} className="tick">0 s</text>
+          <text x={PW - 6} y={PH - 4} className="tick" textAnchor="end">{sec(N - 1)} s</text>
+        </svg>
+
+        <div className="scrub">
+          <input id="replay-cursor" type="range" min={0} max={N - 1} step={1} value={f} aria-label={`${sec(f)} s`} onChange={(e) => scrub(Number(e.target.value))} />
+          <div className="ticks"><span className="on">{sec(f)} s · {c.frame} {f}</span><span><i className="key real" /> {c.real}  <i className="key sim" /> {c.sim}</span></div>
+        </div>
+
+        <div className="readout">
+          <div><span className="k">{c.gapNow} · {R.joints[joint]}</span><span className="v">{gapNow.toFixed(2)}°</span></div>
+          <div><span className="k">{c.meanErr}</span><span className="v">{m.meanErr(delay).toFixed(3)}°</span></div>
+        </div>
+
+        <div className="log">
+          <h3>{t.real2sim.log}</h3>
+          <ol>
+            <li className={f >= 0 ? 'past' : ''}><span className="mono">0.00 s</span> {c.evStart}</li>
+            <li className={f >= worst.frame ? 'on' : ''}>
+              <button id="replay-jump-worst" className="linkish" onClick={() => { setJoint(worst.joint); scrub(worst.frame) }}>
+                <span className="mono">{sec(worst.frame)} s</span> {c.evWorst} {R.joints[worst.joint]} {worst.gap.toFixed(2)}°
+              </button>
+            </li>
+            <li className={f >= N - 1 ? 'past' : ''}><span className="mono">{sec(N - 1)} s</span> {c.evEnd}</li>
+          </ol>
+        </div>
+        <p className="keys">{t.keys}</p>
+      </div>
+
+      <p className="check">{c.check}</p>
+      <p className="src">{t.source}: {R._source.repo} {R._source.files.join(', ')} @ {R._source.commit.slice(0, 7)}; {R._source.generated_by}; {R._source.dataset_file} sha256 {R._source.dataset_sha256.slice(0, 12)}; mujoco {R._source.mujoco}</p>
+    </section>
+  )
+}
