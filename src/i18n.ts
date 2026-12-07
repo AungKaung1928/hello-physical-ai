@@ -79,7 +79,7 @@ const en = {
   edge: {
     nav: 'Is the policy fast enough on the device?',
     title: 'Is the policy fast enough to run on the robot computer?',
-    intro: 'One policy step (camera image + joint state in, a chunk of actions out) was timed 1000 times per round, 5 rounds, on 1 CPU thread: PyTorch, the same network exported to ONNX and run by ONNX Runtime from Python, and the same ONNX file run from C++. ONNX is a file format for trained networks that runtimes other than PyTorch can load. The arm is controlled at 20 Hz, so each step has a 50 ms budget. The small ticks under each bar are the other rounds.',
+    intro: 'One policy step (camera image + joint state + the instruction, already encoded to a vector, in; a chunk of actions out; the text encoder is not timed) was timed 1000 times per round, 5 rounds, on 1 CPU thread: PyTorch, the same network exported to ONNX and run by ONNX Runtime from Python, and the same ONNX file run from C++. ONNX is a file format for trained networks that runtimes other than PyTorch can load. The arm is controlled at 20 Hz, so each step has a 50 ms budget. The small ticks under each bar are the other rounds.',
     statLabel: 'Statistic',
     stat: { p50: 'p50 (median)', p99: 'p99 (1 in 100 is slower)' },
     rt: { torch: 'PyTorch', python_ort: 'Python + ORT', cpp: 'C++ + ORT' },
@@ -207,7 +207,7 @@ const ja: Strings = {
   edge: {
     nav: '方策はデバイス上で十分速いか？',
     title: '方策はロボットのコンピュータ上で動くほど速いか？',
-    intro: '方策の 1 ステップ（カメラ画像 + 関節状態を入れ、行動のチャンクを出す）を、1 ラウンドあたり 1000 回、5 ラウンド、CPU 1 スレッドで計測した: PyTorch、同じネットワークを ONNX に書き出して Python から ONNX Runtime で実行、同じ ONNX ファイルを C++ から実行。ONNX は学習済みネットワークのファイル形式で、PyTorch 以外のランタイムでも読み込める。アームは 20 Hz で制御するので、1 ステップの予算は 50 ms。各バーの下の小さな目盛りは他のラウンドの値。',
+    intro: '方策の 1 ステップ（カメラ画像 + 関節状態 + ベクトル化済みの指示文を入れ、行動のチャンクを出す。テキストエンコーダは計測外）を、1 ラウンドあたり 1000 回、5 ラウンド、CPU 1 スレッドで計測した: PyTorch、同じネットワークを ONNX に書き出して Python から ONNX Runtime で実行、同じ ONNX ファイルを C++ から実行。ONNX は学習済みネットワークのファイル形式で、PyTorch 以外のランタイムでも読み込める。アームは 20 Hz で制御するので、1 ステップの予算は 50 ms。各バーの下の小さな目盛りは他のラウンドの値。',
     statLabel: '統計量',
     stat: { p50: 'p50（中央値）', p99: 'p99（100 回に 1 回はこれより遅い）' },
     rt: { torch: 'PyTorch', python_ort: 'Python + ORT', cpp: 'C++ + ORT' },
@@ -335,7 +335,7 @@ const my: Strings = {
   edge: {
     nav: 'Policy က device ပေါ်မှာ လုံလောက်အောင် မြန်ရဲ့လား',
     title: 'Policy က စက်ရုပ်ကွန်ပျူတာပေါ်မှာ run နိုင်လောက်အောင် မြန်ရဲ့လား',
-    intro: 'Policy step တစ်ခု (ကင်မရာ ပုံ + joint state ထည့်၊ action chunk ထုတ်) ကို round တစ်ခုမှာ 1000 ကြိမ်၊ round 5 ခု၊ CPU thread 1 ခုနဲ့ အချိန်တိုင်းခဲ့ပါတယ်: PyTorch၊ အဲဒီ network ကိုပဲ ONNX ဖိုင်အဖြစ် export လုပ်ပြီး Python ကနေ ONNX Runtime နဲ့ run တာ၊ အဲဒီ ONNX ဖိုင်ကိုပဲ C++ ကနေ run တာ။ ONNX ဆိုတာ လေ့ကျင့်ပြီးသား network တွေအတွက် ဖိုင်ပုံစံဖြစ်ပြီး PyTorch မဟုတ်တဲ့ runtime တွေကလည်း ဖွင့်နိုင်ပါတယ်။ စက်လက်ကို 20 Hz နဲ့ ထိန်းလို့ step တစ်ခုရဲ့ budget က 50 ms ပါ။ Bar တစ်ခုချင်းအောက်က အမှတ်အသားငယ်တွေက တခြား round တွေပါ။',
+    intro: 'Policy step တစ်ခု (ကင်မရာ ပုံ + joint state + vector ပြောင်းပြီးသား instruction ထည့်၊ action chunk ထုတ်။ Text encoder ကို အချိန် မတိုင်းထားဘူး) ကို round တစ်ခုမှာ 1000 ကြိမ်၊ round 5 ခု၊ CPU thread 1 ခုနဲ့ အချိန်တိုင်းခဲ့ပါတယ်: PyTorch၊ အဲဒီ network ကိုပဲ ONNX ဖိုင်အဖြစ် export လုပ်ပြီး Python ကနေ ONNX Runtime နဲ့ run တာ၊ အဲဒီ ONNX ဖိုင်ကိုပဲ C++ ကနေ run တာ။ ONNX ဆိုတာ လေ့ကျင့်ပြီးသား network တွေအတွက် ဖိုင်ပုံစံဖြစ်ပြီး PyTorch မဟုတ်တဲ့ runtime တွေကလည်း ဖွင့်နိုင်ပါတယ်။ စက်လက်ကို 20 Hz နဲ့ ထိန်းလို့ step တစ်ခုရဲ့ budget က 50 ms ပါ။ Bar တစ်ခုချင်းအောက်က အမှတ်အသားငယ်တွေက တခြား round တွေပါ။',
     statLabel: 'Statistic',
     stat: { p50: 'p50 (median)', p99: 'p99 (100 ကြိမ်တွင် 1 ကြိမ် ပိုနှေး)' },
     rt: { torch: 'PyTorch', python_ort: 'Python + ORT', cpp: 'C++ + ORT' },
