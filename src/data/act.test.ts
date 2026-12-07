@@ -3,9 +3,11 @@ import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { ACT, actVsNominal, teacher } from './act'
+import { EXPERT } from './expert'
 
 // Sibling source repo on the author's machine; CI has no copy, so the cross-check skips there.
 const SRC = join(import.meta.dirname, '../../../ml/so-arm100-il')
+const SIM = join(import.meta.dirname, '../../../ml/so-arm100-sim')
 
 describe('ACT eval data', () => {
   it.skipIf(!existsSync(SRC))('matches the source files at the recorded commit', () => {
@@ -14,6 +16,14 @@ describe('ACT eval data', () => {
     const r = { ...a.results, ...b.results }
     expect(a.episodes).toBe(ACT.n_episodes)
     for (const [p, v] of Object.entries(ACT.cells)) expect(v).toEqual({ per_seed: r[p].per_seed, success_rate: r[p].success_rate, success_std: r[p].success_std })
+  })
+  it.skipIf(!existsSync(SRC) || !existsSync(SIM))('student and teacher ran the same cells: task, physics, DR, seeds, episodes, sim version', () => {
+    const show = (repo: string, c: string, f: string) => JSON.parse(execFileSync('git', ['-C', repo, 'show', `${c}:${f}`], { encoding: 'utf8' }))
+    const r = { ...show(SRC, ACT._source.commit, 'runs/eval_bc_act_lift.json').results, ...show(SRC, ACT._source.commit, 'runs/eval_bc_act_lift_realfit.json').results }
+    const e = { ...show(SIM, EXPERT._source.commit, 'runs/expert_success.json').cells, ...show(SIM, EXPERT._source.commit, 'runs/expert_success_realfit.json').cells }
+    const keys = ['task', 'physics', 'dr', 'seeds', 'n_episodes', 'so_arm100_sim'] as const
+    const pick = (o: Record<string, unknown>) => Object.fromEntries(keys.map((k) => [k, o[k]]))
+    for (const p of Object.keys(ACT.cells)) expect(pick(r[p])).toEqual(pick(e[`${ACT.task}/${p}`]))
   })
   it('pins the numbers on screen', () => {
     expect(ACT.cells.nominal.success_rate.toFixed(2)).toBe('0.77')
