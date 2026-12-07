@@ -53,12 +53,12 @@ try {
     check(errors.length === 0, `${lang} ${hash}: no console error${errors.length ? ': ' + errors[0] : ''}`)
     }
   }
-  const still = chrome(BASE, { reduce: true })
-  check(cursorOf(still.dom) === 2, `reduced motion: still frame on the final stage (cursor ${cursorOf(still.dom)})`)
-  const still2 = chrome(BASE + '#spread', { reduce: true })
-  const still3 = chrome(BASE + '#seeds', { reduce: true })
-  check(cursorOf(still3.dom) === 4, `reduced motion #seeds: still frame with all 5 seeds (cursor ${cursorOf(still3.dom)})`)
-  check(cursorOf(still2.dom) === 19, `reduced motion #spread: still frame on the last episode (cursor ${cursorOf(still2.dom)})`)
+  // Reduced motion: every chapter opens on its last frame (stage / episode / seed / round), no autoplay.
+  const LAST = { '#real2sim': 2, '#spread': 19, '#seeds': 4, '#imitation': 4, '#drab': 4, '#edge': 4 }
+  for (const hash of HASHES) {
+    const c = cursorOf(chrome(BASE + hash, { reduce: true }).dom)
+    check(c === LAST[hash], `reduced motion ${hash}: still frame at the last step (cursor ${c})`)
+  }
   for (const lang of Object.keys(TITLES)) for (const hash of HASHES) {
     const phone = chrome(`${BASE}phone.html?lang=${lang}${hash}`, { size: '600,1500', budget: 4000 }).dom.match(/PHONE (\d+)/)
     check(phone && Number(phone[1]) <= 390, `390 px ${lang} ${hash}: no horizontal scroll (scrollWidth ${phone?.[1]})`)
