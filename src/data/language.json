@@ -1,0 +1,118 @@
+{
+ "_source": {
+  "repo": "so-arm100-vla",
+  "commit": "53c20e960892c4f3f47758966b00f18bb5aec502",
+  "files": [
+   "runs/eval_policy_minilm_s0_seen.json",
+   "runs/eval_policy_minilm_s0_paraphrase.json",
+   "runs/eval_policy_minilm_s0_combo.json",
+   "runs/eval_policy_hash_s0_seen.json",
+   "runs/eval_policy_hash_s0_paraphrase.json",
+   "runs/eval_policy_hash_s0_combo.json",
+   "runs/eval_policy_minilm_nofilm_s0_seen.json",
+   "runs/eval_policy_minilm_nofilm_s0_paraphrase.json",
+   "runs/eval_policy_minilm_nofilm_s0_combo.json"
+  ]
+ },
+ "encoders": [
+  "minilm",
+  "hash",
+  "minilm_nofilm"
+ ],
+ "splits": [
+  "seen",
+  "paraphrase",
+  "combo"
+ ],
+ "cells": {
+  "minilm_seen": {
+   "success_rate": 0.11,
+   "success_std_mean": 0.08108130768271768,
+   "by_task": {
+    "reach": 0.24666666666666667,
+    "push": 0.045,
+    "lift": 0.065,
+    "pick_place": 0.015
+   }
+  },
+  "minilm_paraphrase": {
+   "success_rate": 0.09666666666666666,
+   "success_std_mean": 0.0598103729637855,
+   "by_task": {
+    "reach": 0.23666666666666666,
+    "push": 0.025,
+    "lift": 0.030000000000000002,
+    "pick_place": 0.025
+   }
+  },
+  "minilm_combo": {
+   "success_rate": 0.02666666666666667,
+   "success_std_mean": 0.04639650891674927,
+   "by_task": {
+    "lift": 0.030000000000000006,
+    "push": 0.03,
+    "pick_place": 0.02
+   }
+  },
+  "hash_seen": {
+   "success_rate": 0.09222222222222222,
+   "success_std_mean": 0.045600140515659415,
+   "by_task": {
+    "reach": 0.24333333333333332,
+    "push": 0.015,
+    "lift": 0.035,
+    "pick_place": 0.0
+   }
+  },
+  "hash_paraphrase": {
+   "success_rate": 0.07333333333333333,
+   "success_std_mean": 0.05694949410136209,
+   "by_task": {
+    "reach": 0.18333333333333335,
+    "push": 0.01,
+    "lift": 0.045,
+    "pick_place": 0.0
+   }
+  },
+  "hash_combo": {
+   "success_rate": 0.026666666666666672,
+   "success_std_mean": 0.020913822311528562,
+   "by_task": {
+    "lift": 0.05,
+    "push": 0.030000000000000006,
+    "pick_place": 0.0
+   }
+  },
+  "minilm_nofilm_seen": {
+   "success_rate": 0.13666666666666666,
+   "success_std_mean": 0.07507425088686902,
+   "by_task": {
+    "reach": 0.34333333333333327,
+    "push": 0.030000000000000002,
+    "lift": 0.06,
+    "pick_place": 0.01
+   }
+  },
+  "minilm_nofilm_paraphrase": {
+   "success_rate": 0.10999999999999999,
+   "success_std_mean": 0.0555716311477428,
+   "by_task": {
+    "reach": 0.2766666666666666,
+    "push": 0.04000000000000001,
+    "lift": 0.035,
+    "pick_place": 0.005
+   }
+  },
+  "minilm_nofilm_combo": {
+   "success_rate": 0.03333333333333334,
+   "success_std_mean": 0.037980162917319295,
+   "by_task": {
+    "lift": 0.02,
+    "push": 0.06000000000000001,
+    "pick_place": 0.02
+   }
+  }
+ },
+ "n_episodes": 20,
+ "n_seeds": 5
+}
