@@ -13,7 +13,7 @@ const en = {
   ch1: {
     nav: 'Does the sim match the real arm?',
     title: 'Does the simulator match the real arm?',
-    intro: 'A real SO-ARM100 arm was driven by recorded commands. The same commands were replayed in MuJoCo, and the joint angles were compared. Tracking error = mean absolute angle difference, in degrees, on held-out episodes (episodes the fit never saw).',
+    intro: 'A real SO-ARM100 arm was driven by recorded commands. The same commands were replayed in MuJoCo, and the joint angles were compared. Tracking error = mean absolute angle difference, in degrees, on held-out episodes (episodes the fit never saw). Fitting = searching for simulator settings that make the replay match the real log: first the joint offsets (the constant angle between the real servo reading and the simulator zero), then the motor and friction parameters.',
     setLabel: 'Data',
     sets: { pickplace: 'pick-and-place (fit task)', stacking: 'stacking (new task)' },
     stages: [
@@ -31,7 +31,7 @@ const en = {
   ch2: {
     nav: 'Does training cover the real arm?',
     title: 'Does domain randomization cover the real arm?',
-    intro: 'Domain randomization (DR) trains a policy on many random versions of the simulator, so the real robot looks like one more version. Here the motor gain (kp) and joint friction (frictionloss) were refitted on each of 20 real episodes alone. Each dot is one episode, as a factor of the simulator value (dashed line = ×1). The shaded band is the range the DR config samples.',
+    intro: 'A policy is the controller that turns what the robot senses into its next command. Domain randomization (DR) trains a policy on many random versions of the simulator, so the real robot looks like one more version. Here the motor gain (kp) and joint friction (frictionloss) were refitted on each of 20 real episodes alone. Each dot is one episode, as a factor of the simulator value (dashed line = ×1). The shaded band is the range the DR config samples.',
     drLabel: 'DR config',
     dr: { default: 'default DR', real_informed: 'real-informed DR' },
     axis: 'fitted value as a factor of the simulator value',
@@ -42,7 +42,7 @@ const en = {
   ch3: {
     nav: 'Is the gap real or seed noise?',
     title: 'Is the gap real, or seed noise?',
-    intro: 'A scripted expert (hand-written controller, no learning) ran each task under nominal physics and under changed physics. Each cell is 100 episodes on each of 5 random seeds. A gap only counts if it is wider than the seed spread: here, the two mean ± 1 std bands do not touch.',
+    intro: 'A scripted expert (hand-written controller, no learning) ran each task under nominal physics and under changed physics. Each cell is 100 episodes on each of 5 random seeds (a seed fixes the random start of every episode: the arm start pose and the cube angle). A gap only counts if it is wider than the seed spread: here, the two mean ± 1 std (standard deviation) bands do not touch.',
     physLabel: 'Physics',
     axis: 'success rate per seed',
     seeds: 'seeds shown',
@@ -66,7 +66,7 @@ const en = {
   ch5: {
     nav: 'Is the policy fast enough on the device?',
     title: 'Is the policy fast enough to run on the robot computer?',
-    intro: 'One policy step (camera image + joint state in, a chunk of actions out) was timed 1000 times per round, 5 rounds, on 1 CPU thread: PyTorch, the same network exported to ONNX and run by ONNX Runtime from Python, and the same ONNX file run from C++. The arm is controlled at 20 Hz, so each step has a 50 ms budget. The small ticks under each bar are the other rounds.',
+    intro: 'One policy step (camera image + joint state in, a chunk of actions out) was timed 1000 times per round, 5 rounds, on 1 CPU thread: PyTorch, the same network exported to ONNX and run by ONNX Runtime from Python, and the same ONNX file run from C++. ONNX is a file format for trained networks that runtimes other than PyTorch can load. The arm is controlled at 20 Hz, so each step has a 50 ms budget. The small ticks under each bar are the other rounds.',
     statLabel: 'Statistic',
     stat: { p50: 'p50 (median)', p99: 'p99 (1 in 100 is slower)' },
     rt: { torch: 'PyTorch', python_ort: 'Python + ORT', cpp: 'C++ + ORT' },
@@ -92,7 +92,7 @@ const ja: Strings = {
   ch1: {
     nav: 'シミュレータは実機と一致するか？',
     title: 'シミュレータは実機アームと一致するか？',
-    intro: '実機の SO-ARM100 を記録済みの指令で動かした。同じ指令を MuJoCo で再生し、関節角を比較する。追従誤差 = 角度差の絶対値の平均（度）。評価はホールドアウトのエピソード（同定に使っていないエピソード）で行う。',
+    intro: '実機の SO-ARM100 を記録済みの指令で動かした。同じ指令を MuJoCo で再生し、関節角を比較する。追従誤差 = 角度差の絶対値の平均（度）。評価はホールドアウトのエピソード（同定に使っていないエピソード）で行う。同定 = 再生が実機ログに合うようにシミュレータの設定を探すこと: まず関節オフセット（実機サーボの読み値とシミュレータのゼロとの一定の角度差）、次にモータと摩擦のパラメータ。',
     setLabel: 'データ',
     sets: { pickplace: 'ピック＆プレース（同定に使ったタスク）', stacking: '積み上げ（新しいタスク）' },
     stages: [
@@ -110,7 +110,7 @@ const ja: Strings = {
   ch2: {
     nav: '学習は実機をカバーしているか？',
     title: 'ドメインランダム化は実機をカバーしているか？',
-    intro: 'ドメインランダム化（DR）は、ランダムに変えた多数のシミュレータで方策を学習させ、実機をその 1 つとして扱えるようにする手法。ここでは実機 20 エピソードそれぞれ単独で、モータゲイン（kp）と関節摩擦（frictionloss）を再同定した。点 1 つが 1 エピソードで、シミュレータ値に対する倍率で示す（破線 = ×1）。網掛けの帯が DR 設定のサンプル範囲。',
+    intro: '方策（policy）とは、ロボットが感じ取ったものを次の指令に変える制御器のこと。ドメインランダム化（DR）は、ランダムに変えた多数のシミュレータで方策を学習させ、実機をその 1 つとして扱えるようにする手法。ここでは実機 20 エピソードそれぞれ単独で、モータゲイン（kp）と関節摩擦（frictionloss）を再同定した。点 1 つが 1 エピソードで、シミュレータ値に対する倍率で示す（破線 = ×1）。網掛けの帯が DR 設定のサンプル範囲。',
     drLabel: 'DR 設定',
     dr: { default: '既定の DR', real_informed: '実機に合わせた DR' },
     axis: 'シミュレータ値に対する同定値の倍率',
@@ -121,7 +121,7 @@ const ja: Strings = {
   ch3: {
     nav: '差は本物か、シードのばらつきか？',
     title: '差は本物か、それともシードのばらつきか？',
-    intro: 'スクリプトのエキスパート（手書きの制御器、学習なし）で各タスクを既定の物理と変更した物理の下で実行した。各セルは乱数シード 5 個それぞれで 100 エピソード。差として数えるのは、シードのばらつきより大きい場合だけ: ここでは平均 ± 1 標準偏差の帯どうしが重ならないこと。',
+    intro: 'スクリプトのエキスパート（手書きの制御器、学習なし）で各タスクを既定の物理と変更した物理の下で実行した。各セルは乱数シード 5 個それぞれで 100 エピソード（シードは各エピソードのランダムな初期状態を固定する: アームの初期姿勢とキューブの角度）。差として数えるのは、シードのばらつきより大きい場合だけ: ここでは平均 ± 1 標準偏差の帯どうしが重ならないこと。',
     physLabel: '物理',
     axis: 'シードごとの成功率',
     seeds: '表示中のシード',
@@ -145,7 +145,7 @@ const ja: Strings = {
   ch5: {
     nav: '方策はデバイス上で十分速いか？',
     title: '方策はロボットのコンピュータ上で動くほど速いか？',
-    intro: '方策の 1 ステップ（カメラ画像 + 関節状態を入れ、行動のチャンクを出す）を、1 ラウンドあたり 1000 回、5 ラウンド、CPU 1 スレッドで計測した: PyTorch、同じネットワークを ONNX に書き出して Python から ONNX Runtime で実行、同じ ONNX ファイルを C++ から実行。アームは 20 Hz で制御するので、1 ステップの予算は 50 ms。各バーの下の小さな目盛りは他のラウンドの値。',
+    intro: '方策の 1 ステップ（カメラ画像 + 関節状態を入れ、行動のチャンクを出す）を、1 ラウンドあたり 1000 回、5 ラウンド、CPU 1 スレッドで計測した: PyTorch、同じネットワークを ONNX に書き出して Python から ONNX Runtime で実行、同じ ONNX ファイルを C++ から実行。ONNX は学習済みネットワークのファイル形式で、PyTorch 以外のランタイムでも読み込める。アームは 20 Hz で制御するので、1 ステップの予算は 50 ms。各バーの下の小さな目盛りは他のラウンドの値。',
     statLabel: '統計量',
     stat: { p50: 'p50（中央値）', p99: 'p99（100 回に 1 回はこれより遅い）' },
     rt: { torch: 'PyTorch', python_ort: 'Python + ORT', cpp: 'C++ + ORT' },
@@ -171,7 +171,7 @@ const my: Strings = {
   ch1: {
     nav: 'Simulator သည် စက်လက်အစစ်နှင့် ကိုက်ညီသလား?',
     title: 'Simulator သည် စက်လက်အစစ်နှင့် ကိုက်ညီသလား?',
-    intro: 'SO-ARM100 စက်လက်အစစ်ကို မှတ်တမ်းတင်ထားသော command များဖြင့် မောင်းခဲ့သည်။ တူညီသော command များကို MuJoCo တွင် ပြန်ဖွင့်ပြီး joint ထောင့်များကို နှိုင်းယှဉ်သည်။ Tracking error = ထောင့်ကွာခြားချက် absolute တန်ဖိုး၏ ပျမ်းမျှ (ဒီဂရီ)၊ held-out episode များ (fit တွင် မသုံးခဲ့သော episode များ) ပေါ်တွင် တိုင်းသည်။',
+    intro: 'SO-ARM100 စက်လက်အစစ်ကို မှတ်တမ်းတင်ထားသော command များဖြင့် မောင်းခဲ့သည်။ တူညီသော command များကို MuJoCo တွင် ပြန်ဖွင့်ပြီး joint ထောင့်များကို နှိုင်းယှဉ်သည်။ Tracking error = ထောင့်ကွာခြားချက် absolute တန်ဖိုး၏ ပျမ်းမျှ (ဒီဂရီ)၊ held-out episode များ (fit တွင် မသုံးခဲ့သော episode များ) ပေါ်တွင် တိုင်းသည်။ Fit လုပ်ခြင်း = ပြန်ဖွင့်ချက်သည် မှတ်တမ်းအစစ်နှင့် ကိုက်ညီစေမည့် simulator setting များကို ရှာခြင်း: ပထမ joint offset (servo အစစ်၏ ဖတ်ချက်နှင့် simulator သုည ကြားရှိ ကိန်းသေ ထောင့်ကွာ)၊ ထို့နောက် motor နှင့် friction parameter များ။',
     setLabel: 'ဒေတာ',
     sets: { pickplace: 'pick-and-place (fit လုပ်ခဲ့သော task)', stacking: 'stacking (task အသစ်)' },
     stages: [
@@ -189,7 +189,7 @@ const my: Strings = {
   ch2: {
     nav: 'Training သည် စက်လက်အစစ်ကို လွှမ်းခြုံသလား?',
     title: 'Domain randomization သည် စက်လက်အစစ်ကို လွှမ်းခြုံသလား?',
-    intro: 'Domain randomization (DR) သည် ကျပန်းပြောင်းထားသော simulator များစွာပေါ်တွင် policy ကို လေ့ကျင့်ပြီး စက်ရုပ်အစစ်ကို နောက်ထပ် ဗားရှင်းတစ်ခုလို မြင်စေသည်။ ဤနေရာတွင် motor gain (kp) နှင့် joint friction (frictionloss) ကို episode အစစ် 20 ခု တစ်ခုချင်းစီဖြင့် သီးခြား ပြန် fit လုပ်ခဲ့သည်။ အစက်တစ်ခုစီသည် episode တစ်ခုဖြစ်ပြီး simulator တန်ဖိုး၏ အဆ ဖြင့် ပြသည် (မျဉ်းပြတ် = ×1)။ အရိပ်ခြယ်ထားသော ဘန်းသည် DR config ၏ sample အပိုင်းအခြား ဖြစ်သည်။',
+    intro: 'Policy ဆိုသည်မှာ စက်ရုပ်၏ အာရုံခံချက်ကို နောက် command အဖြစ် ပြောင်းပေးသော controller ဖြစ်သည်။ Domain randomization (DR) သည် ကျပန်းပြောင်းထားသော simulator များစွာပေါ်တွင် policy ကို လေ့ကျင့်ပြီး စက်ရုပ်အစစ်ကို နောက်ထပ် ဗားရှင်းတစ်ခုလို မြင်စေသည်။ ဤနေရာတွင် motor gain (kp) နှင့် joint friction (frictionloss) ကို episode အစစ် 20 ခု တစ်ခုချင်းစီဖြင့် သီးခြား ပြန် fit လုပ်ခဲ့သည်။ အစက်တစ်ခုစီသည် episode တစ်ခုဖြစ်ပြီး simulator တန်ဖိုး၏ အဆ ဖြင့် ပြသည် (မျဉ်းပြတ် = ×1)။ အရိပ်ခြယ်ထားသော ဘန်းသည် DR config ၏ sample အပိုင်းအခြား ဖြစ်သည်။',
     drLabel: 'DR config',
     dr: { default: 'default DR', real_informed: 'အစစ်နှင့်ညှိထားသော DR' },
     axis: 'simulator တန်ဖိုး၏ အဆဖြင့် fit တန်ဖိုး',
@@ -200,7 +200,7 @@ const my: Strings = {
   ch3: {
     nav: 'ကွာဟချက်သည် အစစ်လား၊ seed ကွဲပြားမှုလား?',
     title: 'ကွာဟချက်သည် အစစ်လား၊ seed ကွဲပြားမှုလား?',
-    intro: 'Scripted expert (လက်ဖြင့်ရေးထားသော controller၊ learning မပါ) ဖြင့် task တစ်ခုစီကို nominal physics နှင့် ပြောင်းထားသော physics အောက်တွင် run ခဲ့သည်။ Cell တစ်ခုစီသည် random seed 5 ခု တစ်ခုစီတွင် episode 100 ဖြစ်သည်။ Seed ကွဲပြားမှုထက် ကျယ်မှသာ ကွာဟချက်အဖြစ် ရေတွက်သည်: ဤနေရာတွင် mean ± 1 std ဘန်း နှစ်ခု မထိခြင်း ဖြစ်သည်။',
+    intro: 'Scripted expert (လက်ဖြင့်ရေးထားသော controller၊ learning မပါ) ဖြင့် task တစ်ခုစီကို nominal physics နှင့် ပြောင်းထားသော physics အောက်တွင် run ခဲ့သည်။ Cell တစ်ခုစီသည် random seed 5 ခု တစ်ခုစီတွင် episode 100 ဖြစ်သည် (seed သည် episode တိုင်း၏ ကျပန်း အစအနေအထားကို သတ်မှတ်သည်: စက်လက်၏ စတင်ပုံစံနှင့် cube ၏ ထောင့်)။ Seed ကွဲပြားမှုထက် ကျယ်မှသာ ကွာဟချက်အဖြစ် ရေတွက်သည်: ဤနေရာတွင် mean ± 1 std (standard deviation) ဘန်း နှစ်ခု မထိခြင်း ဖြစ်သည်။',
     physLabel: 'Physics',
     axis: 'seed တစ်ခုချင်း၏ success rate',
     seeds: 'ပြထားသော seed',
@@ -224,7 +224,7 @@ const my: Strings = {
   ch5: {
     nav: 'Policy သည် device ပေါ်တွင် လုံလောက်စွာ မြန်သလား?',
     title: 'Policy သည် စက်ရုပ်ကွန်ပျူတာပေါ်တွင် run နိုင်လောက်အောင် မြန်သလား?',
-    intro: 'Policy step တစ်ခု (camera ပုံ + joint state ထည့်၊ action chunk ထုတ်) ကို round တစ်ခုလျှင် 1000 ကြိမ်၊ round 5 ခု၊ CPU thread 1 ခုဖြင့် အချိန်တိုင်းခဲ့သည်: PyTorch၊ တူညီသော network ကို ONNX သို့ export လုပ်ပြီး Python မှ ONNX Runtime ဖြင့် run ခြင်း၊ တူညီသော ONNX ဖိုင်ကို C++ မှ run ခြင်း။ စက်လက်ကို 20 Hz ဖြင့် ထိန်းသောကြောင့် step တစ်ခုစီ၏ budget သည် 50 ms ဖြစ်သည်။ Bar တစ်ခုစီအောက်ရှိ အမှတ်အသားငယ်များသည် အခြား round များ ဖြစ်သည်။',
+    intro: 'Policy step တစ်ခု (camera ပုံ + joint state ထည့်၊ action chunk ထုတ်) ကို round တစ်ခုလျှင် 1000 ကြိမ်၊ round 5 ခု၊ CPU thread 1 ခုဖြင့် အချိန်တိုင်းခဲ့သည်: PyTorch၊ တူညီသော network ကို ONNX သို့ export လုပ်ပြီး Python မှ ONNX Runtime ဖြင့် run ခြင်း၊ တူညီသော ONNX ဖိုင်ကို C++ မှ run ခြင်း။ ONNX သည် လေ့ကျင့်ပြီး network များအတွက် ဖိုင်ပုံစံဖြစ်ပြီး PyTorch မဟုတ်သော runtime များကလည်း ဖွင့်နိုင်သည်။ စက်လက်ကို 20 Hz ဖြင့် ထိန်းသောကြောင့် step တစ်ခုစီ၏ budget သည် 50 ms ဖြစ်သည်။ Bar တစ်ခုစီအောက်ရှိ အမှတ်အသားငယ်များသည် အခြား round များ ဖြစ်သည်။',
     statLabel: 'Statistic',
     stat: { p50: 'p50 (median)', p99: 'p99 (100 ကြိမ်တွင် 1 ကြိမ် ပိုနှေး)' },
     rt: { torch: 'PyTorch', python_ort: 'Python + ORT', cpp: 'C++ + ORT' },
