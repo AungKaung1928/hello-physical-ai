@@ -95,3 +95,6 @@ h2 { font-size: 1.25rem; }
 .bars .dim { opacity: 0.35; }
 .outv { color: var(--worst); }
 .bars .ghost { stroke: var(--muted); stroke-width: 1.5; }
+.base .slope { stroke: var(--bar); stroke-width: 1.5; }
+.alt .slope { stroke: var(--worst); stroke-width: 1.5; }
+.slope.cur { stroke-width: 3; }

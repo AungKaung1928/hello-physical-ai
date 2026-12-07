@@ -1,0 +1,36 @@
+import { execFileSync } from 'node:child_process'
+import { existsSync } from 'node:fs'
+import { join } from 'node:path'
+import { describe, expect, it } from 'vitest'
+import { DRAB, paired } from './drab'
+
+// Sibling source repo on the author's machine; CI has no copy, so the cross-check skips there.
+const SRC = join(import.meta.dirname, '../../../ml/so-arm100-rl')
+const show = (f: string) => execFileSync('git', ['-C', SRC, 'show', `${DRAB._source.commit}:${f}`], { encoding: 'utf8' })
+
+describe('DR A/B data', () => {
+  it.skipIf(!existsSync(SRC))('matches the source file at the recorded commit', () => {
+    const src = JSON.parse(show('runs/dr_ab.json'))
+    expect(DRAB.train_seeds).toEqual(src.train_seeds)
+    expect(DRAB.arms.b).toBe(src.b)
+    for (const [k, v] of Object.entries(DRAB.cells)) {
+      expect(v).toEqual({ a: src.cells[k].full, b: src.cells[k].centred, diff: src.cells[k].diff })
+      expect(paired(k).mean).toBeCloseTo(src.cells[k].diff_mean_sd[0], 9)
+      expect(paired(k).sd).toBeCloseTo(src.cells[k].diff_mean_sd[1], 9)
+    }
+  })
+  it.skipIf(!existsSync(SRC))('the source write-up uses the same t and critical value', () => {
+    const doc = show('docs/DETAILS.md')
+    expect(doc).toContain(`paired t = ${paired('laggy').t.toFixed(2)}`)
+    expect(doc).toContain(`under the ${DRAB.t_crit_4df_p05.toFixed(2)} needed`)
+  })
+  it('pins the numbers on screen', () => {
+    const l = paired('laggy')
+    expect([l.mean.toFixed(3), l.sd.toFixed(3), l.t.toFixed(2), l.bAhead, l.n]).toEqual(['0.169', '0.167', '2.25', 4, 5])
+    expect(paired('nominal').mean.toFixed(3)).toBe('-0.003')
+    expect(paired('real_fit').mean.toFixed(3)).toBe('0.013')
+  })
+  it('the check question is true: no cell reaches the 5 % critical value', () => {
+    for (const k of Object.keys(DRAB.cells)) expect(Math.abs(paired(k).t)).toBeLessThan(DRAB.t_crit_4df_p05)
+  })
+})

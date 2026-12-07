@@ -44,7 +44,7 @@ try {
   for (let i = 0; i < 50; i++) { try { await fetch(BASE); break } catch { await new Promise((r) => setTimeout(r, 200)) } }
   const TITLES = { en: 'Physical AI field guide', ja: 'フィジカル AI フィールドガイド', my: 'Physical AI လက်စွဲ' }
   for (const [lang, title] of Object.entries(TITLES)) {
-    for (const hash of ['#real2sim', '#spread', '#seeds', '#imitation', '#edge']) {
+    for (const hash of ['#real2sim', '#spread', '#seeds', '#imitation', '#drab', '#edge']) {
     const { dom, errors } = chrome(`${BASE}?lang=${lang}${hash}`, { budget: 1000 })
     check(dom.includes(`<html lang="${lang}"`) && dom.includes(title), `${lang} ${hash}: page renders in ${lang}`)
     const c = cursorOf(dom)
@@ -60,7 +60,7 @@ try {
   check(cursorOf(still2.dom) === 19, `reduced motion #spread: still frame on the last episode (cursor ${cursorOf(still2.dom)})`)
   const phone = chrome(`${BASE}phone.html?theme=light`, { size: '600,1500', budget: 4000 }).dom.match(/PHONE (\d+)/)
   check(phone && Number(phone[1]) <= 390, `390 px: no horizontal scroll (scrollWidth ${phone?.[1]})`)
-  for (const [n, hash] of [['ch1', '#real2sim'], ['ch2', '#spread'], ['ch3', '#seeds'], ['ch4', '#imitation'], ['ch5', '#edge']]) for (const theme of ['light', 'dark']) {
+  for (const [n, hash] of [['ch1', '#real2sim'], ['ch2', '#spread'], ['ch3', '#seeds'], ['ch4', '#imitation'], ['ch5', '#drab'], ['ch6', '#edge']]) for (const theme of ['light', 'dark']) {
     chrome(`${BASE}?theme=${theme}${hash}`, { size: '1280,1200', shot: `${n}-1280-${theme}.png`, budget: 6000 })
     chrome(`${BASE}phone.html?theme=${theme}${hash}`, { size: '390,1500', shot: `${n}-390-${theme}.png`, budget: 6000 })
     for (const w of ['1280', '390']) check(existsSync(join(OUT, `${n}-${w}-${theme}.png`)), `screenshot ${n}-${w}-${theme}.png`)

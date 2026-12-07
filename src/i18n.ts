@@ -63,7 +63,7 @@ const en = {
     drop: 'ACT vs its nominal',
     check: 'Check: on the fitted real-servo physics (real_fit) ACT stays inside its seed spread, but with 3 steps of latency (laggy) it drops while the expert does not. What does the student lack that the teacher has?',
   },
-  ch5: {
+  ch6: {
     nav: 'Is the policy fast enough on the device?',
     title: 'Is the policy fast enough to run on the robot computer?',
     intro: 'One policy step (camera image + joint state in, a chunk of actions out) was timed 1000 times per round, 5 rounds, on 1 CPU thread: PyTorch, the same network exported to ONNX and run by ONNX Runtime from Python, and the same ONNX file run from C++. ONNX is a file format for trained networks that runtimes other than PyTorch can load. The arm is controlled at 20 Hz, so each step has a 50 ms budget. The small ticks under each bar are the other rounds.',
@@ -76,6 +76,23 @@ const en = {
     share: 'C++ share of the 50 ms budget',
     parity: 'max |C++ - PyTorch| output',
     check: 'Check: switch to p99. The C++ p99 moves between 0.66 and 2.75 ms across rounds while its p50 stays near 0.35 to 0.44 ms. Why does a laptop running other jobs make a p99 claim unsafe, and what would you change before claiming one on a Jetson?',
+  },
+  ch5: {
+    nav: 'Did centring DR on the real fit help?',
+    title: 'Did centring domain randomization on the real fit help?',
+    intro: 'A reinforcement learning (RL) policy for lift was fine-tuned twice per training seed with the same recipe. Arm A used the default DR ranges. Arm B narrowed motor gain and friction onto the band of real per-episode fits from chapter 2. Both were then scored on the same physics cells. Each line is one training seed: A on the left, B on the right. A paired test compares B with A inside each seed.',
+    physLabel: 'Physics',
+    axis: 'lift success, arm A vs arm B per training seed',
+    armA: 'default DR',
+    armB: 'real-centred DR',
+    seed: 'seed',
+    seeds: 'training seeds shown',
+    bAheadKey: 'B ahead',
+    aAheadKey: 'A ahead',
+    meanSd: 'mean ± sd',
+    bAhead: 'seeds where B is ahead',
+    tLabel: 'paired t vs 5 % threshold',
+    check: 'Check: on laggy, B is ahead in 4 of 5 seeds by +0.169 on average, yet t = 2.25 stays under 2.78. With seeds 0 to 3 alone B led in every seed; seed 4 reversed it. How many seeds would you run before calling this an effect?',
   },
 }
 type Strings = typeof en
@@ -142,7 +159,7 @@ const ja: Strings = {
     drop: 'ACT の既定物理との差',
     check: '確認: 実機サーボに同定した物理（real_fit）では ACT はシードのばらつきの範囲内だが、3 ステップの遅延（laggy）ではエキスパートは落ちないのに ACT は落ちる。教師にあって生徒にないものは何か？',
   },
-  ch5: {
+  ch6: {
     nav: '方策はデバイス上で十分速いか？',
     title: '方策はロボットのコンピュータ上で動くほど速いか？',
     intro: '方策の 1 ステップ（カメラ画像 + 関節状態を入れ、行動のチャンクを出す）を、1 ラウンドあたり 1000 回、5 ラウンド、CPU 1 スレッドで計測した: PyTorch、同じネットワークを ONNX に書き出して Python から ONNX Runtime で実行、同じ ONNX ファイルを C++ から実行。ONNX は学習済みネットワークのファイル形式で、PyTorch 以外のランタイムでも読み込める。アームは 20 Hz で制御するので、1 ステップの予算は 50 ms。各バーの下の小さな目盛りは他のラウンドの値。',
@@ -155,6 +172,23 @@ const ja: Strings = {
     share: '50 ms 予算に対する C++ の割合',
     parity: '出力の最大 |C++ - PyTorch|',
     check: '確認: p99 に切り替える。C++ の p99 はラウンドごとに 0.66 から 2.75 ms まで動くが、p50 は 0.35 から 0.44 ms 付近にとどまる。他のジョブが動くノート PC で p99 を主張するのが危ないのはなぜか？ Jetson で主張する前に何を変えるか？',
+  },
+  ch5: {
+    nav: 'DR を実機同定に寄せて効果はあったか？',
+    title: 'ドメインランダム化を実機同定の値に寄せて効果はあったか？',
+    intro: 'lift の強化学習（RL）方策を、学習シードごとに同じレシピで二度ファインチューニングした。アーム A は既定の DR 範囲、アーム B はモータゲインと摩擦を第 2 章の実機エピソードごとの同定値の帯に狭めた。その後、両方を同じ物理セルで評価した。線 1 本が学習シード 1 個: 左が A、右が B。対応のある検定で、各シードの中で B と A を比べる。',
+    physLabel: '物理',
+    axis: '学習シードごとの lift 成功率、アーム A と B',
+    armA: '既定の DR',
+    armB: '実機中心の DR',
+    seed: 'シード',
+    seeds: '表示中の学習シード',
+    bAheadKey: 'B が上',
+    aAheadKey: 'A が上',
+    meanSd: '平均 ± 標準偏差',
+    bAhead: 'B が上回ったシード',
+    tLabel: '対応のある t と 5 % の閾値',
+    check: '確認: laggy では B が 5 シード中 4 で上回り平均 +0.169 だが、t = 2.25 は 2.78 に届かない。シード 0 から 3 だけなら B はすべてのシードで上だったが、シード 4 で逆転した。効果と呼ぶ前に何シード回すか？',
   },
 }
 
@@ -221,7 +255,7 @@ const my: Strings = {
     drop: 'ACT ၏ nominal နှင့် ကွာဟချက်',
     check: 'စစ်ဆေးရန်: fit လုပ်ထားသော servo physics (real_fit) တွင် ACT သည် seed ကွဲပြားမှုအတွင်း ရှိသော်လည်း latency 3 step (laggy) တွင် expert မကျဘဲ ACT ကျသည်။ ဆရာတွင်ရှိပြီး တပည့်တွင် မရှိသည်မှာ ဘာနည်း?',
   },
-  ch5: {
+  ch6: {
     nav: 'Policy သည် device ပေါ်တွင် လုံလောက်စွာ မြန်သလား?',
     title: 'Policy သည် စက်ရုပ်ကွန်ပျူတာပေါ်တွင် run နိုင်လောက်အောင် မြန်သလား?',
     intro: 'Policy step တစ်ခု (camera ပုံ + joint state ထည့်၊ action chunk ထုတ်) ကို round တစ်ခုလျှင် 1000 ကြိမ်၊ round 5 ခု၊ CPU thread 1 ခုဖြင့် အချိန်တိုင်းခဲ့သည်: PyTorch၊ တူညီသော network ကို ONNX သို့ export လုပ်ပြီး Python မှ ONNX Runtime ဖြင့် run ခြင်း၊ တူညီသော ONNX ဖိုင်ကို C++ မှ run ခြင်း။ ONNX သည် လေ့ကျင့်ပြီး network များအတွက် ဖိုင်ပုံစံဖြစ်ပြီး PyTorch မဟုတ်သော runtime များကလည်း ဖွင့်နိုင်သည်။ စက်လက်ကို 20 Hz ဖြင့် ထိန်းသောကြောင့် step တစ်ခုစီ၏ budget သည် 50 ms ဖြစ်သည်။ Bar တစ်ခုစီအောက်ရှိ အမှတ်အသားငယ်များသည် အခြား round များ ဖြစ်သည်။',
@@ -234,6 +268,23 @@ const my: Strings = {
     share: '50 ms budget ၏ C++ အချိုး',
     parity: 'output အများဆုံး |C++ - PyTorch|',
     check: 'စစ်ဆေးရန်: p99 သို့ ပြောင်းပါ။ C++ p99 သည် round အလိုက် 0.66 မှ 2.75 ms အထိ ပြောင်းသော်လည်း p50 သည် 0.35 မှ 0.44 ms ဝန်းကျင်တွင် ရှိနေသည်။ အခြား job များ run နေသော laptop ပေါ်တွင် p99 ကို ကြေညာခြင်းသည် အဘယ်ကြောင့် မလုံခြုံသနည်း? Jetson ပေါ်တွင် ကြေညာမီ ဘာကို ပြောင်းမည်နည်း?',
+  },
+  ch5: {
+    nav: 'DR ကို fit အစစ်ပေါ် ဗဟိုပြုခြင်း အကျိုးရှိသလား?',
+    title: 'Domain randomization ကို fit အစစ်ပေါ် ဗဟိုပြုခြင်း အကျိုးရှိသလား?',
+    intro: 'lift အတွက် reinforcement learning (RL) policy ကို training seed တစ်ခုစီတွင် recipe တူဖြင့် နှစ်ကြိမ် fine-tune လုပ်ခဲ့သည်။ Arm A သည် default DR range များကို သုံးသည်။ Arm B သည် motor gain နှင့် friction ကို အခန်း 2 မှ episode အစစ်တစ်ခုချင်း fit ဘန်းပေါ်သို့ ကျဉ်းထားသည်။ ထို့နောက် နှစ်ခုလုံးကို physics cell တူတူတွင် အမှတ်ပေးခဲ့သည်။ မျဉ်းတစ်ကြောင်းစီသည် training seed တစ်ခုဖြစ်သည်: ဘယ်ဘက် A၊ ညာဘက် B။ Paired test သည် seed တစ်ခုစီအတွင်း B ကို A နှင့် နှိုင်းယှဉ်သည်။',
+    physLabel: 'Physics',
+    axis: 'training seed တစ်ခုချင်း lift success၊ arm A နှင့် B',
+    armA: 'default DR',
+    armB: 'အစစ်ကို ဗဟိုပြု DR',
+    seed: 'seed',
+    seeds: 'ပြထားသော training seed',
+    bAheadKey: 'B သာ',
+    aAheadKey: 'A သာ',
+    meanSd: 'mean ± sd',
+    bAhead: 'B သာသော seed များ',
+    tLabel: 'paired t နှင့် 5 % ကန့်သတ်',
+    check: 'စစ်ဆေးရန်: laggy တွင် B သည် seed 5 ခုအနက် 4 ခုတွင် ပျမ်းမျှ +0.169 ဖြင့် သာသော်လည်း t = 2.25 သည် 2.78 အောက်တွင် ရှိသည်။ Seed 0 မှ 3 အထိသာဆိုလျှင် B သည် seed တိုင်းတွင် သာခဲ့သော်လည်း seed 4 က ပြောင်းပြန်ဖြစ်စေခဲ့သည်။ Effect ဟုခေါ်မီ seed မည်မျှ run မည်နည်း?',
   },
 }
 

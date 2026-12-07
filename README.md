@@ -21,7 +21,11 @@ Chapter 4 puts an ACT imitation policy next to the scripted expert it learned fr
 real-servo physics it stays inside its seed spread (0.77 to 0.75). With 3 control steps of latency it drops to 0.65
 while the expert holds 0.92.
 
-Chapter 5 times one policy step on 1 CPU thread over 5 rounds: median 1.28 to 2.08 ms in PyTorch, 0.35 to 0.44 ms
+Chapter 5 compares two RL training recipes over 5 training seeds: default domain randomization against ranges
+centred on the real fit. On 3 steps of latency the centred recipe is ahead in 4 of 5 seeds (+0.169 ± 0.167), but the
+paired t of 2.25 stays under the 2.78 needed at 5 %, so it is a lead, not a shown effect.
+
+Chapter 6 times one policy step on 1 CPU thread over 5 rounds: median 1.28 to 2.08 ms in PyTorch, 0.35 to 0.44 ms
 from C++ with ONNX Runtime, under 1 % of the 50 ms control period. The C++ p99 moves between 0.66 and 2.75 ms across
 rounds on a laptop running other jobs, so the chapter makes no p99 claim.
 
@@ -47,7 +51,8 @@ No number is typed in by hand. Each data file in `src/data/` records its source 
 and a vitest test pins every number shown on screen. Chapters 1 to 3 read `runs/real2sim_fit.json`,
 `runs/real2sim_transfer.json`, `runs/real2sim_spread.json`, `runs/expert_success*.json` and the physics settings in `so_arm100_sim/dr.py` from [so-arm100-sim](https://github.com/AungKaung1928/so-arm100-sim).
 Chapter 4 reads `runs/eval_bc_act_lift*.json` from [so-arm100-il](https://github.com/AungKaung1928/so-arm100-il),
-chapter 5 `runs/act_cpp.json` from [so-arm100-vla](https://github.com/AungKaung1928/so-arm100-vla).
+chapter 5 `runs/dr_ab.json` from [so-arm100-rl](https://github.com/AungKaung1928/so-arm100-rl),
+chapter 6 `runs/act_cpp.json` from [so-arm100-vla](https://github.com/AungKaung1928/so-arm100-vla).
 
 ## License
 
