@@ -1,5 +1,8 @@
+import { readdirSync as readdir, readFileSync } from 'node:fs'
+import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { stepCursor } from './usePlayhead'
+import { CHAPTERS } from './App'
+import { keyAction, stepCursor } from './usePlayhead'
 
 describe('stepCursor (Left / Right keys)', () => {
   it('moves to the next or previous whole frame from a fractional cursor', () => {
@@ -17,5 +20,17 @@ describe('stepCursor (Left / Right keys)', () => {
   it('clamps at both ends', () => {
     expect(stepCursor(2, 1, 2)).toBe(2)
     expect(stepCursor(0, -1, 2)).toBe(0)
+  })
+})
+
+describe('keyboard', () => {
+  it('Right / Left step, Space toggles, other keys pass through', () => {
+    expect([keyAction('ArrowRight'), keyAction('ArrowLeft'), keyAction(' '), keyAction('Tab'), keyAction('Enter')])
+      .toEqual([1, -1, 'toggle', null, null])
+  })
+  it('every chapter instrument is focusable and wired to the shared key handler', () => {
+    const dir = join(import.meta.dirname, 'chapters')
+    const src = readdir(dir).map((f) => readFileSync(join(dir, f), 'utf8')).join('\n')
+    for (const { id } of CHAPTERS) expect(src, id).toMatch(new RegExp(`id="${id}-instrument"[^>]*tabIndex=\\{0\\}[^>]*onKeyDown=\\{onKey\\}`))
   })
 })

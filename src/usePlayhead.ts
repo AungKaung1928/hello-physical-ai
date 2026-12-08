@@ -9,6 +9,11 @@ export function stepCursor(x: number, d: number, last: number): number {
 const reduced = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches
 
 /** Shared time cursor 0..last that plays on mount. Reduced motion: still frame at `last`, no autoplay. */
+/** Keys every chapter instrument answers: Right / Left step one frame, Space plays or pauses. */
+export function keyAction(key: string): 1 | -1 | 'toggle' | null {
+  return key === 'ArrowRight' ? 1 : key === 'ArrowLeft' ? -1 : key === ' ' ? 'toggle' : null
+}
+
 export function usePlayhead(last: number, speed: number) {
   const [cursor, setCursor] = useState(() => (reduced() ? last : 0))
   const [playing, setPlaying] = useState(() => !reduced())
@@ -34,9 +39,11 @@ export function usePlayhead(last: number, speed: number) {
   const toggle = () => { if (!playing && cursor >= last) setCursor(0); setPlaying((p) => !p) }
   const scrub = (v: number) => { setPlaying(false); setCursor(v) }
   const onKey = (e: React.KeyboardEvent) => {
-    if (e.key === 'ArrowRight') { e.preventDefault(); step(1) }
-    else if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1) }
-    else if (e.key === ' ') { e.preventDefault(); toggle() }
+    const a = keyAction(e.key)
+    if (a === null) return
+    e.preventDefault()
+    if (a === 'toggle') toggle()
+    else step(a)
   }
   return { cursor, playing, toggle, scrub, onKey }
 }
