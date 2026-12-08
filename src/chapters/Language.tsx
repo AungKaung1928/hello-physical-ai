@@ -1,10 +1,9 @@
 import { useState } from 'react'
 import type { Strings } from '../i18n'
 import { usePlayhead } from '../usePlayhead'
-import { LANGUAGE, kept, score, type Tasks } from '../data/language'
+import { AXIS_MAX as XMAX, LANGUAGE, kept, score, type Tasks } from '../data/language'
 
 const SPEED = 1 // splits per second while playing
-const XMAX = 0.25
 
 export function Language({ t }: { t: Strings }) {
   const c = t.language

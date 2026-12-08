@@ -25,3 +25,5 @@ export function score(e: Encoder, s: Split, t: Tasks) {
 }
 /** Fraction of the seen-split success kept on combo. */
 export const kept = (e: Encoder, t: Tasks) => score(e, 'combo', t).rate / score(e, 'seen', t).rate
+/** Right end of the chapter's x axis. The chart clamps at it, so a test keeps every mean + sd under it. */
+export const AXIS_MAX = 0.25

@@ -2,7 +2,7 @@ import { execFileSync } from 'node:child_process'
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { LANGUAGE, cell, kept, score } from './language'
+import { AXIS_MAX, LANGUAGE, cell, kept, score, type Encoder, type Split } from './language'
 
 // Sibling source repo on the author's machine; CI has no copy, so the cross-check skips there.
 const VLA = join(import.meta.dirname, '../../../ml/so-arm100-vla')
@@ -40,5 +40,14 @@ describe('language split data', () => {
     expect(nr('minilm_nofilm')).toEqual(['0.033', '0.027', '0.033'])
     expect(Math.round(kept('minilm', 'all') * 100)).toBe(24)
     expect(Math.round(kept('minilm', 'noReach') * 100)).toBe(64)
+  })
+})
+
+describe('axis', () => {
+  it('every plotted mean + sd fits under the axis end, so the clamp never hides a value', () => {
+    for (const e of LANGUAGE.encoders as Encoder[]) for (const s of LANGUAGE.splits as Split[]) for (const t of ['all', 'noReach'] as const) {
+      const { rate, sd } = score(e, s, t)
+      expect(rate + sd, `${e} ${s} ${t}`).toBeLessThanOrEqual(AXIS_MAX)
+    }
   })
 })
