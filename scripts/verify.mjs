@@ -43,7 +43,7 @@ const vite = spawn(join(ROOT, 'node_modules/.bin/vite'), ['preview', '--port', S
 try {
   for (let i = 0; i < 50; i++) { try { await fetch(BASE); break } catch { await new Promise((r) => setTimeout(r, 200)) } }
   const HASHES = ['#real2sim', '#replay', '#spread', '#seeds', '#imitation', '#drab', '#edge', '#language']
-  const TITLES = { en: 'Physical AI field guide', ja: 'フィジカル AI フィールドガイド', my: 'Physical AI လက်စွဲ' }
+  const TITLES = { en: 'From demonstrations to intelligent robots.', ja: 'デモンストレーションから、賢いロボットへ。', my: 'သရုပ်ပြမှုများမှ ဉာဏ်ရည်ထက်မြက်သော စက်ရုပ်များဆီသို့။' }
   for (const [lang, title] of Object.entries(TITLES)) {
     for (const hash of HASHES) {
     const { dom, errors } = chrome(`${BASE}?lang=${lang}${hash}`, { budget: 1000 })

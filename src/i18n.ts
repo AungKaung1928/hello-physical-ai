@@ -2,8 +2,8 @@ export type Lang = 'en' | 'ja' | 'my'
 export const LANGS: Lang[] = ['en', 'ja', 'my']
 
 const en = {
-  title: 'Physical AI field guide',
-  tagline: 'One robot arm, followed from real logs to a fitted simulator, then to the policies trained and tested on it. Every number comes from a tracked result file.',
+  title: 'Hello Physical AI',
+  tagline: 'From demonstrations to intelligent robots. Understand how robots learn.',
   langLabel: 'Language',
   chapters: 'Chapters',
   play: 'Play',
@@ -130,8 +130,8 @@ const en = {
 type Strings = typeof en
 
 const ja: Strings = {
-  title: 'フィジカル AI フィールドガイド',
-  tagline: '1 台のロボットアームを、実機ログから同定済みシミュレータへ、さらにその上で学習・評価した方策まで追う。数値はすべて追跡されている結果ファイルから。',
+  title: 'Hello Physical AI',
+  tagline: 'デモンストレーションから、賢いロボットへ。ロボットがどう学ぶのかを理解しよう。',
   langLabel: '言語',
   chapters: '章',
   play: '再生',
@@ -256,10 +256,10 @@ const ja: Strings = {
   },
 }
 
-// Burmese: plain spoken register, enforced by src/i18n.my.test.ts; not yet read by a native speaker.
+// Burmese: written by the AI assistant, not yet read by a native speaker (study/hello-physical-ai.md, open questions).
 const my: Strings = {
-  title: 'Physical AI လက်စွဲ',
-  tagline: 'စက်လက်တစ်ခုကို အစစ်မှတ်တမ်းကနေ ချိန်ညှိထားတဲ့ ဆင်မျူလေတာ၊ ပြီးတော့ အဲဒီပေါ်မှာ train ပြီး စမ်းထားတဲ့ policy တွေ အထိ လိုက်ကြည့်ပါမယ်။ ဂဏန်းတိုင်းဟာ ခြေရာခံထားတဲ့ ရလဒ်ဖိုင်က လာပါတယ်။',
+  title: 'Hello Physical AI',
+  tagline: 'သရုပ်ပြမှုများမှ ဉာဏ်ရည်ထက်မြက်သော စက်ရုပ်များဆီသို့။ စက်ရုပ်များ မည်သို့ သင်ယူကြသည်ကို နားလည်ပါ။',
   langLabel: 'ဘာသာစကား',
   chapters: 'အခန်းတွေ',
   play: 'ဖွင့်',

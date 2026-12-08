@@ -1,4 +1,6 @@
-# Physical AI field guide
+# Hello Physical AI
+
+From demonstrations to intelligent robots. Understand how robots learn.
 
 An interactive study app that follows one SO-ARM100 robot arm from real logs to a fitted MuJoCo simulator,
 then to the policies trained and tested on it.
@@ -47,8 +49,8 @@ the task mix, not the words.
 Node 22.
 
 ```bash
-git clone https://github.com/AungKaung1928/physical-ai-field-guide.git
-cd physical-ai-field-guide
+git clone https://github.com/AungKaung1928/hello-physical-ai.git
+cd hello-physical-ai
 npm ci
 npm run dev        # open the printed URL; ?lang=ja or ?lang=my switches language
 ```
