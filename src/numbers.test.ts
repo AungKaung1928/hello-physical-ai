@@ -31,7 +31,7 @@ const EXPECTED: Record<string, string[]> = {
   '.seeds.check': [f(-vsNominal('lift', 'small').delta, 2)],
   '.imitation.intro': [String(ACT.n_episodes), String(ACT.cells.nominal.per_seed.length)],
   '.imitation.check': [String(laggySteps)],
-  '.drab.intro': [String(CHAPTERS.findIndex((c) => c.id === 'spread') + 1)],
+  '.drab.intro': [String(CHAPTERS.findIndex((c) => c.id === 'spread') + 1), DEF(5)],
   '.drab.tLabel': [DEF(5)],
   '.drab.check': [String(lag.bAhead), String(lag.n), f(lag.mean, 3), f(lag.t, 2), f(DRAB.t_crit_p05, 2),
     String(seeds[0]), String(seeds.at(-3)), String(seeds.at(-2)), String(seeds.at(-1))],

@@ -93,7 +93,7 @@ const en = {
   drab: {
     nav: 'Did centring DR on the real fit help?',
     title: 'Did centring domain randomization on the real fit help?',
-    intro: 'A reinforcement learning (RL) policy for lift was fine-tuned twice per training seed with the same recipe. Arm A used the default DR ranges. Arm B narrowed motor gain and friction onto the band of real per-episode fits from chapter 3. Both were then scored on the same physics cells. Each line is one training seed: A on the left, B on the right. A paired test compares B with A inside each seed.',
+    intro: 'A reinforcement learning (RL) policy for lift was fine-tuned twice per training seed with the same recipe. Arm A used the default DR ranges. Arm B narrowed motor gain and friction onto the band of real per-episode fits from chapter 3. Both were then scored on the same physics cells. Each line is one training seed: A on the left, B on the right. A paired test compares B with A inside each seed: t = mean B − A divided by its standard error; if the recipes were truly equal, a t past the threshold would come up by chance under 5 % of the time.',
     physLabel: 'Physics',
     axis: 'lift success, arm A vs arm B per training seed',
     armA: 'default DR',
@@ -221,7 +221,7 @@ const ja: Strings = {
   drab: {
     nav: 'DR を実機同定に寄せて効果はあったか？',
     title: 'ドメインランダム化を実機同定の値に寄せて効果はあったか？',
-    intro: 'lift の強化学習（RL）方策を、学習シードごとに同じレシピで二度ファインチューニングした。アーム A は既定の DR 範囲、アーム B はモータゲインと摩擦を第 3 章の実機エピソードごとの同定値の帯に狭めた。その後、両方を同じ物理セルで評価した。線 1 本が学習シード 1 個: 左が A、右が B。対応のある検定で、各シードの中で B と A を比べる。',
+    intro: 'lift の強化学習（RL）方策を、学習シードごとに同じレシピで二度ファインチューニングした。アーム A は既定の DR 範囲、アーム B はモータゲインと摩擦を第 3 章の実機エピソードごとの同定値の帯に狭めた。その後、両方を同じ物理セルで評価した。線 1 本が学習シード 1 個: 左が A、右が B。対応のある検定で、各シードの中で B と A を比べる: t = B − A の平均 ÷ その標準誤差。二つのレシピが本当に同じなら、閾値を超える t が偶然出るのは 5 % 未満。',
     physLabel: '物理',
     axis: '学習シードごとの lift 成功率、アーム A と B',
     armA: '既定の DR',
@@ -349,7 +349,7 @@ const my: Strings = {
   drab: {
     nav: 'DR ကို fit အစစ်ပေါ် ဗဟိုပြုခြင်း အကျိုးရှိသလား?',
     title: 'Domain randomization ကို fit အစစ်ပေါ် ဗဟိုပြုခြင်း အကျိုးရှိသလား?',
-    intro: 'lift အတွက် reinforcement learning (RL) policy ကို training seed တစ်ခုချင်းမှာ recipe တူတူနဲ့ နှစ်ကြိမ် fine-tune လုပ်ခဲ့ပါတယ်။ Arm A က default DR range တွေကို သုံးပါတယ်။ Arm B က မော်တာ gain နဲ့ friction ကို အခန်း 3 က episode အစစ်တစ်ခုချင်း fit ဘန်းပေါ်ကို ကျဉ်းထားပါတယ်။ ပြီးမှ နှစ်ခုလုံးကို physics cell တူတူမှာ အမှတ်ပေးခဲ့ပါတယ်။ မျဉ်းတစ်ကြောင်းက training seed တစ်ခုပါ: ဘယ်ဘက် A၊ ညာဘက် B။ Paired test က seed တစ်ခုချင်းထဲမှာ B ကို A နဲ့ နှိုင်းယှဉ်ပါတယ်။',
+    intro: 'lift အတွက် reinforcement learning (RL) policy ကို training seed တစ်ခုချင်းမှာ recipe တူတူနဲ့ နှစ်ကြိမ် fine-tune လုပ်ခဲ့ပါတယ်။ Arm A က default DR range တွေကို သုံးပါတယ်။ Arm B က မော်တာ gain နဲ့ friction ကို အခန်း 3 က episode အစစ်တစ်ခုချင်း fit ဘန်းပေါ်ကို ကျဉ်းထားပါတယ်။ ပြီးမှ နှစ်ခုလုံးကို physics cell တူတူမှာ အမှတ်ပေးခဲ့ပါတယ်။ မျဉ်းတစ်ကြောင်းက training seed တစ်ခုပါ: ဘယ်ဘက် A၊ ညာဘက် B။ Paired test က seed တစ်ခုချင်းထဲမှာ B ကို A နဲ့ နှိုင်းယှဉ်ပါတယ်: t = B − A ရဲ့ mean ကို သူ့ standard error နဲ့ စားထားတာပါ။ Recipe နှစ်ခု တကယ် တူနေရင် threshold ကျော်တဲ့ t က အခါ 5 % အောက်ပဲ ကံကြောင့် ထွက်ပါတယ်။',
     physLabel: 'Physics',
     axis: 'training seed တစ်ခုချင်း lift success၊ arm A နဲ့ B',
     armA: 'default DR',
