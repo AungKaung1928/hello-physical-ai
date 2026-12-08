@@ -259,7 +259,7 @@ const ja: Strings = {
 // Burmese: written by the AI assistant, not yet read by a native speaker (study/hello-physical-ai.md, open questions).
 const my: Strings = {
   title: 'Hello Physical AI',
-  tagline: 'သရုပ်ပြမှုများမှ ဉာဏ်ရည်ထက်မြက်သော စက်ရုပ်များဆီသို့။ စက်ရုပ်များ မည်သို့ သင်ယူကြသည်ကို နားလည်ပါ။',
+  tagline: 'သရုပ်ပြမှုတွေကနေ ဉာဏ်ရည်ထက်မြက်တဲ့ စက်ရုပ်တွေဆီ။ စက်ရုပ်တွေ ဘယ်လို သင်ယူကြသလဲဆိုတာ နားလည်လိုက်ပါ။',
   langLabel: 'ဘာသာစကား',
   chapters: 'အခန်းတွေ',
   play: 'ဖွင့်',
