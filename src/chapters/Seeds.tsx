@@ -31,6 +31,7 @@ export function Seeds({ t }: { t: Strings }) {
           <button id="seeds-play" className="play" onClick={toggle} aria-label={playing ? t.pause : t.play}>{playing ? '❚❚' : '▶'}</button>
         </div>
         <p className="mono override">{phys} = {EXPERT.overrides[phys]}</p>
+        <p className="src">{c.units}</p>
 
         <svg viewBox={`0 0 ${W} ${H}`} className="bars" role="img" aria-label={`${c.axis}. nominal vs ${phys}`}>
           {[0.6, 0.7, 0.8, 0.9, 1.0].map((g) => (
