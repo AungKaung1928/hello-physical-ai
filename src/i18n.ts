@@ -105,7 +105,7 @@ const en = {
     meanSd: 'mean ± sd',
     bAhead: 'seeds where B is ahead',
     tLabel: 'paired t vs 5 % threshold',
-    check: 'Check: on laggy, B is ahead in 4 of 5 seeds by +0.169 on average, yet t = 2.25 stays under 2.78. With seeds 0 to 3 alone B led in every seed; seed 4 reversed it. How many seeds would you run before calling this an effect?',
+    check: 'Check: on laggy, B is ahead in 4 of 6 seeds by +0.122 on average, yet t = 1.59 stays under 2.57. With seeds 0 to 3 alone B led in every seed; seeds 4 and 5 both reversed it. How many seeds would you run before calling this an effect?',
   },
   replay: {
     nav: 'Replay one real episode',
@@ -233,7 +233,7 @@ const ja: Strings = {
     meanSd: '平均 ± 標準偏差',
     bAhead: 'B が上回ったシード',
     tLabel: '対応のある t と 5 % の閾値',
-    check: '確認: laggy では B が 5 シード中 4 で上回り平均 +0.169 だが、t = 2.25 は 2.78 に届かない。シード 0 から 3 だけなら B はすべてのシードで上だったが、シード 4 で逆転した。効果と呼ぶ前に何シード回すか？',
+    check: '確認: laggy では B が 6 シード中 4 で上回り平均 +0.122 だが、t = 1.59 は 2.57 に届かない。シード 0 から 3 だけなら B はすべてのシードで上だったが、シード 4 と 5 はどちらも逆転した。効果と呼ぶ前に何シード回すか？',
   },
   replay: {
     nav: '実機エピソードを 1 本再生',
@@ -361,7 +361,7 @@ const my: Strings = {
     meanSd: 'mean ± sd',
     bAhead: 'B သာတဲ့ seed တွေ',
     tLabel: 'paired t နဲ့ 5 % ကန့်သတ်',
-    check: 'စစ်ကြည့်ပါ: laggy မှာ B က seed 5 ခုထဲက 4 ခုမှာ ပျမ်းမျှ +0.169 နဲ့ သာပေမယ့် t = 2.25 က 2.78 အောက်မှာပဲ ရှိပါတယ်။ Seed 0 ကနေ 3 အထိပဲဆိုရင် B က seed တိုင်းမှာ သာခဲ့ပေမယ့် seed 4 က ပြောင်းပြန်ဖြစ်စေခဲ့ပါတယ်။ Effect လို့ မခေါ်ခင် seed ဘယ်နှခု run မလဲ',
+    check: 'စစ်ကြည့်ပါ: laggy မှာ B က seed 6 ခုထဲက 4 ခုမှာ ပျမ်းမျှ +0.122 နဲ့ သာပေမယ့် t = 1.59 က 2.57 အောက်မှာပဲ ရှိပါတယ်။ Seed 0 ကနေ 3 အထိပဲဆိုရင် B က seed တိုင်းမှာ သာခဲ့ပေမယ့် seed 4 နဲ့ 5 နှစ်ခုလုံးက ပြောင်းပြန်ဖြစ်စေခဲ့ပါတယ်။ Effect လို့ မခေါ်ခင် seed ဘယ်နှခု run မလဲ',
   },
   replay: {
     nav: 'Episode အစစ် တစ်ခုကို ပြန်ဖွင့်',

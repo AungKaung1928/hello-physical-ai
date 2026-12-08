@@ -5,8 +5,8 @@ export const DRAB = raw as {
   train_seeds: number[]
   arms: { a: string; b: string }
   cells: Record<string, { a: number[]; b: number[]; diff: number[] }>
-  /** Two-sided 5 % critical value of Student's t at 4 degrees of freedom (2.776), rounded as in the source docs/DETAILS.md. */
-  t_crit_4df_p05: number
+  /** Two-sided 5 % critical value of Student's t at (seeds - 1) = 5 degrees of freedom (2.571), rounded as in the source docs/DETAILS.md. */
+  t_crit_p05: number
 }
 export const CELLS = Object.keys(DRAB.cells)
 const mean = (x: number[]) => x.reduce((s, v) => s + v, 0) / x.length

@@ -31,7 +31,7 @@ const EXPECTED: Record<string, string[]> = {
   5: [DEF(5), f(ACT.cells.nominal.success_rate, 2), f(ACT.cells.real_fit.success_rate, 2), laggySteps,
     f(ACT.cells.laggy.success_rate, 2), f(teacher('laggy').success_rate, 2)],
   6: [DEF(6), String(DRAB.train_seeds.length), laggySteps, String(lag.bAhead), String(lag.n), f(lag.mean, 3), f(lag.sd, 3),
-    f(lag.t, 2), f(DRAB.t_crit_4df_p05, 2), DEF(5)],
+    f(lag.t, 2), f(DRAB.t_crit_p05, 2), DEF(5)],
   7: [DEF(7), String(EDGE.threads), String(EDGE.rounds.length), ...range('torch', 'p50').map((x) => f(x, 2)),
     ...range('cpp', 'p50').map((x) => f(x, 2)), DEF(1), String(periodMs), DEF(99), ...range('cpp', 'p99').map((x) => f(x, 2)), DEF(99)],
   8: [DEF(8), String(LANGUAGE.n_episodes), String(LANGUAGE.n_seeds),

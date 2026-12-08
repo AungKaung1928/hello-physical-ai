@@ -16,7 +16,7 @@ export function DrAB({ t }: { t: Strings }) {
   const y = (v: number) => top + (1 - (v - YMIN) / (YMAX - YMIN)) * (H - top - bottom)
   const cell = DRAB.cells[cellId]
   const p = paired(cellId)
-  const sig = Math.abs(p.t) >= DRAB.t_crit_4df_p05
+  const sig = Math.abs(p.t) >= DRAB.t_crit_p05
 
   return (
     <section id="drab" className="chapter" aria-labelledby="drab-title">
@@ -66,7 +66,7 @@ export function DrAB({ t }: { t: Strings }) {
         <div className="readout">
           <div><span className="k">B − A ({c.meanSd})</span><span className="v">{(p.mean >= 0 ? '+' : '') + p.mean.toFixed(3)} ± {p.sd.toFixed(3)}</span></div>
           <div><span className="k">{c.bAhead}</span><span className="v">{p.bAhead} / {p.n}</span></div>
-          <div><span className="k">{c.tLabel}</span><span className={`v${sig ? ' outv' : ''}`}>{p.t.toFixed(2)} {sig ? '≥' : '<'} {DRAB.t_crit_4df_p05.toFixed(2)}</span></div>
+          <div><span className="k">{c.tLabel}</span><span className={`v${sig ? ' outv' : ''}`}>{p.t.toFixed(2)} {sig ? '≥' : '<'} {DRAB.t_crit_p05.toFixed(2)}</span></div>
         </div>
         <p className="keys">{t.keys}</p>
       </div>

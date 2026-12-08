@@ -22,19 +22,20 @@ describe('DR A/B data', () => {
   it.skipIf(!existsSync(SRC))('the source write-up uses the same t and critical value', () => {
     const doc = show('docs/DETAILS.md')
     expect(doc).toContain(`paired t = ${paired('laggy').t.toFixed(2)}`)
-    expect(doc).toContain(`under the ${DRAB.t_crit_4df_p05.toFixed(2)} needed`)
+    expect(doc).toContain(`under the ${DRAB.t_crit_p05.toFixed(2)} needed`)
   })
   it('pins the numbers on screen', () => {
     const l = paired('laggy')
-    expect([l.mean.toFixed(3), l.sd.toFixed(3), l.t.toFixed(2), l.bAhead, l.n]).toEqual(['0.169', '0.167', '2.25', 4, 5])
+    expect([l.mean.toFixed(3), l.sd.toFixed(3), l.t.toFixed(2), l.bAhead, l.n]).toEqual(['0.122', '0.188', '1.59', 4, 6])
     expect(paired('nominal').mean.toFixed(3)).toBe('-0.003')
-    expect(paired('real_fit').mean.toFixed(3)).toBe('0.013')
+    expect(paired('real_fit').mean.toFixed(3)).toBe('0.012')
   })
   it('the check question is true: no cell reaches the 5 % critical value', () => {
-    for (const k of Object.keys(DRAB.cells)) expect(Math.abs(paired(k).t)).toBeLessThan(DRAB.t_crit_4df_p05)
-    // laggy: B led on every seed but the last, which reversed it
+    for (const k of Object.keys(DRAB.cells)) expect(Math.abs(paired(k).t)).toBeLessThan(DRAB.t_crit_p05)
+    // laggy: B led on seeds 0 to 3; seeds 4 and 5 both reversed it
     const d = DRAB.cells.laggy.diff
-    expect(d.slice(0, -1).every((x) => x > 0)).toBe(true)
-    expect(d.at(-1)!).toBeLessThan(0)
+    expect(d.slice(0, 4).every((x) => x > 0)).toBe(true)
+    expect(d.slice(4).every((x) => x < 0)).toBe(true)
+    expect(d.length).toBe(6)
   })
 })

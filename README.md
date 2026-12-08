@@ -29,9 +29,9 @@ Chapter 5 puts an ACT-style imitation policy (reduced ACT, no style variable) ne
 real-servo physics it stays inside its seed spread (0.77 to 0.75). With 3 control steps of latency it drops to 0.65
 while the expert holds 0.92.
 
-Chapter 6 compares two RL training recipes over 5 training seeds: default domain randomization against ranges
-centred on the real fit. On 3 steps of latency the centred recipe is ahead in 4 of 5 seeds (+0.169 ± 0.167), but the
-paired t of 2.25 stays under the 2.78 needed at 5 %, so it is a lead, not a shown effect.
+Chapter 6 compares two RL training recipes over 6 training seeds: default domain randomization against ranges
+centred on the real fit. On 3 steps of latency the centred recipe is ahead in 4 of 6 seeds (+0.122 ± 0.188), but the
+paired t of 1.59 stays under the 2.57 needed at 5 %, so it is a lead, not a shown effect.
 
 Chapter 7 times one policy step (instruction already encoded; the text encoder is not timed) on 1 CPU thread over 5 rounds: median 1.28 to 2.08 ms in PyTorch, 0.35 to 0.44 ms
 from C++ with ONNX Runtime, under 1 % of the 50 ms control period. The C++ p99 moves between 0.66 and 2.75 ms across
