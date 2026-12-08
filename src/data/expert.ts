@@ -9,6 +9,8 @@ export const EXPERT = raw as {
   overrides: Record<string, string>
   cells: Record<string, Cell>
 }
+/** Fixed x range of the ch 3 seed chart. x() clamps low only so a mean - sd bar ends at the axis; a seed dot below min would hide there. */
+export const AXIS = { min: 0.6, max: 1.0 }
 export const cell = (task: string, phys: string) => EXPERT.cells[`${task}/${phys}`]
 /** Mean minus nominal mean, and whether the gap is wider than the two 1-std seed bands combined. */
 export function vsNominal(task: string, phys: string) {

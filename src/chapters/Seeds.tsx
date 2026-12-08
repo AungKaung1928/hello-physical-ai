@@ -1,11 +1,11 @@
 import { useState } from 'react'
 import type { Strings } from '../i18n'
 import { usePlayhead } from '../usePlayhead'
-import { EXPERT, cell, vsNominal } from '../data/expert'
+import { AXIS, EXPERT, cell, vsNominal } from '../data/expert'
 
 const SEEDS = EXPERT.cells['lift/nominal'].per_seed.length
 const SPEED = 3 // seeds per second while playing
-const XMIN = 0.6, XMAX = 1.0
+const { min: XMIN, max: XMAX } = AXIS
 
 export function Seeds({ t }: { t: Strings }) {
   const c = t.seeds

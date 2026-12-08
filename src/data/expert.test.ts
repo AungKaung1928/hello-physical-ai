@@ -2,7 +2,7 @@ import { execFileSync } from 'node:child_process'
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { EXPERT, vsNominal } from './expert'
+import { AXIS, EXPERT, vsNominal } from './expert'
 
 // Sibling source repo on the author's machine; CI has no copy, so the cross-check skips there.
 const SRC = join(import.meta.dirname, '../../../ml/so-arm100-sim')
@@ -46,5 +46,13 @@ describe('seed count', () => {
   it('every cell has the same number of seeds, so the chapter can take it from one cell', () => {
     const n = new Set(Object.values(EXPERT.cells).map((c) => c.per_seed.length))
     expect(n.size).toBe(1)
+  })
+
+  it('every per-seed dot fits the fixed chart axis (the low clamp is for sd bars only)', () => {
+    for (const [k, c] of Object.entries(EXPERT.cells))
+      for (const v of c.per_seed) {
+        expect(v, k).toBeGreaterThanOrEqual(AXIS.min)
+        expect(v, k).toBeLessThanOrEqual(AXIS.max)
+      }
   })
 })
