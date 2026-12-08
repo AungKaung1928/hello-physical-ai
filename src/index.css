@@ -94,7 +94,8 @@ h2 { font-size: 1.25rem; }
 .deltas th:first-child, .deltas td:first-child { text-align: left; }
 .deltas th { color: var(--muted); font-weight: 600; font-family: var(--font); }
 .deltas td.out { color: var(--worst); font-weight: 600; }
-.bars .dim { opacity: 0.35; }
+.bars .dim > :not(.jname) { opacity: 0.35; }
+.bars .dim .jname { fill: var(--muted); }
 .outv { color: var(--worst); }
 .bars .ghost { stroke: var(--muted); stroke-width: 1.5; }
 .base .slope { stroke: var(--bar); stroke-width: 1.5; }

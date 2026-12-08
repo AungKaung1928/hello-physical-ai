@@ -28,3 +28,11 @@ describe('colour contrast', () => {
       })
     }
 })
+
+describe('dimmed chart rows', () => {
+  it('fade the marks only; the row label stays at --muted (opacity 0.35 on text gave 2.2:1)', () => {
+    expect(css).not.toMatch(/\.dim\s*\{[^}]*opacity/)
+    expect(css).toMatch(/\.dim > :not\(\.jname\)\s*\{[^}]*opacity/)
+    expect(css).toMatch(/\.dim \.jname\s*\{[^}]*fill:\s*var\(--muted\)/)
+  })
+})
