@@ -54,7 +54,7 @@ try {
     }
   }
   // Reduced motion: every chapter opens on its last frame (stage / episode / seed / round), no autoplay.
-  const LAST = { '#real2sim': 2, '#replay': 472, '#spread': 19, '#seeds': 4, '#imitation': 4, '#drab': 4, '#edge': 4, '#language': 2 }
+  const LAST = { '#real2sim': 2, '#replay': 472, '#spread': 19, '#seeds': 4, '#imitation': 4, '#drab': 5, '#edge': 4, '#language': 2 }
   for (const hash of HASHES) {
     const c = cursorOf(chrome(BASE + hash, { reduce: true }).dom)
     check(c === LAST[hash], `reduced motion ${hash}: still frame at the last step (cursor ${c})`)
