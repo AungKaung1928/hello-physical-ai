@@ -2,7 +2,7 @@ import { execFileSync } from 'node:child_process'
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { R2S, errAt, maxErr, mean } from './real2sim'
+import { R2S, STAGE_COUNT, errAt, maxErr, mean } from './real2sim'
 
 // The source repo sits next to this one on the author's machine; CI has no copy, so the cross-check skips there.
 const SRC = join(import.meta.dirname, '../../../ml/so-arm100-sim')
@@ -35,5 +35,11 @@ describe('real2sim data', () => {
   it('_source names the files the data came from', () => {
     expect(R2S._source.commit).toMatch(/^[0-9a-f]{40}$/)
     expect(readFileSync(join(import.meta.dirname, 'real2sim.json'), 'utf8')).toContain('runs/real2sim_transfer.json')
+  })
+})
+
+describe('stage count', () => {
+  it('every set has STAGE_COUNT stages, matching the three stage labels', () => {
+    for (const s of Object.values(R2S.sets)) expect(s.stages.length).toBe(STAGE_COUNT)
   })
 })

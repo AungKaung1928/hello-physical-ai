@@ -2,7 +2,7 @@
 // asserts the figure moved without a click, no console error, reduced motion shows the still final frame,
 // and writes screenshots (1280 and 390 px, light and dark) to verify-out/ (or $VERIFY_OUT).
 import { spawn, spawnSync } from 'node:child_process'
-import { existsSync, mkdirSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -54,7 +54,15 @@ try {
     }
   }
   // Reduced motion: every chapter opens on its last frame (stage / episode / seed / round), no autoplay.
-  const LAST = { '#real2sim': 2, '#replay': 472, '#spread': 19, '#seeds': 4, '#imitation': 4, '#drab': 5, '#edge': 4, '#language': 2 }
+  // Last step per chapter, read from the same data files the chapters use, so a data refresh cannot leave this table stale.
+  const data = (f) => JSON.parse(readFileSync(join(ROOT, 'src/data', f), 'utf8'))
+  const lastOf = (xs) => xs.length - 1
+  const LAST = {
+    '#real2sim': lastOf(data('real2sim.json').sets.pickplace.stages), '#replay': lastOf(data('replay_ep40.json').real_deg),
+    '#spread': lastOf(data('spread.json').episodes), '#seeds': lastOf(data('expert.json').cells['lift/nominal'].per_seed),
+    '#imitation': lastOf(data('act.json').cells.nominal.per_seed), '#drab': lastOf(data('dr_ab.json').train_seeds),
+    '#edge': lastOf(data('edge.json').rounds), '#language': lastOf(data('language.json').splits),
+  }
   for (const hash of HASHES) {
     const c = cursorOf(chrome(BASE + hash, { reduce: true }).dom)
     check(c === LAST[hash], `reduced motion ${hash}: still frame at the last step (cursor ${c})`)
