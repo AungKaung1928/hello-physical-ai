@@ -1,11 +1,11 @@
 import { useState } from 'react'
 import type { Strings } from '../i18n'
 import { usePlayhead } from '../usePlayhead'
-import { CELLS, DRAB, paired } from '../data/drab'
+import { AXIS, CELLS, DRAB, paired } from '../data/drab'
 
 const N = DRAB.train_seeds.length
 const SPEED = 3 // training seeds per second while playing
-const YMIN = 0.3, YMAX = 1.0
+const { min: YMIN, max: YMAX } = AXIS
 
 export function DrAB({ t }: { t: Strings }) {
   const c = t.drab

@@ -2,7 +2,7 @@ import { execFileSync } from 'node:child_process'
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { DRAB, paired } from './drab'
+import { AXIS, DRAB, paired } from './drab'
 
 // Sibling source repo on the author's machine; CI has no copy, so the cross-check skips there.
 const SRC = join(import.meta.dirname, '../../../ml/so-arm100-rl')
@@ -37,5 +37,13 @@ describe('DR A/B data', () => {
     expect(d.slice(0, 4).every((x) => x > 0)).toBe(true)
     expect(d.slice(4).every((x) => x < 0)).toBe(true)
     expect(d.length).toBe(6)
+  })
+
+  it('every per-seed rate fits the fixed chart axis', () => {
+    for (const [cell, { a, b }] of Object.entries(DRAB.cells))
+      for (const v of [...a, ...b]) {
+        expect(v, cell).toBeGreaterThanOrEqual(AXIS.min)
+        expect(v, cell).toBeLessThanOrEqual(AXIS.max)
+      }
   })
 })

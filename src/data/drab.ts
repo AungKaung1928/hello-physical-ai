@@ -9,6 +9,8 @@ export const DRAB = raw as {
   t_crit_p05: number
 }
 export const CELLS = Object.keys(DRAB.cells)
+/** Fixed y range of the ch 6 slope chart (success rate). The chart does not clamp: a value outside draws off the plot. */
+export const AXIS = { min: 0.3, max: 1.0 }
 const mean = (x: number[]) => x.reduce((s, v) => s + v, 0) / x.length
 const sd = (x: number[]) => { const m = mean(x); return Math.sqrt(x.reduce((s, v) => s + (v - m) ** 2, 0) / (x.length - 1)) }
 /** Paired B - A over training seeds: mean, sample sd, paired t, seeds where B is ahead. */
