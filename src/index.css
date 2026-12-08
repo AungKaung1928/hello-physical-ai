@@ -53,6 +53,7 @@ h2 { font-size: 1.25rem; }
 .play { min-width: 44px; font-family: var(--mono); }
 .bars { width: 100%; max-width: 640px; height: auto; display: block; }
 .bars text { font-family: var(--mono); font-size: 11px; fill: var(--muted); font-variant-numeric: tabular-nums; }
+@media (max-width: 480px) { .bars text { font-size: 13px; } }
 .bars .jname { fill: var(--text); }
 .bars .grid { stroke: var(--grid); }
 .bar { fill: var(--bar); }
