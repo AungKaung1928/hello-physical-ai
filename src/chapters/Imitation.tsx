@@ -3,7 +3,7 @@ import type { Strings } from '../i18n'
 import { usePlayhead } from '../usePlayhead'
 import { ACT, actVsNominal, teacher } from '../data/act'
 
-const SEEDS = 5
+const SEEDS = ACT.cells.nominal.per_seed.length
 const SPEED = 3 // seeds per second while playing
 const XMIN = 0.3, XMAX = 1.0
 

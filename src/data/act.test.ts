@@ -40,3 +40,10 @@ describe('ACT eval data', () => {
     expect(vsNominal(ACT.task, 'laggy').beyondSpread).toBe(false)
   })
 })
+
+describe('seed count', () => {
+  it('every cell has the same number of seeds, so the chapter can take it from one cell', () => {
+    const n = new Set(Object.values(ACT.cells).map((c) => c.per_seed.length))
+    expect(n.size).toBe(1)
+  })
+})

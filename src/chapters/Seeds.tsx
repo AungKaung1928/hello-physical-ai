@@ -3,7 +3,7 @@ import type { Strings } from '../i18n'
 import { usePlayhead } from '../usePlayhead'
 import { EXPERT, cell, vsNominal } from '../data/expert'
 
-const SEEDS = 5
+const SEEDS = EXPERT.cells['lift/nominal'].per_seed.length
 const SPEED = 3 // seeds per second while playing
 const XMIN = 0.6, XMAX = 1.0
 

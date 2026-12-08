@@ -41,3 +41,10 @@ describe('expert success data', () => {
     expect(o('weak').kp).toBeLessThan(1)
   })
 })
+
+describe('seed count', () => {
+  it('every cell has the same number of seeds, so the chapter can take it from one cell', () => {
+    const n = new Set(Object.values(EXPERT.cells).map((c) => c.per_seed.length))
+    expect(n.size).toBe(1)
+  })
+})
