@@ -2,7 +2,7 @@ import { execFileSync } from 'node:child_process'
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { SPREAD, factor, outsideCount } from './spread'
+import { AXIS_MAX, PARAMS, SPREAD, factor, outsideCount } from './spread'
 
 // Sibling source repo on the author's machine; CI has no copy, so the cross-check skips there.
 const SRC = join(import.meta.dirname, '../../../ml/so-arm100-sim')
@@ -36,5 +36,15 @@ describe('spread data', () => {
     for (let i = 0; i < SPREAD.episodes.length; i++) expect(factor('frictionloss', i)).toBeGreaterThan(SPREAD.dr.default.frictionloss[1])
     expect(SPREAD.dr.real_informed.kp).toEqual(SPREAD.dr.default.kp)
     expect(SPREAD.dr.real_informed.frictionloss[1]).toBeGreaterThan(SPREAD.dr.default.frictionloss[1])
+  })
+
+  it('every fitted factor and DR band end fits the fixed chart axis', () => {
+    for (const p of PARAMS) {
+      const vs = [...SPREAD.episodes.map((_, i) => factor(p, i)), ...Object.values(SPREAD.dr).flatMap((d) => d[p])]
+      for (const v of vs) {
+        expect(v, p).toBeGreaterThanOrEqual(0)
+        expect(v, p).toBeLessThanOrEqual(AXIS_MAX)
+      }
+    }
   })
 })

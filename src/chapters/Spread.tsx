@@ -1,11 +1,10 @@
 import { useState } from 'react'
 import type { Strings } from '../i18n'
 import { usePlayhead } from '../usePlayhead'
-import { PARAMS, SPREAD, factor, outsideCount, type DrId } from '../data/spread'
+import { AXIS_MAX as XMAX, PARAMS, SPREAD, factor, outsideCount, type DrId } from '../data/spread'
 
 const N = SPREAD.episodes.length
 const SPEED = 6 // episodes per second while playing
-const XMAX = 3.6
 
 export function Spread({ t }: { t: Strings }) {
   const c = t.spread

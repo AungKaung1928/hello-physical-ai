@@ -1,11 +1,11 @@
 import { useState } from 'react'
 import type { Strings } from '../i18n'
 import { usePlayhead } from '../usePlayhead'
-import { ACT, actVsNominal, teacher } from '../data/act'
+import { ACT, AXIS, actVsNominal, teacher } from '../data/act'
 
 const SEEDS = ACT.cells.nominal.per_seed.length
 const SPEED = 3 // seeds per second while playing
-const XMIN = 0.3, XMAX = 1.0
+const { min: XMIN, max: XMAX } = AXIS
 
 export function Imitation({ t }: { t: Strings }) {
   const c = t.imitation

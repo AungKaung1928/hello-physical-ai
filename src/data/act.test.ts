@@ -2,7 +2,7 @@ import { execFileSync } from 'node:child_process'
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { ACT, actVsNominal, teacher } from './act'
+import { ACT, AXIS, actVsNominal, teacher } from './act'
 import { EXPERT, vsNominal } from './expert'
 
 // Sibling source repo on the author's machine; CI has no copy, so the cross-check skips there.
@@ -45,5 +45,13 @@ describe('seed count', () => {
   it('every cell has the same number of seeds, so the chapter can take it from one cell', () => {
     const n = new Set(Object.values(ACT.cells).map((c) => c.per_seed.length))
     expect(n.size).toBe(1)
+  })
+
+  it('every per-seed rate (teacher and ACT) fits the fixed chart axis', () => {
+    for (const p of ACT.physics)
+      for (const v of [...teacher(p).per_seed, ...ACT.cells[p].per_seed]) {
+        expect(v, p).toBeGreaterThanOrEqual(AXIS.min)
+        expect(v, p).toBeLessThanOrEqual(AXIS.max)
+      }
   })
 })
