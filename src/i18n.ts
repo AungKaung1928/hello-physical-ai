@@ -31,7 +31,7 @@ const en = {
   spread: {
     nav: 'Does training cover the real arm?',
     title: 'Does domain randomization cover the real arm?',
-    intro: 'A policy is the controller that turns what the robot senses into its next command. Domain randomization (DR) trains a policy on many random versions of the simulator, so the real robot looks like one more version. Here the motor gain (kp) and joint friction (frictionloss) were refitted on each of 20 real episodes alone. Each dot is one episode, as a factor of the simulator value (dashed line = ×1). The shaded band is the range the DR config samples.',
+    intro: 'A policy is the controller that turns what the robot senses into its next command. Domain randomization (DR) trains a policy on many random versions of the simulator, so the real robot looks like one more version. Here the motor gain (kp) and joint friction (frictionloss: a fixed-size torque that resists any joint motion) were refitted on each of 20 real episodes alone. Each dot is one episode, as a factor of the simulator value (dashed line = ×1). The shaded band is the range the DR config samples.',
     drLabel: 'DR config',
     dr: { default: 'default DR', real_informed: 'real-informed DR' },
     axis: 'fitted value as a factor of the simulator value',
@@ -159,7 +159,7 @@ const ja: Strings = {
   spread: {
     nav: '学習は実機をカバーしているか？',
     title: 'ドメインランダム化は実機をカバーしているか？',
-    intro: '方策（policy）とは、ロボットが感じ取ったものを次の指令に変える制御器のこと。ドメインランダム化（DR）は、ランダムに変えた多数のシミュレータで方策を学習させ、実機をその 1 つとして扱えるようにする手法。ここでは実機 20 エピソードそれぞれ単独で、モータゲイン（kp）と関節摩擦（frictionloss）を再同定した。点 1 つが 1 エピソードで、シミュレータ値に対する倍率で示す（破線 = ×1）。網掛けの帯が DR 設定のサンプル範囲。',
+    intro: '方策（policy）とは、ロボットが感じ取ったものを次の指令に変える制御器のこと。ドメインランダム化（DR）は、ランダムに変えた多数のシミュレータで方策を学習させ、実機をその 1 つとして扱えるようにする手法。ここでは実機 20 エピソードそれぞれ単独で、モータゲイン（kp）と関節摩擦（frictionloss: 関節が動くとき常に逆向きにかかる一定の大きさのトルク）を再同定した。点 1 つが 1 エピソードで、シミュレータ値に対する倍率で示す（破線 = ×1）。網掛けの帯が DR 設定のサンプル範囲。',
     drLabel: 'DR 設定',
     dr: { default: '既定の DR', real_informed: '実機に合わせた DR' },
     axis: 'シミュレータ値に対する同定値の倍率',
@@ -287,7 +287,7 @@ const my: Strings = {
   spread: {
     nav: 'Training က စက်လက်အစစ်ကို လွှမ်းခြုံရဲ့လား',
     title: 'Domain randomization က စက်လက်အစစ်ကို လွှမ်းခြုံရဲ့လား',
-    intro: 'Policy ဆိုတာ စက်ရုပ်ရဲ့ အာရုံခံချက်ကို နောက် command အဖြစ် ပြောင်းပေးတဲ့ controller ပါ။ Domain randomization (DR) က ကျပန်းပြောင်းထားတဲ့ ဆင်မျူလေတာ အများကြီးပေါ်မှာ policy ကို လေ့ကျင့်ပြီး စက်ရုပ်အစစ်ကို နောက်ထပ် ဗားရှင်းတစ်ခုလို မြင်စေပါတယ်။ ဒီမှာ မော်တာ gain (kp) နဲ့ joint friction (frictionloss) ကို episode အစစ် 20 ခု တစ်ခုချင်းစီနဲ့ သီးသန့် ပြန် fit လုပ်ခဲ့ပါတယ်။ အစက်တစ်ခုက episode တစ်ခုဖြစ်ပြီး ဆင်မျူလေတာ တန်ဖိုးရဲ့ အဆနဲ့ ပြပါတယ် (မျဉ်းပြတ် = ×1)။ အရိပ်ခြယ်ထားတဲ့ ဘန်းက DR config က sample ယူတဲ့ အပိုင်းအခြားပါ။',
+    intro: 'Policy ဆိုတာ စက်ရုပ်ရဲ့ အာရုံခံချက်ကို နောက် command အဖြစ် ပြောင်းပေးတဲ့ controller ပါ။ Domain randomization (DR) က ကျပန်းပြောင်းထားတဲ့ ဆင်မျူလေတာ အများကြီးပေါ်မှာ policy ကို လေ့ကျင့်ပြီး စက်ရုပ်အစစ်ကို နောက်ထပ် ဗားရှင်းတစ်ခုလို မြင်စေပါတယ်။ ဒီမှာ မော်တာ gain (kp) နဲ့ joint friction (frictionloss: joint လှုပ်တိုင်း ပြောင်းပြန် ဘက်က အမြဲ ခံတဲ့ အရွယ်အစား မပြောင်းတဲ့ torque) ကို episode အစစ် 20 ခု တစ်ခုချင်းစီနဲ့ သီးသန့် ပြန် fit လုပ်ခဲ့ပါတယ်။ အစက်တစ်ခုက episode တစ်ခုဖြစ်ပြီး ဆင်မျူလေတာ တန်ဖိုးရဲ့ အဆနဲ့ ပြပါတယ် (မျဉ်းပြတ် = ×1)။ အရိပ်ခြယ်ထားတဲ့ ဘန်းက DR config က sample ယူတဲ့ အပိုင်းအခြားပါ။',
     drLabel: 'DR config',
     dr: { default: 'default DR', real_informed: 'အစစ်နဲ့ ညှိထားတဲ့ DR' },
     axis: 'ဆင်မျူလေတာ တန်ဖိုးရဲ့ အဆနဲ့ fit တန်ဖိုး',
