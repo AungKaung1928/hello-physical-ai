@@ -11,7 +11,7 @@ export function Spread({ t }: { t: Strings }) {
   const [dr, setDr] = useState<DrId>('default')
   const { cursor, playing, toggle, scrub, onKey } = usePlayhead(N - 1, SPEED)
   const cur = Math.round(cursor)
-  const W = 400, left = 92, right = 16, rowH = 56
+  const W = 400, left = 112, right = 16, rowH = 56
   const H = PARAMS.length * rowH + 30
   const x = (f: number) => left + (f / XMAX) * (W - left - right)
 
