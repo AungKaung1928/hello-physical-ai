@@ -55,7 +55,7 @@ const en = {
   imitation: {
     nav: 'Does the learned policy hold up?',
     title: 'Does the imitation policy hold up when physics changes?',
-    intro: 'ACT (Action Chunking with Transformers; here a reduced version without the original random style variable) was trained by behaviour cloning: it copies the scripted expert from recorded demonstrations on the lift task. Both were run on the same physics cells, 100 episodes on each of 5 seeds. Blue = expert (the teacher), orange = ACT (the student).',
+    intro: 'ACT (Action Chunking with Transformers: it predicts a chunk of the next several actions at once, not one step at a time; here a reduced version without the original random style variable) was trained by behaviour cloning: it copies the scripted expert from recorded demonstrations on the lift task. Both were run on the same physics cells, 100 episodes on each of 5 seeds. Blue = expert (the teacher), orange = ACT (the student).',
     physLabel: 'Physics',
     axis: 'lift success rate per seed',
     seeds: 'seeds shown',
@@ -183,7 +183,7 @@ const ja: Strings = {
   imitation: {
     nav: '学習した方策は耐えるか？',
     title: '模倣学習の方策は物理が変わっても耐えるか？',
-    intro: 'ACT（Action Chunking with Transformers。ここでは元の手法のランダムなスタイル変数を省いた縮小版）は行動模倣で学習した: lift タスクで記録したデモから、スクリプトのエキスパートを真似る。両者を同じ物理セルで、シード 5 個それぞれ 100 エピソード実行した。青 = エキスパート（教師）、橙 = ACT（生徒）。',
+    intro: 'ACT（Action Chunking with Transformers。1 ステップずつではなく、次の数ステップ分の行動をまとめて（チャンクとして）予測する。ここでは元の手法のランダムなスタイル変数を省いた縮小版）は行動模倣で学習した: lift タスクで記録したデモから、スクリプトのエキスパートを真似る。両者を同じ物理セルで、シード 5 個それぞれ 100 エピソード実行した。青 = エキスパート（教師）、橙 = ACT（生徒）。',
     physLabel: '物理',
     axis: 'シードごとの lift 成功率',
     seeds: '表示中のシード',
@@ -311,7 +311,7 @@ const my: Strings = {
   imitation: {
     nav: 'သင်ယူထားတဲ့ policy က ခံနိုင်ရဲ့လား',
     title: 'Physics ပြောင်းတဲ့အခါ imitation policy က ခံနိုင်ရဲ့လား',
-    intro: 'ACT (Action Chunking with Transformers၊ ဒီမှာ မူရင်းရဲ့ ကျပန်း style variable ကို ဖြုတ်ထားတဲ့ အသေးစား version) ကို behaviour cloning နဲ့ လေ့ကျင့်ခဲ့ပါတယ်: lift task မှာ မှတ်တမ်းတင်ထားတဲ့ demonstration တွေကနေ scripted expert ကို အတုခိုးပါတယ်။ နှစ်ခုလုံးကို physics cell တူတူမှာ seed 5 ခု တစ်ခုချင်း episode 100 စီ run ခဲ့ပါတယ်။ အပြာ = expert (ဆရာ)၊ လိမ္မော် = ACT (တပည့်)။',
+    intro: 'ACT (Action Chunking with Transformers၊ တစ်ဆင့်ချင်း မဟုတ်ဘဲ နောက်လာမယ့် action အဆင့်အများကြီးကို chunk တစ်ခုအဖြစ် တစ်ခါတည်း ခန့်မှန်းပါတယ်၊ ဒီမှာ မူရင်းရဲ့ ကျပန်း style variable ကို ဖြုတ်ထားတဲ့ အသေးစား version) ကို behaviour cloning နဲ့ လေ့ကျင့်ခဲ့ပါတယ်: lift task မှာ မှတ်တမ်းတင်ထားတဲ့ demonstration တွေကနေ scripted expert ကို အတုခိုးပါတယ်။ နှစ်ခုလုံးကို physics cell တူတူမှာ seed 5 ခု တစ်ခုချင်း episode 100 စီ run ခဲ့ပါတယ်။ အပြာ = expert (ဆရာ)၊ လိမ္မော် = ACT (တပည့်)။',
     physLabel: 'Physics',
     axis: 'seed တစ်ခုချင်းရဲ့ lift success rate',
     seeds: 'ပြထားတဲ့ seed',
