@@ -13,7 +13,7 @@ const en = {
   real2sim: {
     nav: 'Does the sim match the real arm?',
     title: 'Does the simulator match the real arm?',
-    intro: 'A real SO-ARM100 arm was driven by recorded commands. The same commands were replayed in MuJoCo, and the joint angles were compared. Tracking error = mean absolute angle difference, in degrees, on held-out episodes (episodes the fit never saw). Fitting = searching for simulator settings that make the replay match the real log: first the joint offsets (the constant angle between the real servo reading and the simulator zero), then the motor and friction parameters.',
+    intro: 'A real SO-ARM100 arm was driven by recorded commands. The same commands were replayed in MuJoCo, and the joint angles were compared. Tracking error = mean absolute angle difference, in degrees, on held-out episodes (episodes the fit never saw). Fitting = searching for simulator settings that make the replay match the real log: first the joint offsets (the constant angle between the real servo reading and the simulator zero), then the motor and friction parameters (gain = how hard the servo pulls toward its target, damping = resistance that grows with speed, armature = extra rotor inertia felt at the joint).',
     setLabel: 'Data',
     sets: { pickplace: 'pick-and-place (fit task)', stacking: 'stacking (new task)' },
     stages: [
@@ -141,7 +141,7 @@ const ja: Strings = {
   real2sim: {
     nav: 'シミュレータは実機と一致するか？',
     title: 'シミュレータは実機アームと一致するか？',
-    intro: '実機の SO-ARM100 を記録済みの指令で動かした。同じ指令を MuJoCo で再生し、関節角を比較する。追従誤差 = 角度差の絶対値の平均（度）。評価はホールドアウトのエピソード（同定に使っていないエピソード）で行う。同定 = 再生が実機ログに合うようにシミュレータの設定を探すこと: まず関節オフセット（実機サーボの読み値とシミュレータのゼロとの一定の角度差）、次にモータと摩擦のパラメータ。',
+    intro: '実機の SO-ARM100 を記録済みの指令で動かした。同じ指令を MuJoCo で再生し、関節角を比較する。追従誤差 = 角度差の絶対値の平均（度）。評価はホールドアウトのエピソード（同定に使っていないエピソード）で行う。同定 = 再生が実機ログに合うようにシミュレータの設定を探すこと: まず関節オフセット（実機サーボの読み値とシミュレータのゼロとの一定の角度差）、次にモータと摩擦のパラメータ（ゲイン = サーボが目標角へ引き戻す強さ、減衰 = 速さに比例する抵抗、アーマチュア = 関節に加わるモータ回転子の慣性）。',
     setLabel: 'データ',
     sets: { pickplace: 'ピック＆プレース（同定に使ったタスク）', stacking: '積み上げ（新しいタスク）' },
     stages: [
@@ -269,7 +269,7 @@ const my: Strings = {
   real2sim: {
     nav: 'ဆင်မျူလေတာ က စက်လက်အစစ်နဲ့ ကိုက်ညီရဲ့လား',
     title: 'ဆင်မျူလေတာ က စက်လက်အစစ်နဲ့ ကိုက်ညီရဲ့လား',
-    intro: 'SO-ARM100 စက်လက်အစစ်ကို မှတ်တမ်းတင်ထားတဲ့ command တွေနဲ့ မောင်းခဲ့ပါတယ်။ အဲဒီ command တွေကိုပဲ MuJoCo မှာ ပြန်ဖွင့်ပြီး joint ထောင့်တွေကို နှိုင်းယှဉ်ပါတယ်။ Tracking error ဆိုတာ ထောင့်ကွာခြားချက်ရဲ့ absolute တန်ဖိုး ပျမ်းမျှ (ဒီဂရီ) ဖြစ်ပြီး held-out episode တွေ (fit မှာ မသုံးခဲ့တဲ့ episode တွေ) ပေါ်မှာ တိုင်းပါတယ်။ Fit လုပ်တယ်ဆိုတာ ပြန်ဖွင့်တာက မှတ်တမ်းအစစ်နဲ့ ကိုက်အောင် ဆင်မျူလေတာ setting တွေကို ရှာတာပါ: အရင် joint offset (servo အစစ်ရဲ့ ဖတ်ချက်နဲ့ ဆင်မျူလေတာ သုည ကြားက ကိန်းသေ ထောင့်ကွာ)၊ ပြီးမှ မော်တာ နဲ့ friction parameter တွေပါ။',
+    intro: 'SO-ARM100 စက်လက်အစစ်ကို မှတ်တမ်းတင်ထားတဲ့ command တွေနဲ့ မောင်းခဲ့ပါတယ်။ အဲဒီ command တွေကိုပဲ MuJoCo မှာ ပြန်ဖွင့်ပြီး joint ထောင့်တွေကို နှိုင်းယှဉ်ပါတယ်။ Tracking error ဆိုတာ ထောင့်ကွာခြားချက်ရဲ့ absolute တန်ဖိုး ပျမ်းမျှ (ဒီဂရီ) ဖြစ်ပြီး held-out episode တွေ (fit မှာ မသုံးခဲ့တဲ့ episode တွေ) ပေါ်မှာ တိုင်းပါတယ်။ Fit လုပ်တယ်ဆိုတာ ပြန်ဖွင့်တာက မှတ်တမ်းအစစ်နဲ့ ကိုက်အောင် ဆင်မျူလေတာ setting တွေကို ရှာတာပါ: အရင် joint offset (servo အစစ်ရဲ့ ဖတ်ချက်နဲ့ ဆင်မျူလေတာ သုည ကြားက ကိန်းသေ ထောင့်ကွာ)၊ ပြီးမှ မော်တာ နဲ့ friction parameter တွေပါ (gain = servo က target ထောင့်ဆီ ဘယ်လောက် ပြင်းပြင်း ဆွဲလဲ၊ damping = မြန်လေ များလေ ခံအား၊ armature = joint မှာ ခံစားရတဲ့ မော်တာ rotor ရဲ့ inertia အပို)။',
     setLabel: 'ဒေတာ',
     sets: { pickplace: 'pick-and-place (fit လုပ်ခဲ့တဲ့ task)', stacking: 'stacking (task အသစ်)' },
     stages: [
