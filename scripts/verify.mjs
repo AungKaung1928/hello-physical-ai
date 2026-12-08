@@ -36,9 +36,10 @@ const check = (ok, msg) => { console.log(`${ok ? 'PASS' : 'FAIL'} ${msg}`); if (
 const cursorOf = (dom) => Number((dom.match(/data-cursor="([\d.]+)"/) ?? [])[1] ?? NaN)
 
 // Headless Chrome will not shrink its window below ~500 px, so the phone check loads the app in a 390 px iframe
-// and reports the iframe document's scroll width.
+// and reports the iframe document's scroll width plus the chart labels drawn past their SVG's left/right edge
+// (ch 4 "frictionloss" lost its first letter at 13 px on 2026-12-08 and only a screenshot showed it).
 writeFileSync(join(ROOT, 'dist/phone.html'), `<!doctype html><html><body style="margin:0"><iframe id="f" style="width:390px;height:1500px;border:0"></iframe>
-<script>f.src='./'+location.search+location.hash;f.onload=()=>setTimeout(()=>{const d=f.contentDocument.documentElement;document.title='PHONE '+d.scrollWidth},500)</script></body></html>`)
+<script>f.src='./'+location.search+location.hash;f.onload=()=>setTimeout(()=>{const d=f.contentDocument.documentElement;const cut=[...d.querySelectorAll('svg text')].filter((t)=>{const a=t.getBoundingClientRect(),b=t.ownerSVGElement.getBoundingClientRect();return a.width>0&&(a.left<b.left-0.5||a.right>b.right+0.5)}).map((t)=>t.textContent.trim().replace(/\s+/g,'_'));document.title='PHONE '+d.scrollWidth+' CUT '+cut.length+' '+cut.slice(0,3).join('|')},500)</script></body></html>`)
 const vite = spawn(join(ROOT, 'node_modules/.bin/vite'), ['preview', '--port', String(PORT), '--strictPort', '--host', '127.0.0.1'], { cwd: ROOT, stdio: 'ignore' })
 try {
   for (let i = 0; i < 50; i++) { try { await fetch(BASE); break } catch { await new Promise((r) => setTimeout(r, 200)) } }
@@ -68,8 +69,9 @@ try {
     check(c === LAST[hash], `reduced motion ${hash}: still frame at the last step (cursor ${c})`)
   }
   for (const lang of Object.keys(TITLES)) for (const hash of HASHES) {
-    const phone = chrome(`${BASE}phone.html?lang=${lang}${hash}`, { size: '600,1500', budget: 4000 }).dom.match(/PHONE (\d+)/)
+    const phone = chrome(`${BASE}phone.html?lang=${lang}${hash}`, { size: '600,1500', budget: 4000 }).dom.match(/PHONE (\d+) CUT (\d+) ?([^<]*)/)
     check(phone && Number(phone[1]) <= 390, `390 px ${lang} ${hash}: no horizontal scroll (scrollWidth ${phone?.[1]})`)
+    check(phone && phone[2] === '0', `390 px ${lang} ${hash}: no chart label sticks out of its chart (${phone?.[2]} cut ${phone?.[3] ?? ''})`)
   }
   for (const hash of HASHES) for (const theme of ['light', 'dark']) {
     const n = hash.slice(1)
