@@ -39,7 +39,7 @@ const cursorOf = (dom) => Number((dom.match(/data-cursor="([\d.]+)"/) ?? [])[1] 
 // and reports the iframe document's scroll width plus the chart labels drawn past their SVG's left/right edge
 // (ch 4 "frictionloss" lost its first letter at 13 px on 2026-12-08 and only a screenshot showed it).
 writeFileSync(join(ROOT, 'dist/phone.html'), `<!doctype html><html><body style="margin:0"><iframe id="f" style="width:390px;height:1500px;border:0"></iframe>
-<script>f.src='./'+location.search+location.hash;f.onload=()=>setTimeout(()=>{const d=f.contentDocument.documentElement;const cut=[...d.querySelectorAll('svg text')].filter((t)=>{const a=t.getBoundingClientRect(),b=t.ownerSVGElement.getBoundingClientRect();return a.width>0&&(a.left<b.left-0.5||a.right>b.right+0.5)}).map((t)=>t.textContent.trim().replace(/\s+/g,'_'));document.title='PHONE '+d.scrollWidth+' CUT '+cut.length+' '+cut.slice(0,3).join('|')},500)</script></body></html>`)
+<script>f.src='./'+location.search+location.hash;f.onload=()=>setTimeout(()=>{const d=f.contentDocument.documentElement;const cut=[...d.querySelectorAll('svg text')].filter((t)=>{const a=t.getBoundingClientRect(),b=t.ownerSVGElement.getBoundingClientRect();return a.width>0&&(a.left<b.left-0.5||a.right>b.right+0.5)}).map((t)=>t.textContent.trim().replace(/\\s+/g,'_'));document.title='PHONE '+d.scrollWidth+' CUT '+cut.length+' '+cut.slice(0,3).join('|')},500)</script></body></html>`)
 const vite = spawn(join(ROOT, 'node_modules/.bin/vite'), ['preview', '--port', String(PORT), '--strictPort', '--host', '127.0.0.1'], { cwd: ROOT, stdio: 'ignore' })
 try {
   for (let i = 0; i < 50; i++) { try { await fetch(BASE); break } catch { await new Promise((r) => setTimeout(r, 200)) } }
