@@ -11,7 +11,7 @@ export function Language({ t }: { t: Strings }) {
   const [tasks, setTasks] = useState<Tasks>('all')
   const { cursor, playing, toggle, scrub, onKey } = usePlayhead(S.length - 1, SPEED)
   const shown = Math.floor(cursor + 1e-6) + 1
-  const W = 400, left = 110, right = 16, rowH = 54
+  const W = 400, left = 132, right = 16, rowH = 54
   const H = LANGUAGE.encoders.length * rowH + 30
   const x = (v: number) => left + (Math.min(Math.max(v, 0), XMAX) / XMAX) * (W - left - right)
 

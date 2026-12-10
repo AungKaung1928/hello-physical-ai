@@ -14,7 +14,7 @@ export function Real2Sim({ t }: { t: Strings }) {
   const errs = errAt(set, cursor)
   const worst = errs.indexOf(Math.max(...errs))
   const stageNow = Math.round(cursor)
-  const W = 400, rowH = 30, left = 92, barMax = W - left - 52
+  const W = 400, rowH = 30, left = 106, barMax = W - left - 52
   const H = R2S.joints.length * rowH + 28
   const scale = barMax / maxErr
 
