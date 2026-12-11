@@ -137,7 +137,7 @@ const ja: Strings = {
   chapters: '章',
   play: '再生',
   pause: '一時停止',
-  keys: '← / →: 1 段階移動  ·  Space: 再生',
+  keys: '← / →: 1 ステップ移動  ·  Space: 再生',
   source: '出典',
   real2sim: {
     nav: 'シミュレータは実機と一致するか？',
@@ -152,7 +152,7 @@ const ja: Strings = {
     ],
     stageShort: ['既定値', 'オフセット', '全同定'],
     axis: 'ホールドアウト追従誤差（度）',
-    worst: '現在の最悪関節',
+    worst: 'いま誤差が最大の関節',
     meanLabel: '関節平均',
     log: 'イベントログ',
     check: '確認: 全同定の後も、両タスクで最悪の関節は Elbow のまま。オフセットはゼロ角をずらすだけ。負荷で変わる誤差を一定のずれで消せないのはなぜか？',
