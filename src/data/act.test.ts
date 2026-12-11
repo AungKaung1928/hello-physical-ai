@@ -54,4 +54,8 @@ describe('seed count', () => {
         expect(v, p).toBeLessThanOrEqual(AXIS.max)
       }
   })
+  it('nominal against itself is no gap (ch 4 expert and ch 5 ACT)', () => {
+    expect(vsNominal(ACT.task, 'nominal')).toEqual({ delta: 0, beyondSpread: false })
+    expect(actVsNominal('nominal')).toEqual({ delta: 0, beyondSpread: false })
+  })
 })
