@@ -350,8 +350,8 @@ const my: Strings = {
     check: 'စစ်ကြည့်ပါ: p99 ကို ပြောင်းကြည့်ပါ။ C++ p99 က round အလိုက် 0.66 ကနေ 2.75 ms အထိ ပြောင်းပေမယ့် p50 က 0.35 ကနေ 0.44 ms ဝန်းကျင်မှာပဲ ရှိပါတယ်။ တခြား job တွေ run နေတဲ့ လက်ပ်တော့ ပေါ်မှာ p99 ကို ကြေညာတာ ဘာကြောင့် မလုံခြုံတာလဲ။ Jetson ပေါ်မှာ ကြေညာမယ်ဆိုရင် အရင် ဘာကို ပြောင်းမလဲ',
   },
   drab: {
-    nav: 'DR ကို fit အစစ်ပေါ် ဗဟိုပြုခြင်း အကျိုးရှိသလား?',
-    title: 'Domain randomization ကို fit အစစ်ပေါ် ဗဟိုပြုခြင်း အကျိုးရှိသလား?',
+    nav: 'DR ကို fit အစစ်ပေါ် ဗဟိုပြုတာ အကျိုးရှိရဲ့လား',
+    title: 'Domain randomization ကို fit အစစ်ပေါ် ဗဟိုပြုတာ အကျိုးရှိရဲ့လား',
     intro: 'lift အတွက် reinforcement learning (RL) policy ကို training seed တစ်ခုချင်းမှာ recipe တူတူနဲ့ နှစ်ကြိမ် fine-tune လုပ်ခဲ့ပါတယ်။ Arm A က default DR range တွေကို သုံးပါတယ်။ Arm B က မော်တာ gain နဲ့ friction ကို အခန်း 3 က episode အစစ်တစ်ခုချင်း fit ဘန်းပေါ်ကို ကျဉ်းထားပါတယ်။ ပြီးမှ နှစ်ခုလုံးကို physics cell တူတူမှာ အမှတ်ပေးခဲ့ပါတယ်။ မျဉ်းတစ်ကြောင်းက training seed တစ်ခုပါ: ဘယ်ဘက် A၊ ညာဘက် B။ Paired test က seed တစ်ခုချင်းထဲမှာ B ကို A နဲ့ နှိုင်းယှဉ်ပါတယ်: t = B − A ရဲ့ mean ကို သူ့ standard error နဲ့ စားထားတာပါ။ Recipe နှစ်ခု တကယ် တူနေရင် threshold ကျော်တဲ့ t က အခါ 5 % အောက်ပဲ ကံကြောင့် ထွက်ပါတယ်။',
     physLabel: 'Physics',
     axis: 'training seed တစ်ခုချင်း lift success၊ arm A နဲ့ B',
