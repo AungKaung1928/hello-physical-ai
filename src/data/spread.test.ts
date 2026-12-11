@@ -38,6 +38,12 @@ describe('spread data', () => {
     expect(SPREAD.dr.real_informed.frictionloss[1]).toBeGreaterThan(SPREAD.dr.default.frictionloss[1])
   })
 
+  it('one fit per episode per param, and every DR band runs low to high', () => {
+    for (const p of PARAMS) {
+      expect(SPREAD[p].length, p).toBe(SPREAD.episodes.length)
+      for (const [dr, band] of Object.entries(SPREAD.dr)) expect(band[p][0], `${dr} ${p}`).toBeLessThan(band[p][1])
+    }
+  })
   it('every fitted factor and DR band end fits the fixed chart axis', () => {
     for (const p of PARAMS) {
       const vs = [...SPREAD.episodes.map((_, i) => factor(p, i)), ...Object.values(SPREAD.dr).flatMap((d) => d[p])]
