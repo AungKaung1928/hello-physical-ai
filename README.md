@@ -1,5 +1,7 @@
 # Hello Physical AI
 
+**Live: https://hello-physical-ai.vercel.app**
+
 From demonstrations to intelligent robots. Understand how robots learn.
 
 An interactive study app that follows one SO-ARM100 robot arm from real logs to a fitted MuJoCo simulator,
