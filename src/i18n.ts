@@ -372,7 +372,7 @@ const my: Strings = {
     intro: 'Held-out episode 40 (15.73 စက္ကန့်၊ တစ်စက္ကန့်ကို frame 30): မှတ်တမ်းတင်ထားတဲ့ command တွေနဲ့ fit လုပ်ထားတဲ့ ဆင်မျူလေတာ ကို မောင်းပြီး simulated စက်လက်ကို စက်လက်အစစ်ပေါ်မှာ ထပ်ဆွဲပါတယ်။ Command delay က simulated မော်တာ မမြင်ခင် command တစ်ခုချင်းကို frame အရေအတွက်အလိုက် နောက်ကျစေပါတယ်။ မျဉ်းပြတ်က simulation နဲ့ အစစ် အဝေးဆုံးဖြစ်တဲ့ frame ကို ပြပါတယ်။ အဲဒီနေရာကို ရောက်ဖို့ log ထဲက အဲဒီဖြစ်ရပ်ကို နှိပ်ပါ။',
     loading: 'Episode ကို ဖွင့်နေပါတယ်…',
     delayLabel: 'Command delay (frame · ms)',
-    jointLabel: 'Plot ရှိ joint',
+    jointLabel: 'Plot မှာ ပြမယ့် joint',
     armLabel: 'စက်လက်ရဲ့ ဘေးမြင်ကွင်း၊ အစစ်နဲ့ simulated',
     real: 'အစစ်',
     sim: 'sim',
