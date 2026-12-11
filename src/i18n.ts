@@ -125,7 +125,7 @@ const en = {
     evStart: 'Episode starts, sim starts from the real pose',
     evWorst: 'Largest gap:',
     evEnd: 'Episode ends',
-    check: 'Check: every added frame of delay raises the mean error, from 0.346° at 0 frames to 1.541° at 5. The fit chose 0. If the real servo bus adds latency, why does a fit that ignores it still look good on these numbers, and how would a policy notice?',
+    check: 'Check: every added frame of delay raises the mean error, from 0.346° at 0 frames to 1.541° at 5. The fit chose 0. If the real servo bus adds latency, why does a fit that ignores it still look good on these numbers, and how would a policy (a controller trained in this sim) notice?',
   },
 }
 type Strings = typeof en
@@ -254,7 +254,7 @@ const ja: Strings = {
     evStart: 'エピソード開始、シムは実機の姿勢から開始',
     evWorst: '最大の差:',
     evEnd: 'エピソード終了',
-    check: '確認: 遅延を 1 フレーム増やすごとに平均誤差は上がり、0 フレームの 0.346° から 5 フレームの 1.541° になる。同定では 0 を選んだ。実機のサーボバスが遅延を加えるなら、それを無視した同定がこの数値では良く見えるのはなぜか？ 方策はどう気づくか？',
+    check: '確認: 遅延を 1 フレーム増やすごとに平均誤差は上がり、0 フレームの 0.346° から 5 フレームの 1.541° になる。同定では 0 を選んだ。実機のサーボバスが遅延を加えるなら、それを無視した同定がこの数値では良く見えるのはなぜか？ 方策（このシミュレータで学習した制御器）はどう気づくか？',
   },
 }
 
@@ -383,7 +383,7 @@ const my: Strings = {
     evStart: 'Episode စတယ်၊ sim က အစစ်ရဲ့ ပုံစံကနေ စတယ်',
     evWorst: 'အကြီးဆုံး ကွာဟချက်:',
     evEnd: 'Episode ပြီးဆုံး',
-    check: 'စစ်ကြည့်ပါ: delay frame တစ်ခု တိုးတိုင်း ပျမ်းမျှ error တက်ပြီး frame 0 မှာ 0.346° ကနေ frame 5 မှာ 1.541° ဖြစ်ပါတယ်။ Fit က 0 ကို ရွေးခဲ့ပါတယ်။ Servo bus အစစ်က latency ထပ်ပေါင်းရင် အဲဒါကို ထည့်မတွက်တဲ့ fit က ဒီဂဏန်းတွေမှာ ဘာကြောင့် ကောင်းနေတုန်းလဲ။ Policy က ဘယ်လို သတိထားမိမလဲ',
+    check: 'စစ်ကြည့်ပါ: delay frame တစ်ခု တိုးတိုင်း ပျမ်းမျှ error တက်ပြီး frame 0 မှာ 0.346° ကနေ frame 5 မှာ 1.541° ဖြစ်ပါတယ်။ Fit က 0 ကို ရွေးခဲ့ပါတယ်။ Servo bus အစစ်က latency ထပ်ပေါင်းရင် အဲဒါကို ထည့်မတွက်တဲ့ fit က ဒီဂဏန်းတွေမှာ ဘာကြောင့် ကောင်းနေတုန်းလဲ။ Policy (ဒီ ဆင်မျူလေတာမှာ လေ့ကျင့်ထားတဲ့ controller) က ဘယ်လို သတိထားမိမလဲ',
   },
 }
 
