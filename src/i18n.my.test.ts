@@ -3,7 +3,7 @@ import { STRINGS } from './i18n'
 
 // Burmese register rule from the author's earlier study app (robotics-101 scripts/my-glossary.json, version 2):
 // plain spoken Burmese for beginners, never the literary forms below; နဲ့ not နှင့်, က not မှ (from), ကို not သို့.
-const BANNED = ['သည်', 'သည့်', '၏', '၌', '၍', 'သော', '၎င်း', 'နှင့်', 'သို့']
+const BANNED = ['သည်', 'သည့်', '၏', '၌', '၍', 'သော', '၎င်း', 'နှင့်', 'သို့', 'ခြင်း']
 const ALLOW = ['သည်းခံ', 'ဧည့်သည်', 'ကုန်သည်', 'ဆိုသော်လည်း']
 // Same glossary, tier B: everyday loanwords are written in Burmese script, never in Latin.
 const LOANWORDS: Record<string, string> = { remote: 'ရီမုတ်', robot: 'စက်ရုပ်', sensor: 'ဆင်ဆာ', camera: 'ကင်မရာ', computer: 'ကွန်ပျူတာ',
