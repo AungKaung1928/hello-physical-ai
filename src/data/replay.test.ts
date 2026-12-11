@@ -39,6 +39,12 @@ describe('replay data', () => {
     expect(Math.abs(p.predicted - worstMoment(5).gap)).toBeLessThan(0.5)
     expect(lagPrediction(0, 0, 5).predicted).toBe(0)
   })
+  it('lag readout at frame 0 (no previous frame) and at delay 0 predicts no gap', () => {
+    for (let j = 0; j < REPLAY.real_deg[0].length; j++) {
+      expect(lagPrediction(0, j, Math.max(...DELAYS))).toEqual({ speed: 0, predicted: 0 })
+      expect(lagPrediction(REPLAY.real_deg.length - 1, j, 0).predicted).toBe(0)
+    }
+  })
   it('the check question is true: error grows with every added frame of delay, and so does the worst gap', () => {
     for (const d of DELAYS.slice(1)) expect(meanErr(d)).toBeGreaterThan(meanErr(d - 1))
     expect(worstMoment(5).gap).toBeGreaterThan(worstMoment(0).gap)
