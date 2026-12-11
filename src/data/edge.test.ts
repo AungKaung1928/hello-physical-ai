@@ -2,7 +2,7 @@ import { execFileSync } from 'node:child_process'
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { EDGE, periodMs, range } from './edge'
+import { EDGE, RUNTIMES, ms, periodMs, range } from './edge'
 
 // Sibling source repos on the author's machine; CI has no copy, so the cross-checks skip there.
 const VLA = join(import.meta.dirname, '../../../ml/so-arm100-vla')
@@ -29,6 +29,9 @@ describe('edge timing data', () => {
     expect(range('python_ort', 'p50').map((x) => x.toFixed(2))).toEqual(['0.41', '0.51'])
     expect(range('cpp', 'p50').map((x) => x.toFixed(2))).toEqual(['0.35', '0.44'])
     expect(range('cpp', 'p99').map((x) => x.toFixed(2))).toEqual(['0.66', '2.75'])
+  })
+  it('p99 is never below p50 (percentile order; catches swapped columns)', () => {
+    EDGE.rounds.forEach((_, i) => { for (const r of RUNTIMES) expect(ms(i, r, 'p99'), `round ${i} ${r}`).toBeGreaterThanOrEqual(ms(i, r, 'p50')) })
   })
   it('the check question is true: C++ p99 moves more across rounds than C++ p50', () => {
     const spread = (r: [number, number]) => r[1] / r[0]
