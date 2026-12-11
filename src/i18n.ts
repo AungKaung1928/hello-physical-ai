@@ -325,7 +325,7 @@ const my: Strings = {
   language: {
     nav: 'မမြင်ဖူးတဲ့ စကားကို policy က လိုက်လုပ်နိုင်လား',
     title: 'Train မထားတဲ့ instruction ကို language policy က လိုက်လုပ်နိုင်လား',
-    intro: 'Policy က instruction (ဥပမာ "အနီရောင် cube ကို ကောက်ယူပါ") ကို text encoder နဲ့ vector ပြောင်းပြီး လုပ်ပါတယ်။ Split သုံးခုနဲ့ စစ်ခဲ့ပါတယ်: seen (train ထားတဲ့ စာကြောင်း၊ train ထားတဲ့ task နဲ့ အရောင် အတွဲ)၊ paraphrase (စာကြောင်းပုံစံ အသစ်)၊ combo (အတူ train မထားဖူးတဲ့ task နဲ့ အရောင် အတွဲ)။ Split ရဲ့ score က (task, အရောင်) cell တွေရဲ့ ပျမ်းမျှပါ။ Cell တစ်ခုစီက seed 5 ခုမှာ တစ်ခုစီ episode 20 ခုပါ။ မျဉ်းက ± 1 seed std ကို cell တွေပေါ် ပျမ်းမျှထားတာပါ။ ဇယားခေါင်းစဉ်က ဂဏန်းက cell အရေအတွက်ပါ။ FiLM = text vector နဲ့ ပုံ feature တွေကို ချဲ့ပြီး ရွှေ့တာပါ။',
+    intro: 'Policy က instruction (ဥပမာ "အနီရောင် cube ကို ကောက်ယူပါ") ကို text encoder နဲ့ vector ပြောင်းပြီး လုပ်ပါတယ်။ Split သုံးခုနဲ့ စစ်ခဲ့ပါတယ်: seen (train ထားတဲ့ စာကြောင်း၊ train ထားတဲ့ task နဲ့ အရောင် အတွဲ)၊ paraphrase (စာကြောင်းပုံစံ အသစ်)၊ combo (အတူ train မထားဖူးတဲ့ task နဲ့ အရောင် အတွဲ)။ Split ရဲ့ score က (task, အရောင်) cell တွေရဲ့ ပျမ်းမျှပါ။ Cell တစ်ခုစီက seed 5 ခုမှာ တစ်ခုစီ episode 20 ခုပါ။ မျဉ်းက ± 1 seed std ကို cell တွေပေါ် ပျမ်းမျှထားတာပါ။ ဇယားခေါင်းစဉ်ထဲက ဂဏန်းက cell အရေအတွက်ပါ။ FiLM = text vector နဲ့ ပုံ feature တွေကို ချဲ့ပြီး ရွှေ့တာပါ။',
     encLabel: 'encoder',
     split: { seen: 'seen', paraphrase: 'paraphrase', combo: 'combo' },
     enc: { minilm: 'MiniLM + FiLM', hash: 'hash + FiLM', minilm_nofilm: 'MiniLM no FiLM' },
@@ -340,7 +340,7 @@ const my: Strings = {
     title: 'Policy က စက်ရုပ်ကွန်ပျူတာပေါ်မှာ run နိုင်လောက်အောင် မြန်ရဲ့လား',
     intro: 'Policy step တစ်ခု (ကင်မရာ ပုံ + joint state + vector ပြောင်းပြီးသား instruction ထည့်၊ action chunk ထုတ်။ Text encoder ကို အချိန် မတိုင်းထားဘူး) ကို round တစ်ခုမှာ 1000 ကြိမ်၊ round 5 ခု၊ CPU thread 1 ခုနဲ့ အချိန်တိုင်းခဲ့ပါတယ်: PyTorch၊ အဲဒီ network ကိုပဲ ONNX ဖိုင်အဖြစ် export လုပ်ပြီး Python ကနေ ONNX Runtime (ORT) နဲ့ run တာ၊ အဲဒီ ONNX ဖိုင်ကိုပဲ C++ ကနေ run တာ။ ONNX ဆိုတာ လေ့ကျင့်ပြီးသား network တွေအတွက် ဖိုင်ပုံစံဖြစ်ပြီး PyTorch မဟုတ်တဲ့ runtime တွေကလည်း ဖွင့်နိုင်ပါတယ်။ စက်လက်ကို 20 Hz နဲ့ ထိန်းလို့ step တစ်ခုရဲ့ budget က 50 ms ပါ။ Bar တစ်ခုချင်းအောက်က အမှတ်အသားငယ်တွေက တခြား round တွေပါ။',
     statLabel: 'Statistic',
-    stat: { p50: 'p50 (median)', p99: 'p99 (100 ကြိမ်တွင် 1 ကြိမ် ပိုနှေး)' },
+    stat: { p50: 'p50 (median)', p99: 'p99 (100 ကြိမ်မှာ 1 ကြိမ် ပိုနှေး)' },
     rt: { torch: 'PyTorch', python_ort: 'Python + ORT', cpp: 'C++ + ORT' },
     axis: 'step အချိန် (ms)',
     round: 'round',
