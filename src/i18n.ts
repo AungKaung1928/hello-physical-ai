@@ -196,7 +196,7 @@ const ja: Strings = {
   language: {
     nav: '見たことのない言葉に従えるか',
     title: '言語条件付き方策は、学習していない指示に従えるか',
-    intro: '方策は指示文（例：「赤いキューブを持ち上げて」）をテキストエンコーダでベクトルにして動きます。三つの分割で評価しました：seen（学習した文、学習したタスクと色の組）、paraphrase（新しい文型）、combo（一緒に学習していないタスクと色の組）。分割のスコアは（タスク, 色）セルの平均で、各セルは 5 シードそれぞれ 20 エピソード。線は ± 1 シード std をセルで平均したもの。表の見出しの数はセル数。FiLM = テキストベクトルで画像特徴を拡大・シフトする仕組み。',
+    intro: '方策は指示文（例：「赤いキューブを持ち上げて」）をテキストエンコーダでベクトルにして動く。三つの分割で評価した: seen（学習した文、学習したタスクと色の組）、paraphrase（新しい文型）、combo（一緒に学習していないタスクと色の組）。分割のスコアは（タスク, 色）セルの平均で、各セルは 5 シードそれぞれ 20 エピソード。線は ± 1 シード標準偏差をセルで平均したもの。表の見出しの数はセル数。FiLM = テキストベクトルで画像特徴を拡大・シフトする仕組み。',
     encLabel: 'エンコーダ',
     split: { seen: 'seen', paraphrase: 'paraphrase', combo: 'combo' },
     enc: { minilm: 'MiniLM + FiLM', hash: 'hash + FiLM', minilm_nofilm: 'MiniLM no FiLM' },
@@ -204,7 +204,7 @@ const ja: Strings = {
     kept: 'combo / seen',
     taskLabel: 'タスク',
     tasks: { all: '全タスク', noReach: 'reach なし' },
-    check: '確認：combo には reach のセルがなく、reach は一番易しいタスク（seen で 0.247）。reach なしに切り替えると、MiniLM + FiLM は全タスクで 0.110 から 0.027、reach なしでは 0.042 から 0.027。hash は seen より combo の方が高い。combo の低下は何を測っていたか。言葉だけを試す held-out 分割はどう作るか。',
+    check: '確認: combo には reach のセルがなく、reach は一番易しいタスク（seen で 0.247）。reach なしに切り替えると、MiniLM + FiLM は全タスクで 0.110 から 0.027、reach なしでは 0.042 から 0.027。hash は seen より combo の方が高い。combo の低下は何を測っていたか？ 言葉だけを試すホールドアウト分割はどう作るか？',
   },
   edge: {
     nav: '方策はデバイス上で十分速いか？',
