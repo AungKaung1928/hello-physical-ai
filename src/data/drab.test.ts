@@ -39,6 +39,12 @@ describe('DR A/B data', () => {
     expect(d.length).toBe(6)
   })
 
+  it('the t uses the same seeds the chart draws: diff = b - a per training seed', () => {
+    for (const [cell, { a, b, diff }] of Object.entries(DRAB.cells)) {
+      for (const x of [a, b, diff]) expect(x.length, cell).toBe(DRAB.train_seeds.length)
+      diff.forEach((d, i) => expect(d, `${cell} seed ${i}`).toBeCloseTo(b[i] - a[i], 9))
+    }
+  })
   it('every per-seed rate fits the fixed chart axis', () => {
     for (const [cell, { a, b }] of Object.entries(DRAB.cells))
       for (const v of [...a, ...b]) {
