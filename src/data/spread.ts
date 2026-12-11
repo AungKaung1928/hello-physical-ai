@@ -10,7 +10,7 @@ export const SPREAD = raw as {
   nominal: Record<Param, number>
   dr: Record<DrId, Record<Param, [number, number]>>
 }
-/** Right end of the ch 4 spread axis (factor of nominal; left end 0). The chart does not clamp. */
+/** Right end of the ch 3 spread axis (factor of nominal; left end 0). The chart does not clamp. */
 export const AXIS_MAX = 3.6
 export const PARAMS: Param[] = ['kp', 'frictionloss']
 /** Per-episode fit as a factor of the simulator's nominal value (the unit DR ranges use). */
