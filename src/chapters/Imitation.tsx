@@ -32,7 +32,7 @@ export function Imitation({ t }: { t: Strings }) {
           <button id="imitation-play" className="play" onClick={toggle} aria-label={playing ? t.pause : t.play}>{playing ? '❚❚' : '▶'}</button>
         </div>
 
-        <svg viewBox={`0 0 ${W} ${H}`} className="bars" role="img" aria-label={`${c.axis}. ${phys}: ACT ${ACT.cells[phys].success_rate.toFixed(2)}, expert ${teacher(phys).success_rate.toFixed(2)}`}>
+        <svg viewBox={`0 0 ${W} ${H}`} className="bars" role="img" aria-label={`${c.axis}. ${phys}: ACT ${ACT.cells[phys].success_rate.toFixed(2)}, ${c.expert} ${teacher(phys).success_rate.toFixed(2)}`}>
           {[0.3, 0.5, 0.7, 0.9].map((g) => (
             <g key={g}>
               <line x1={x(g)} x2={x(g)} y1={0} y2={H - 22} className="grid" />

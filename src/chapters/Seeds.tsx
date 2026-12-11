@@ -33,7 +33,7 @@ export function Seeds({ t }: { t: Strings }) {
         <p className="mono override">{phys} = {EXPERT.overrides[phys]}</p>
         <p className="src">{c.units}</p>
 
-        <svg viewBox={`0 0 ${W} ${H}`} className="bars" role="img" aria-label={`${c.axis}. nominal vs ${phys}`}>
+        <svg viewBox={`0 0 ${W} ${H}`} className="bars" role="img" aria-label={`${c.axis}. nominal / ${phys}`}>
           {[0.6, 0.7, 0.8, 0.9, 1.0].map((g) => (
             <g key={g}>
               <line x1={x(g)} x2={x(g)} y1={0} y2={H - 22} className="grid" />
