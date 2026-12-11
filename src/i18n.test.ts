@@ -21,4 +21,8 @@ describe('i18n', () => {
     const same = leaves(STRINGS.ja).filter(([p, s]) => s === enMap.get(p) && !/^[\w\s·/:.+-]+$/.test(s)).map(([p]) => p)
     expect(same).toEqual([])
   })
+  it('ja stays in plain form (だ/である), no です/ます sentence endings', () => {
+    const polite = leaves(STRINGS.ja).filter(([, s]) => /(?:ます|ました|ません|です|でした)(?:[。？、]|$)/.test(s)).map(([p]) => p)
+    expect(polite).toEqual([])
+  })
 })
