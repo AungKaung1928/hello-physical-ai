@@ -29,6 +29,12 @@ describe('real2sim data', () => {
     for (const s of ['pickplace', 'stacking'] as const) for (const i of [0, 1, 2]) expect(errAt(s, i)).toEqual(R2S.sets[s].stages[i])
     expect(errAt('pickplace', 0.5)[1]).toBeCloseTo((0.407 + 0.305) / 2, 9)
   })
+  it('a cursor outside 0..2 holds the end stage instead of extrapolating', () => {
+    for (const s of ['pickplace', 'stacking'] as const) {
+      expect(errAt(s, -0.5)).toEqual(R2S.sets[s].stages[0])
+      expect(errAt(s, STAGE_COUNT + 0.5)).toEqual(R2S.sets[s].stages[STAGE_COUNT - 1])
+    }
+  })
   it('the check question is true: Elbow is the worst joint after the full fit on both tasks', () => {
     for (const s of Object.values(R2S.sets)) expect(R2S.joints[s.stages[2].indexOf(Math.max(...s.stages[2]))]).toBe('Elbow')
   })
