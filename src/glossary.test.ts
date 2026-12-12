@@ -57,3 +57,11 @@ describe('the DR A/B intro matches the legend and the chapter order', () => {
     expect(Number(n)).toBe(CHAPTERS.findIndex((c) => c.id === 'spread') + 1)
   })
 })
+
+// Ch 7 shows a parity number under a symbolic label; the intro must say what it measures, under the same label.
+describe('the edge parity label is explained in the intro', () => {
+  it.each(LANGS)('%s', (l) => {
+    const { intro, parity } = STRINGS[l].edge as { intro: string; parity: string }
+    expect(intro).toContain(`${parity} =`)
+  })
+})
