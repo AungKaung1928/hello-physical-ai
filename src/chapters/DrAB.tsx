@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import type { Strings } from '../i18n'
 import { usePlayhead } from '../usePlayhead'
+import { EXPERT } from '../data/expert'
 import { AXIS, CELLS, DRAB, paired } from '../data/drab'
 
 const N = DRAB.train_seeds.length
@@ -32,6 +33,7 @@ export function DrAB({ t }: { t: Strings }) {
           </div>
           <button id="drab-play" className="play" onClick={toggle} aria-label={playing ? t.pause : t.play}>{playing ? '❚❚' : '▶'}</button>
         </div>
+        <p className="mono override">{cellId} = {EXPERT.overrides[cellId]}</p>
 
         <svg viewBox={`0 0 ${W} ${H}`} className="bars" role="img"
           aria-label={`${c.axis}, ${cellId}: ${cell.diff.slice(0, shown).map((d, i) => `${c.seed} ${DRAB.train_seeds[i]} ${(d >= 0 ? '+' : '') + d.toFixed(3)}`).join(', ')}`}>

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import type { Strings } from '../i18n'
 import { usePlayhead } from '../usePlayhead'
+import { EXPERT } from '../data/expert'
 import { ACT, AXIS, actVsNominal, teacher } from '../data/act'
 
 const SEEDS = ACT.cells.nominal.per_seed.length
@@ -31,6 +32,7 @@ export function Imitation({ t }: { t: Strings }) {
           </div>
           <button id="imitation-play" className="play" onClick={toggle} aria-label={playing ? t.pause : t.play}>{playing ? '❚❚' : '▶'}</button>
         </div>
+        <p className="mono override">{phys} = {EXPERT.overrides[phys]}</p>
 
         <svg viewBox={`0 0 ${W} ${H}`} className="bars" role="img" aria-label={`${c.axis}. ${phys}: ACT ${ACT.cells[phys].success_rate.toFixed(2)}, ${c.expert} ${teacher(phys).success_rate.toFixed(2)}`}>
           {[0.3, 0.5, 0.7, 0.9].map((g) => (
