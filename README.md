@@ -46,22 +46,6 @@ reach is the easiest task (0.247 on seen). With reach dropped from every split i
 combo, and the hashed-words encoder scores higher on combo (0.027) than on seen (0.017), so the combo drop is mostly
 the task mix, not the words.
 
-## Run it
-
-Node 22.
-
-```bash
-git clone https://github.com/AungKaung1928/hello-physical-ai.git
-cd hello-physical-ai
-npm ci
-npm run dev        # open the printed URL; ?lang=ja or ?lang=my switches language
-```
-
-Checks (the same steps CI runs): `npm run lint && npm test && npm run build && node scripts/verify.mjs`.
-`verify.mjs` needs Chrome or Chromium. It loads the built page in English, Japanese and Burmese, checks that the
-figure moves within 1 s and that reduced motion shows a still frame, checks for console errors, measures the 390 px
-layout, and saves screenshots to `verify-out/`.
-
 ## Where the numbers come from
 
 No number is typed in by hand. Each data file in `src/data/` records its source repo, file and commit in `_source`,
