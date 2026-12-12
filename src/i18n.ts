@@ -89,7 +89,7 @@ const en = {
     speedup: 'PyTorch / C++ this round',
     share: 'C++ share of the 50 ms budget',
     parity: 'max |C++ - PyTorch| output',
-    check: 'Check: switch to p99. The C++ p99 moves between 0.66 and 2.75 ms across rounds while its p50 stays near 0.35 to 0.44 ms. Why does a laptop running other jobs make a p99 claim unsafe, and what would you change before claiming one on a Jetson?',
+    check: 'Check: switch to p99. The C++ p99 moves between 0.66 and 2.75 ms across rounds while its p50 stays near 0.35 to 0.44 ms. Why does a laptop running other jobs make a p99 claim unsafe, and what would you change before claiming one on a Jetson (a small NVIDIA computer that rides on the robot)?',
   },
   drab: {
     nav: 'Did centring DR on the real fit help?',
@@ -218,7 +218,7 @@ const ja: Strings = {
     speedup: 'このラウンドの PyTorch / C++',
     share: '50 ms 予算に対する C++ の割合',
     parity: '出力の最大 |C++ - PyTorch|',
-    check: '確認: p99 に切り替える。C++ の p99 はラウンドごとに 0.66 から 2.75 ms まで動くが、p50 は 0.35 から 0.44 ms 付近にとどまる。他のジョブが動くノート PC で p99 を主張するのが危ないのはなぜか？ Jetson で主張する前に何を変えるか？',
+    check: '確認: p99 に切り替える。C++ の p99 はラウンドごとに 0.66 から 2.75 ms まで動くが、p50 は 0.35 から 0.44 ms 付近にとどまる。他のジョブが動くノート PC で p99 を主張するのが危ないのはなぜか？ Jetson（ロボットに載せる NVIDIA の小型コンピュータ）で主張する前に何を変えるか？',
   },
   drab: {
     nav: 'DR を実機同定に寄せて効果はあったか？',
@@ -347,7 +347,7 @@ const my: Strings = {
     speedup: 'ဒီ round ရဲ့ PyTorch / C++',
     share: '50 ms budget ထဲက C++ အချိုး',
     parity: 'output အများဆုံး |C++ - PyTorch|',
-    check: 'စစ်ကြည့်ပါ: p99 ကို ပြောင်းကြည့်ပါ။ C++ p99 က round အလိုက် 0.66 ကနေ 2.75 ms အထိ ပြောင်းပေမယ့် p50 က 0.35 ကနေ 0.44 ms ဝန်းကျင်မှာပဲ ရှိပါတယ်။ တခြား job တွေ run နေတဲ့ လက်ပ်တော့ ပေါ်မှာ p99 ကို ကြေညာတာ ဘာကြောင့် မလုံခြုံတာလဲ။ Jetson ပေါ်မှာ ကြေညာမယ်ဆိုရင် အရင် ဘာကို ပြောင်းမလဲ',
+    check: 'စစ်ကြည့်ပါ: p99 ကို ပြောင်းကြည့်ပါ။ C++ p99 က round အလိုက် 0.66 ကနေ 2.75 ms အထိ ပြောင်းပေမယ့် p50 က 0.35 ကနေ 0.44 ms ဝန်းကျင်မှာပဲ ရှိပါတယ်။ တခြား job တွေ run နေတဲ့ လက်ပ်တော့ ပေါ်မှာ p99 ကို ကြေညာတာ ဘာကြောင့် မလုံခြုံတာလဲ။ Jetson (စက်ရုပ် ပေါ်မှာ တပ်တဲ့ NVIDIA ရဲ့ ကွန်ပျူတာ အသေး) ပေါ်မှာ ကြေညာမယ်ဆိုရင် အရင် ဘာကို ပြောင်းမလဲ',
   },
   drab: {
     nav: 'DR ကို fit အစစ်ပေါ် ဗဟိုပြုတာ အကျိုးရှိရဲ့လား',

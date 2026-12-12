@@ -8,7 +8,7 @@ import { LANGS, STRINGS, type Lang } from './i18n'
 const B = '[(（]'
 // Same form in every language (only the bracket width differs).
 const SHARED: [string, RegExp][] = [
-  ['kp', /\(kp\)|（kp）/], ['frictionloss', new RegExp(`${B}frictionloss:`)], ['ACT', new RegExp(`ACT ?${B}Action Chunking`)], ['FiLM', /FiLM =/], ['MuJoCo', /MuJoCo \(a physics|シミュレータ MuJoCo|ဆင်မျူလေတာ MuJoCo/],
+  ['kp', /\(kp\)|（kp）/], ['frictionloss', new RegExp(`${B}frictionloss:`)], ['ACT', new RegExp(`ACT ?${B}Action Chunking`)], ['FiLM', /FiLM =/], ['Jetson', new RegExp(`Jetson ?${B}`)], ['MuJoCo', /MuJoCo \(a physics|シミュレータ MuJoCo|ဆင်မျူလေတာ MuJoCo/],
 ]
 const TERMS: Record<Lang, [string, RegExp][]> = {
   en: [['policy', new RegExp(`policy ${B}|policy is`, 'i')], ['ORT', /Runtime \(ORT\)/], ['DR', /randomization \(DR\)/i], ['held-out', /held-out \S+ \(/i], ['cell', /cell \(/i], ['standard error', /standard error \(/i], ...SHARED],
