@@ -38,3 +38,11 @@ describe('the edge stat toggle says what p50 and p99 mean', () => {
     expect(stat.p99).toMatch(new RegExp(`^p99 ?${B}.+`))
   })
 })
+
+// The ch 2 toggle names two DR configs; the intro must say what each one is, under the toggle's own name.
+describe('the DR toggle names are explained in the intro', () => {
+  it.each(LANGS)('%s', (l) => {
+    const { intro, dr } = STRINGS[l].spread as { intro: string; dr: Record<string, string> }
+    for (const name of Object.values(dr)) expect(intro).toContain(`${name} =`)
+  })
+})
