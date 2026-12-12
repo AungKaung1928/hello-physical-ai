@@ -76,7 +76,7 @@ const en = {
     kept: 'combo / seen',
     taskLabel: 'Tasks',
     tasks: { all: 'all tasks', noReach: 'without reach' },
-    check: 'Check: combo has no reach cell, and reach is the easiest task (0.247 on seen). Switch to without reach: MiniLM + FiLM goes from 0.110 to 0.027 with all tasks, but from 0.042 to 0.027 without reach, and hash scores higher on combo than on seen. What did the combo drop measure, and how would you build a held-out split that tests only the words?',
+    check: 'Check: combo has no reach cell, and reach is the easiest task (0.247 on seen). Switch to without reach: MiniLM + FiLM goes from 0.110 to 0.027 with all tasks, but from 0.042 to 0.027 without reach, and hash scores higher on combo than on seen, though only inside the seed spread. What did the combo drop measure, and how would you build a held-out split that tests only the words?',
   },
   edge: {
     nav: 'Is the policy fast enough on the device?',
@@ -206,7 +206,7 @@ const ja: Strings = {
     kept: 'combo / seen',
     taskLabel: 'タスク',
     tasks: { all: '全タスク', noReach: 'reach なし' },
-    check: '確認: combo には reach のセルがなく、reach は一番易しいタスク（seen で 0.247）。reach なしに切り替えると、MiniLM + FiLM は全タスクで 0.110 から 0.027、reach なしでは 0.042 から 0.027。hash は seen より combo の方が高い。combo の低下は何を測っていたか？ 言葉だけを試すホールドアウト分割はどう作るか？',
+    check: '確認: combo には reach のセルがなく、reach は一番易しいタスク（seen で 0.247）。reach なしに切り替えると、MiniLM + FiLM は全タスクで 0.110 から 0.027、reach なしでは 0.042 から 0.027。hash は seen より combo の方が高いが、差はシードのばらつきの範囲内。combo の低下は何を測っていたか？ 言葉だけを試すホールドアウト分割はどう作るか？',
   },
   edge: {
     nav: '方策はデバイス上で十分速いか？',
@@ -336,7 +336,7 @@ const my: Strings = {
     kept: 'combo / seen',
     taskLabel: 'Task',
     tasks: { all: 'task အားလုံး', noReach: 'reach မပါ' },
-    check: 'စစ်ကြည့်ပါ: combo မှာ reach cell မပါဘူး။ Reach က အလွယ်ဆုံး task ပါ (seen မှာ 0.247)။ Reach မပါ ကို ပြောင်းကြည့်ပါ: MiniLM + FiLM က task အားလုံးနဲ့ဆို 0.110 ကနေ 0.027 ဖြစ်ပေမယ့် reach မပါရင် 0.042 ကနေ 0.027 ပဲ ဖြစ်ပါတယ်။ Hash က seen ထက် combo မှာ ပိုမြင့်ပါတယ်။ Combo ကျတာက ဘာကို တိုင်းခဲ့တာလဲ။ စကားကိုပဲ စမ်းတဲ့ held-out split ကို ဘယ်လို လုပ်မလဲ',
+    check: 'စစ်ကြည့်ပါ: combo မှာ reach cell မပါဘူး။ Reach က အလွယ်ဆုံး task ပါ (seen မှာ 0.247)။ Reach မပါ ကို ပြောင်းကြည့်ပါ: MiniLM + FiLM က task အားလုံးနဲ့ဆို 0.110 ကနေ 0.027 ဖြစ်ပေမယ့် reach မပါရင် 0.042 ကနေ 0.027 ပဲ ဖြစ်ပါတယ်။ Hash က seen ထက် combo မှာ ပိုမြင့်ပေမယ့် ကွာခြားချက်က seed spread အတွင်းမှာပဲ ရှိပါတယ်။ Combo ကျတာက ဘာကို တိုင်းခဲ့တာလဲ။ စကားကိုပဲ စမ်းတဲ့ held-out split ကို ဘယ်လို လုပ်မလဲ',
   },
   edge: {
     nav: 'Policy က device ပေါ်မှာ လုံလောက်အောင် မြန်ရဲ့လား',

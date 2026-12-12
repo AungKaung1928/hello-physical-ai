@@ -58,4 +58,9 @@ describe('the check question is true', () => {
     for (const [k, v] of Object.entries(t)) if (k !== 'reach') expect(t.reach, k).toBeGreaterThan(v)
     expect(Object.keys(cell('minilm', 'combo').cells).some((k) => k.startsWith('reach:'))).toBe(false)
   })
+  it('hash is higher on combo than on seen without reach, but only inside the seed spread', () => {
+    const [seen, combo] = [score('hash', 'seen', 'noReach'), score('hash', 'combo', 'noReach')]
+    expect(combo.rate).toBeGreaterThan(seen.rate)
+    expect(combo.rate - seen.rate).toBeLessThan(seen.sd + combo.sd)
+  })
 })
