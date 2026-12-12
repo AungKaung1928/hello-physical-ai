@@ -29,3 +29,12 @@ describe('a term is explained the first time a reader meets it', () => {
     expect(bad).toEqual([])
   })
 })
+
+// p50 / p99 first appear in the edge check, which tells the reader to use the stat toggle: the toggle label is the definition.
+describe('the edge stat toggle says what p50 and p99 mean', () => {
+  it.each(LANGS)('%s', (l) => {
+    const { stat } = STRINGS[l].edge as { stat: { p50: string; p99: string } }
+    expect(stat.p50).toMatch(new RegExp(`^p50 ?${B}.+`))
+    expect(stat.p99).toMatch(new RegExp(`^p99 ?${B}.+`))
+  })
+})
