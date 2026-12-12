@@ -51,3 +51,11 @@ describe('axis', () => {
     }
   })
 })
+
+describe('the check question is true', () => {
+  it('reach is the easiest task on seen, and combo has no reach cell', () => {
+    const t = cell('minilm', 'seen').by_task
+    for (const [k, v] of Object.entries(t)) if (k !== 'reach') expect(t.reach, k).toBeGreaterThan(v)
+    expect(Object.keys(cell('minilm', 'combo').cells).some((k) => k.startsWith('reach:'))).toBe(false)
+  })
+})
