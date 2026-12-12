@@ -43,7 +43,7 @@ Chapter 8 scores a language-conditioned policy on instructions it was not traine
 per (task, colour) cell. With a MiniLM text encoder and FiLM, success is 0.110 on training sentences, 0.097 on new
 sentence templates and 0.027 on task and colour pairs never trained together. The combo split holds no reach cell, and
 reach is the easiest task (0.247 on seen). With reach dropped from every split it is 0.042 on seen against 0.027 on
-combo, and the hashed-words encoder scores higher on combo (0.027) than on seen (0.017), so the combo drop is mostly
+combo, and the hashed-words encoder scores higher on combo (0.027) than on seen (0.017), a gap inside the seed spread, so the combo drop is mostly
 the task mix, not the words.
 
 ## Where the numbers come from

@@ -51,3 +51,11 @@ describe('README numbers come from the data', () => {
     expect(paras.map(key).filter((k) => /^\d+$/.test(k))).toEqual(['1', '2', '3', '4', '5', '6', '7', '8'])
   })
 })
+
+// The hash combo-over-seen gap is inside the seed spread (language.test.ts): the README must not state it bare.
+describe('README ch 8 claim stays inside the spread', () => {
+  it('says the hash gap is inside the seed spread', () => {
+    const md = readFileSync(join(__dirname, '..', 'README.md'), 'utf8').replace(/\s+/g, ' ')
+    expect(md).toContain('than on seen (0.017), a gap inside the seed spread')
+  })
+})
