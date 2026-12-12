@@ -41,7 +41,7 @@ const EXPECTED: Record<string, string[]> = {
 }
 
 const readme = readFileSync(join(import.meta.dirname, '../README.md'), 'utf8')
-const paras = readme.slice(0, readme.indexOf('## Run it')).split(/\n\n+/).filter((p) => /\d/.test(p))
+const paras = readme.slice(0, readme.indexOf('## Where the numbers come from')).split(/\n\n+/).filter((p) => /\d/.test(p))
 const key = (p: string) => p.match(/^Chapter (\d+)/)?.[1] ?? (p.startsWith('![') ? 'figure' : 'intro')
 const nums = (s: string) => (s.match(/\d+(?:\.\d+)?/g) ?? []).sort()
 
