@@ -6,6 +6,8 @@ import { EXPERT, settings } from '../data/expert'
 import { Seeds } from './Seeds'
 import { Imitation } from './Imitation'
 import { DrAB } from './DrAB'
+import { ACT } from '../data/act'
+import { CELLS } from '../data/drab'
 
 // Every chapter with physics buttons says what the selected cell changes, so a reader who lands on it by link sees it too.
 describe('physics buttons show the selected cell settings', () => {
@@ -20,5 +22,11 @@ describe('nominal has no override, so it says so in words', () => {
     expect(EXPERT.overrides.nominal).toBe('{}')
     expect(settings('nominal', STRINGS[l])).toBe(STRINGS[l].noChange)
     expect(settings('laggy', STRINGS[l])).toBe(EXPERT.overrides.laggy)
+  })
+})
+
+describe('every physics button has a settings entry', () => {
+  it.each([['seeds', EXPERT.physics.slice(1)], ['imitation', ACT.physics.slice(1)], ['drab', CELLS]] as const)('%s', (_, keys) => {
+    for (const k of keys) expect(EXPERT.overrides[k], k).toBeTypeOf('string')
   })
 })
