@@ -67,7 +67,7 @@ const en = {
   language: {
     nav: 'Does the policy follow words it never saw?',
     title: 'Does a language-conditioned policy follow instructions it was not trained on?',
-    intro: 'One policy reads an instruction (e.g. "pick up the red cube"), turns it into a vector with a text encoder, and acts. It was scored on three splits: seen (training sentences, training task and colour pairs), paraphrase (new sentence templates) and combo (task and colour pairs never trained together). A split score is the mean over its (task, colour) cells, each 20 episodes on each of 5 seeds; the line is ± 1 seed std, averaged over the cells. The table header gives the cell count. FiLM = the text vector scales and shifts the image features.',
+    intro: 'One policy reads an instruction (e.g. "pick up the red cube"), turns it into a vector with a text encoder, and acts. It was scored on three splits: seen (training sentences, training task and colour pairs), paraphrase (new sentence templates) and combo (task and colour pairs never trained together). A split score is the mean over its (task, colour) cells, each 20 episodes on each of 5 seeds; the line is ± 1 seed std, averaged over the cells. The table header gives the cell count. FiLM = the text vector scales and shifts the image features. MiniLM = a small pretrained sentence model, kept frozen; hash = words and word pairs hashed into a fixed vector, with nothing trained and no sense of meaning.',
     encLabel: 'encoder',
     split: { seen: 'seen', paraphrase: 'paraphrase', combo: 'combo' },
     enc: { minilm: 'MiniLM + FiLM', hash: 'hash + FiLM', minilm_nofilm: 'MiniLM no FiLM' },
@@ -196,7 +196,7 @@ const ja: Strings = {
   language: {
     nav: '見たことのない言葉に従えるか',
     title: '言語条件付き方策は、学習していない指示に従えるか',
-    intro: '方策は指示文（例：「赤いキューブを持ち上げて」）をテキストエンコーダでベクトルにして動く。三つの分割で評価した: seen（学習した文、学習したタスクと色の組）、paraphrase（新しい文型）、combo（一緒に学習していないタスクと色の組）。分割のスコアは（タスク, 色）セルの平均で、各セルは 5 シードそれぞれ 20 エピソード。線は ± 1 シード標準偏差をセルで平均したもの。表の見出しの数はセル数。FiLM = テキストベクトルで画像特徴を拡大・シフトする仕組み。',
+    intro: '方策は指示文（例：「赤いキューブを持ち上げて」）をテキストエンコーダでベクトルにして動く。三つの分割で評価した: seen（学習した文、学習したタスクと色の組）、paraphrase（新しい文型）、combo（一緒に学習していないタスクと色の組）。分割のスコアは（タスク, 色）セルの平均で、各セルは 5 シードそれぞれ 20 エピソード。線は ± 1 シード標準偏差をセルで平均したもの。表の見出しの数はセル数。FiLM = テキストベクトルで画像特徴を拡大・シフトする仕組み。MiniLM = 学習済みの小さな文章モデルで、重みは固定。hash = 単語と隣り合う単語の組をハッシュで固定長のベクトルにしたもので、学習する部分はなく、意味も扱わない。',
     encLabel: 'エンコーダ',
     split: { seen: 'seen', paraphrase: 'paraphrase', combo: 'combo' },
     enc: { minilm: 'MiniLM + FiLM', hash: 'hash + FiLM', minilm_nofilm: 'MiniLM no FiLM' },
@@ -325,7 +325,7 @@ const my: Strings = {
   language: {
     nav: 'မမြင်ဖူးတဲ့ စကားကို policy က လိုက်လုပ်နိုင်လား',
     title: 'Train မထားတဲ့ instruction ကို language policy က လိုက်လုပ်နိုင်လား',
-    intro: 'Policy က instruction (ဥပမာ "အနီရောင် cube ကို ကောက်ယူပါ") ကို text encoder နဲ့ vector ပြောင်းပြီး လုပ်ပါတယ်။ Split သုံးခုနဲ့ စစ်ခဲ့ပါတယ်: seen (train ထားတဲ့ စာကြောင်း၊ train ထားတဲ့ task နဲ့ အရောင် အတွဲ)၊ paraphrase (စာကြောင်းပုံစံ အသစ်)၊ combo (အတူ train မထားဖူးတဲ့ task နဲ့ အရောင် အတွဲ)။ Split ရဲ့ score က (task, အရောင်) cell တွေရဲ့ ပျမ်းမျှပါ။ Cell တစ်ခုစီက seed 5 ခုမှာ တစ်ခုစီ episode 20 ခုပါ။ မျဉ်းက ± 1 seed std ကို cell တွေပေါ် ပျမ်းမျှထားတာပါ။ ဇယားခေါင်းစဉ်ထဲက ဂဏန်းက cell အရေအတွက်ပါ။ FiLM = text vector နဲ့ ပုံ feature တွေကို ချဲ့ပြီး ရွှေ့တာပါ။',
+    intro: 'Policy က instruction (ဥပမာ "အနီရောင် cube ကို ကောက်ယူပါ") ကို text encoder နဲ့ vector ပြောင်းပြီး လုပ်ပါတယ်။ Split သုံးခုနဲ့ စစ်ခဲ့ပါတယ်: seen (train ထားတဲ့ စာကြောင်း၊ train ထားတဲ့ task နဲ့ အရောင် အတွဲ)၊ paraphrase (စာကြောင်းပုံစံ အသစ်)၊ combo (အတူ train မထားဖူးတဲ့ task နဲ့ အရောင် အတွဲ)။ Split ရဲ့ score က (task, အရောင်) cell တွေရဲ့ ပျမ်းမျှပါ။ Cell တစ်ခုစီက seed 5 ခုမှာ တစ်ခုစီ episode 20 ခုပါ။ မျဉ်းက ± 1 seed std ကို cell တွေပေါ် ပျမ်းမျှထားတာပါ။ ဇယားခေါင်းစဉ်ထဲက ဂဏန်းက cell အရေအတွက်ပါ။ FiLM = text vector နဲ့ ပုံ feature တွေကို ချဲ့ပြီး ရွှေ့တာပါ။ MiniLM = train ပြီးသား စာကြောင်း model အသေးပါ၊ weight တွေကို မပြောင်းပါဘူး။ hash = စကားလုံးတွေနဲ့ ကပ်ရက် စကားလုံး နှစ်လုံးတွဲတွေကို hash လုပ်ပြီး အရှည် ပုံသေ vector ပြောင်းတာပါ၊ train လုပ်တဲ့ အပိုင်း မရှိသလို အဓိပ္ပာယ်ကိုလည်း မသိပါဘူး။',
     encLabel: 'encoder',
     split: { seen: 'seen', paraphrase: 'paraphrase', combo: 'combo' },
     enc: { minilm: 'MiniLM + FiLM', hash: 'hash + FiLM', minilm_nofilm: 'MiniLM no FiLM' },
