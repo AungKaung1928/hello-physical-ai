@@ -38,7 +38,9 @@ const cursorOf = (dom) => Number((dom.match(/data-cursor="([\d.]+)"/) ?? [])[1] 
 // Headless Chrome will not shrink its window below ~500 px, so the phone check loads the app in a 390 px iframe
 // and reports the iframe document's scroll width plus the chart labels drawn past their SVG's left/right edge
 // (ch 4 "frictionloss" lost its first letter at 13 px on 2026-12-08 and only a screenshot showed it).
-writeFileSync(join(ROOT, 'dist/phone.html'), `<!doctype html><html><body style="margin:0"><iframe id="f" style="width:390px;height:1500px;border:0"></iframe>
+// Tallest chapter at 390 px ends near 1810 px (logs measured 2026-12-12); a shorter frame cuts the check box off the shots.
+const PHONE_H = 2000
+writeFileSync(join(ROOT, 'dist/phone.html'), `<!doctype html><html><body style="margin:0"><iframe id="f" style="width:390px;height:${PHONE_H}px;border:0"></iframe>
 <script>f.src='./'+location.search+location.hash;f.onload=()=>setTimeout(()=>{const d=f.contentDocument.documentElement;const cut=[...d.querySelectorAll('svg text')].filter((t)=>{const a=t.getBoundingClientRect(),b=t.ownerSVGElement.getBoundingClientRect();return a.width>0&&(a.left<b.left-0.5||a.right>b.right+0.5)}).map((t)=>t.textContent.trim().replace(/\\s+/g,'_'));document.title='PHONE '+d.scrollWidth+' CUT '+cut.length+' '+cut.slice(0,3).join('|')},500)</script></body></html>`)
 const vite = spawn(join(ROOT, 'node_modules/.bin/vite'), ['preview', '--port', String(PORT), '--strictPort', '--host', '127.0.0.1'], { cwd: ROOT, stdio: 'ignore' })
 try {
@@ -69,14 +71,14 @@ try {
     check(c === LAST[hash], `reduced motion ${hash}: still frame at the last step (cursor ${c})`)
   }
   for (const lang of Object.keys(TITLES)) for (const hash of HASHES) {
-    const phone = chrome(`${BASE}phone.html?lang=${lang}${hash}`, { size: '600,1500', budget: 4000 }).dom.match(/PHONE (\d+) CUT (\d+) ?([^<]*)/)
+    const phone = chrome(`${BASE}phone.html?lang=${lang}${hash}`, { size: `600,${PHONE_H}`, budget: 4000 }).dom.match(/PHONE (\d+) CUT (\d+) ?([^<]*)/)
     check(phone && Number(phone[1]) <= 390, `390 px ${lang} ${hash}: no horizontal scroll (scrollWidth ${phone?.[1]})`)
     check(phone && phone[2] === '0', `390 px ${lang} ${hash}: no chart label sticks out of its chart (${phone?.[2]} cut ${phone?.[3] ?? ''})`)
   }
   for (const hash of HASHES) for (const theme of ['light', 'dark']) {
     const n = hash.slice(1)
     chrome(`${BASE}?theme=${theme}${hash}`, { size: '1280,1200', shot: `${n}-1280-${theme}.png`, budget: 6000 })
-    chrome(`${BASE}phone.html?theme=${theme}${hash}`, { size: '390,1500', shot: `${n}-390-${theme}.png`, budget: 6000 })
+    chrome(`${BASE}phone.html?theme=${theme}${hash}`, { size: `390,${PHONE_H}`, shot: `${n}-390-${theme}.png`, budget: 6000 })
     for (const w of ['1280', '390']) check(existsSync(join(OUT, `${n}-${w}-${theme}.png`)), `screenshot ${n}-${w}-${theme}.png`)
   }
 } finally {
