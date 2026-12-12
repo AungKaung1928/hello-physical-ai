@@ -45,6 +45,11 @@ describe('DR A/B data', () => {
       diff.forEach((d, i) => expect(d, `${cell} seed ${i}`).toBeCloseTo(b[i] - a[i], 9))
     }
   })
+  it('the critical value matches the seed count (two-sided 5 % t, df = seeds - 1)', () => {
+    // Runs in CI too (the write-up cross-check above skips there). Standard t table, NIST/SEMATECH e-Handbook 1.3.6.7.2, df 1-10.
+    const T = [12.71, 4.3, 3.18, 2.78, 2.57, 2.45, 2.36, 2.31, 2.26, 2.23]
+    expect(DRAB.t_crit_p05).toBe(T[DRAB.train_seeds.length - 2])
+  })
   it('every per-seed rate fits the fixed chart axis', () => {
     for (const [cell, { a, b }] of Object.entries(DRAB.cells))
       for (const v of [...a, ...b]) {
