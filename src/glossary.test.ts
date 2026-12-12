@@ -47,14 +47,12 @@ describe('the DR toggle names are explained in the intro', () => {
   })
 })
 
-// Ch 6 compares two DR arms: the intro names each arm with its legend label, and its "chapter N" points at the spread chapter.
-describe('the DR A/B intro matches the legend and the chapter order', () => {
+// Ch 6 compares two DR arms: the intro names each arm with its legend label (its "chapter N" link: App.test.ts).
+describe('the DR A/B intro names the arms as the legend does', () => {
   it.each(LANGS)('%s', (l) => {
     const { intro, armA, armB } = STRINGS[l].drab as { intro: string; armA: string; armB: string }
     expect(intro).toContain(armA)
     expect(intro).toContain(armB)
-    const n = intro.match(/chapter (\d)|第 (\d) 章|အခန်း (\d)/)!.slice(1).find(Boolean)
-    expect(Number(n)).toBe(CHAPTERS.findIndex((c) => c.id === 'spread') + 1)
   })
 })
 
