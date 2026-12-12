@@ -26,3 +26,12 @@ describe('i18n', () => {
     expect(polite).toEqual([])
   })
 })
+
+// A check question that says "switch to X" must name X exactly as the toggle shows it.
+describe('check questions name the toggles on screen', () => {
+  it.each(LANGS)('%s', (l) => {
+    const s = STRINGS[l]
+    expect(s.language.check).toContain(s.language.tasks.noReach)
+    expect(s.edge.check).toContain(s.edge.stat.p99.split(/ ?[(（]/)[0])
+  })
+})
