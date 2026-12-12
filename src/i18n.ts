@@ -42,7 +42,7 @@ const en = {
   seeds: {
     nav: 'Is the gap real or seed noise?',
     title: 'Is the gap real, or seed noise?',
-    intro: 'A scripted expert (hand-written controller, no learning) ran each task under nominal physics and under changed physics. Each cell (one task under one physics setting) is 100 episodes on each of 5 random seeds (a seed fixes the random start of every episode: the arm start pose, the cube position and angle, and for push the target spot). A gap only counts if it is wider than the seed spread: here, the two mean ± 1 std (standard deviation) bands do not touch.',
+    intro: 'A scripted expert (hand-written controller, no learning) ran each task under nominal physics (the default simulator settings) and under changed physics. Each cell (one task under one physics setting) is 100 episodes on each of 5 random seeds (a seed fixes the random start of every episode: the arm start pose, the cube position and angle, and for push the target spot). A gap only counts if it is wider than the seed spread: here, the two mean ± 1 std (standard deviation) bands do not touch.',
     physLabel: 'Physics',
     axis: 'success rate per seed',
     seeds: 'seeds shown',
@@ -300,7 +300,7 @@ const my: Strings = {
   seeds: {
     nav: 'ကွာဟချက်က အစစ်လား၊ seed ကွဲပြားမှုလား',
     title: 'ကွာဟချက်က အစစ်လား၊ seed ကွဲပြားမှုလား',
-    intro: 'Scripted expert (လက်နဲ့ရေးထားတဲ့ controller၊ learning မပါ) နဲ့ task တစ်ခုချင်းကို nominal physics နဲ့ ပြောင်းထားတဲ့ physics အောက်မှာ run ခဲ့ပါတယ်။ Cell တစ်ခု (task တစ်ခု × physics တစ်မျိုး) က random seed 5 ခု တစ်ခုချင်းမှာ episode 100 စီပါ (seed က episode တိုင်းရဲ့ ကျပန်း အစအနေအထားကို သတ်မှတ်ပါတယ်: စက်လက်ရဲ့ စတင်ပုံစံ၊ cube ရဲ့ နေရာနဲ့ ထောင့်၊ push မှာဆို ရောက်ရမယ့်နေရာ)။ Seed ကွဲပြားမှုထက် ကျယ်မှသာ ကွာဟချက်လို့ ရေတွက်ပါတယ်: ဒီမှာ mean ± 1 std (standard deviation) ဘန်း နှစ်ခု မထိတာကို ဆိုလိုပါတယ်။',
+    intro: 'Scripted expert (လက်နဲ့ရေးထားတဲ့ controller၊ learning မပါ) နဲ့ task တစ်ခုချင်းကို nominal physics (ဆင်မျူလေတာရဲ့ မူလ setting တွေ) နဲ့ ပြောင်းထားတဲ့ physics အောက်မှာ run ခဲ့ပါတယ်။ Cell တစ်ခု (task တစ်ခု × physics တစ်မျိုး) က random seed 5 ခု တစ်ခုချင်းမှာ episode 100 စီပါ (seed က episode တိုင်းရဲ့ ကျပန်း အစအနေအထားကို သတ်မှတ်ပါတယ်: စက်လက်ရဲ့ စတင်ပုံစံ၊ cube ရဲ့ နေရာနဲ့ ထောင့်၊ push မှာဆို ရောက်ရမယ့်နေရာ)။ Seed ကွဲပြားမှုထက် ကျယ်မှသာ ကွာဟချက်လို့ ရေတွက်ပါတယ်: ဒီမှာ mean ± 1 std (standard deviation) ဘန်း နှစ်ခု မထိတာကို ဆိုလိုပါတယ်။',
     physLabel: 'Physics',
     axis: 'seed တစ်ခုချင်းရဲ့ success rate',
     seeds: 'ပြထားတဲ့ seed',
