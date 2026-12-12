@@ -9,6 +9,7 @@ const en = {
   play: 'Play',
   pause: 'Pause',
   keys: 'Left / Right: step  ·  Space: play',
+  noChange: 'no change: the default simulator settings',
   source: 'Source',
   real2sim: {
     nav: 'Does the sim match the real arm?',
@@ -138,6 +139,7 @@ const ja: Strings = {
   play: '再生',
   pause: '一時停止',
   keys: '← / →: 1 ステップ移動  ·  Space: 再生',
+  noChange: '変更なし: 既定のシミュレータ設定',
   source: '出典',
   real2sim: {
     nav: 'シミュレータは実機と一致するか？',
@@ -267,6 +269,7 @@ const my: Strings = {
   play: 'ဖွင့်',
   pause: 'ခဏရပ်',
   keys: '← / →: တစ်ဆင့်ချင်း  ·  Space: ဖွင့်',
+  noChange: 'မပြောင်းထားဘူး: ဆင်မျူလေတာရဲ့ မူလ setting တွေ',
   source: 'ရင်းမြစ်',
   real2sim: {
     nav: 'ဆင်မျူလေတာ က စက်လက်အစစ်နဲ့ ကိုက်ညီရဲ့လား',

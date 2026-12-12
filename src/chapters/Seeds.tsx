@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import type { Strings } from '../i18n'
 import { usePlayhead } from '../usePlayhead'
-import { AXIS, EXPERT, cell, vsNominal } from '../data/expert'
+import { AXIS, EXPERT, cell, vsNominal, settings } from '../data/expert'
 
 const SEEDS = EXPERT.cells['lift/nominal'].per_seed.length
 const SPEED = 3 // seeds per second while playing
@@ -30,7 +30,7 @@ export function Seeds({ t }: { t: Strings }) {
           </div>
           <button id="seeds-play" className="play" onClick={toggle} aria-label={playing ? t.pause : t.play}>{playing ? '❚❚' : '▶'}</button>
         </div>
-        <p className="mono override">{phys} = {EXPERT.overrides[phys]}</p>
+        <p className="mono override">{phys} = {settings(phys, t)}</p>
         <p className="src">{c.units}</p>
 
         <svg viewBox={`0 0 ${W} ${H}`} className="bars" role="img" aria-label={`${c.axis}. nominal / ${phys}`}>
