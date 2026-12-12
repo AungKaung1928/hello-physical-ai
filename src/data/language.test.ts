@@ -52,6 +52,15 @@ describe('axis', () => {
   })
 })
 
+describe('the kept column', () => {
+  it('is a finite percentage for every encoder and task set (seen rate never 0)', () => {
+    for (const e of LANGUAGE.encoders as Encoder[]) for (const t of ['all', 'noReach'] as const) {
+      expect(score(e, 'seen', t).rate, `${e} ${t}`).toBeGreaterThan(0)
+      expect(Number.isFinite(kept(e, t)), `${e} ${t}`).toBe(true)
+    }
+  })
+})
+
 describe('the check question is true', () => {
   it('reach is the easiest task on seen, and combo has no reach cell', () => {
     const t = cell('minilm', 'seen').by_task
