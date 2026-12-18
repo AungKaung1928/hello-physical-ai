@@ -7,6 +7,7 @@ From demonstrations to intelligent robots. Understand how robots learn.
 An interactive study app that follows one SO-ARM100 robot arm from real logs to a fitted MuJoCo simulator,
 then to the policies trained and tested on it.
 Each chapter has one figure that plays on its own: step through it, change one variable, replay it, then read the evidence.
+Text in English and Japanese.
 
 ![Chapter 1: held-out tracking error per joint, before and after the real-to-sim fit](docs/ch1.png)
 

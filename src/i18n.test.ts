@@ -38,7 +38,7 @@ describe('check questions name the toggles on screen', () => {
 
 // The ch 8 check compares two rates whose gap is inside the seed spread (language.test.ts): the text must say so.
 describe('the ch 8 check does not claim beyond the spread', () => {
-  it.each([['en', 'inside the seed spread'], ['ja', 'シードのばらつきの範囲内'], ['my', 'seed spread အတွင်း']] as const)('%s', (l, words) => {
+  it.each([['en', 'inside the seed spread'], ['ja', 'シードのばらつきの範囲内']] as const)('%s', (l, words) => {
     expect(STRINGS[l].language.check).toContain(words)
   })
 })

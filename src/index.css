@@ -10,7 +10,7 @@
   --worst: #b3540f;
   --target: #15181c;
   --focus: #3a6ea5;
-  --font: system-ui, -apple-system, 'Segoe UI', 'Hiragino Sans', 'Noto Sans Myanmar', 'Myanmar Text', sans-serif;
+  --font: system-ui, -apple-system, 'Segoe UI', 'Hiragino Sans', sans-serif;
   --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 }
 @media (prefers-color-scheme: dark) {

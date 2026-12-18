@@ -8,12 +8,11 @@ import { LANGS, STRINGS, type Lang } from './i18n'
 const B = '[(（]'
 // Same form in every language (only the bracket width differs).
 const SHARED: [string, RegExp][] = [
-  ['kp', /\(kp\)|（kp）/], ['frictionloss', new RegExp(`${B}frictionloss:`)], ['ACT', new RegExp(`ACT ?${B}Action Chunking`)], ['FiLM', /FiLM =/], ['Jetson', new RegExp(`Jetson ?${B}`)], ['MiniLM', /MiniLM =/], ['hash', /hash =/], ['MuJoCo', /MuJoCo \(a physics|シミュレータ MuJoCo|ဆင်မျူလေတာ MuJoCo/],
+  ['kp', /\(kp\)|（kp）/], ['frictionloss', new RegExp(`${B}frictionloss:`)], ['ACT', new RegExp(`ACT ?${B}Action Chunking`)], ['FiLM', /FiLM =/], ['Jetson', new RegExp(`Jetson ?${B}`)], ['MiniLM', /MiniLM =/], ['hash', /hash =/], ['MuJoCo', /MuJoCo \(a physics|シミュレータ MuJoCo/],
 ]
 const TERMS: Record<Lang, [string, RegExp][]> = {
   en: [['policy', new RegExp(`policy ${B}|policy is`, 'i')], ['ORT', /Runtime \(ORT\)/], ['DR', /randomization \(DR\)/i], ['held-out', /held-out \S+ \(/i], ['cell', /cell \(/i], ['standard error', /standard error \(/i], ['fine-tuned', /fine-tuned \(/], ['nominal', /nominal physics \(/], ['behaviour cloning', /behaviour cloning: /], ...SHARED],
   ja: [['方策', new RegExp(`方策${B}`)], ['ORT', /Runtime（ORT）/], ['DR', /ランダム化（DR）/], ['ホールドアウト', /ホールドアウトの\S+?（/], ['セル', /セル（/], ['標準誤差', /標準誤差（/], ['ファインチューニング', /ファインチューニング（/], ['行動模倣', /行動模倣で学習した: /], ...SHARED],
-  my: [['policy', new RegExp(`policy ${B}|policy ဆိုတာ`, 'i')], ['ORT', /Runtime \(ORT\)/], ['DR', /randomization \(DR\)/i], ['held-out', /held-out \S+ \S+ \(/i], ['cell', /cell \S+ \(/i], ['standard error', /standard error \(/i], ['fine-tune', /fine-tune \(/], ['nominal', /nominal physics \(/], ['behaviour cloning', /behaviour cloning \S+ \S+: /], ...SHARED],
 }
 
 describe('a term is explained the first time a reader meets it', () => {

@@ -28,7 +28,7 @@ function initialLang(): Lang {
   return (LANGS as string[]).includes(n) ? (n as Lang) : 'en'
 }
 
-const LANG_NAME: Record<Lang, string> = { en: 'EN', ja: '日本語', my: 'မြန်မာ' }
+const LANG_NAME: Record<Lang, string> = { en: 'EN', ja: '日本語' }
 
 export function App() {
   const [lang, setLang] = useState<Lang>(initialLang)
