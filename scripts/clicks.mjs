@@ -84,9 +84,12 @@ try {
 } catch (e) {
   check(false, e.message)
 } finally {
-  chrome.kill()
   vite.kill()
-  rmSync(profile, { recursive: true, force: true })
+  // Chrome writes its profile while shutting down; removing it before exit failed in CI with ENOTEMPTY.
+  const exited = new Promise((r) => (chrome.exitCode !== null ? r() : chrome.once('exit', r)))
+  chrome.kill()
+  await exited
+  rmSync(profile, { recursive: true, force: true, maxRetries: 5 })
 }
 console.log(bad ? `${bad} FAILED` : 'ALL PASS')
 process.exit(bad ? 1 : 0)
