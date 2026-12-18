@@ -80,16 +80,22 @@ try {
       check((await js(`document.querySelector('#drab-instrument').innerText`)).includes('1.59 (|t| < 2.57)'), `${width} ${lang}: A → B readout back (t 1.59 vs 2.57)`)
     }
   }
+  await send('Browser.close').catch(() => {}) // graceful shutdown: Chrome flushes and closes its profile
   ws.close()
 } catch (e) {
   check(false, e.message)
 } finally {
   vite.kill()
-  // Chrome writes its profile while shutting down; removing it before exit failed in CI with ENOTEMPTY.
+  // On the CI runner Chrome's helper processes kept writing the profile after kill (ENOTEMPTY in runs 50226498956,
+  // 50227479603). Leftover temp files say nothing about the site, so they are reported, never a failed check.
   const exited = new Promise((r) => (chrome.exitCode !== null ? r() : chrome.once('exit', r)))
   chrome.kill()
   await exited
-  rmSync(profile, { recursive: true, force: true, maxRetries: 5 })
+  try {
+    rmSync(profile, { recursive: true, force: true, maxRetries: 5 })
+  } catch (e) {
+    console.log(`NOTE temp Chrome profile not removed (${e.code}): ${profile}`)
+  }
 }
 console.log(bad ? `${bad} FAILED` : 'ALL PASS')
 process.exit(bad ? 1 : 0)
