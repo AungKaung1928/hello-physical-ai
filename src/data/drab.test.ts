@@ -2,7 +2,7 @@ import { execFileSync } from 'node:child_process'
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { AXIS, DRAB, paired } from './drab'
+import { AXIS, DRAB, DRBD, paired } from './drab'
 
 // Sibling source repo on the author's machine; CI has no copy, so the cross-check skips there.
 const SRC = join(import.meta.dirname, '../../../ml/so-arm100-rl')
@@ -56,5 +56,41 @@ describe('DR A/B data', () => {
         expect(v, cell).toBeGreaterThanOrEqual(AXIS.min)
         expect(v, cell).toBeLessThanOrEqual(AXIS.max)
       }
+  })
+})
+
+// Arm D (real-centred DR + action lag in training) against arm B, same B runs on seeds 0-2.
+const showBD = (f: string) => execFileSync('git', ['-C', SRC, 'show', `${DRBD._source.commit}:${f}`], { encoding: 'utf8' })
+describe('DR B/D data', () => {
+  it.skipIf(!existsSync(SRC))('matches the source file at the recorded commit', () => {
+    const src = JSON.parse(showBD('runs/dr_ab_centred_lag_vs_centred.json'))
+    expect(DRBD.train_seeds).toEqual(src.train_seeds)
+    expect(DRBD.arms).toEqual({ a: src.a, b: src.b })
+    for (const [k, v] of Object.entries(DRBD.cells)) {
+      expect(v).toEqual({ a: src.cells[k].centred, b: src.cells[k].centred_lag, diff: src.cells[k].diff })
+      expect(paired(k, DRBD).mean).toBeCloseTo(src.cells[k].diff_mean_sd[0], 9)
+      expect(paired(k, DRBD).sd).toBeCloseTo(src.cells[k].diff_mean_sd[1], 9)
+    }
+  })
+  it.skipIf(!existsSync(SRC))('the source write-up uses the same t and critical value', () => {
+    const doc = showBD('docs/DETAILS.md')
+    expect(doc).toContain(`paired t = ${paired('laggy', DRBD).t.toFixed(2)}, past the ${DRBD.t_crit_p05.toFixed(2)} critical value`)
+  })
+  it('B is the same runs in both comparisons: B/D left arm = A/B right arm on the shared seeds', () => {
+    for (const [k, v] of Object.entries(DRBD.cells)) expect(v.a, k).toEqual(DRAB.cells[k].b.slice(0, DRBD.train_seeds.length))
+    expect(DRBD.train_seeds).toEqual(DRAB.train_seeds.slice(0, DRBD.train_seeds.length))
+  })
+  it('pins the numbers on screen and the write-up claim: D behind B on every cell in every seed', () => {
+    const l = paired('laggy', DRBD)
+    expect([l.mean.toFixed(3), l.sd.toFixed(3), l.t.toFixed(2), l.bAhead, l.n]).toEqual(['-0.067', '0.011', '-10.59', 0, 3])
+    for (const [k, { diff }] of Object.entries(DRBD.cells)) expect(diff.every((d) => d < 0), k).toBe(true)
+  })
+  it('diff = b - a per seed, critical value matches the seed count, rates fit the axis', () => {
+    const T = [12.71, 4.3, 3.18, 2.78, 2.57]
+    expect(DRBD.t_crit_p05).toBe(T[DRBD.train_seeds.length - 2])
+    for (const [cell, { a, b, diff }] of Object.entries(DRBD.cells)) {
+      diff.forEach((d, i) => expect(d, `${cell} seed ${i}`).toBeCloseTo(b[i] - a[i], 9))
+      for (const v of [...a, ...b]) { expect(v, cell).toBeGreaterThanOrEqual(AXIS.min); expect(v, cell).toBeLessThanOrEqual(AXIS.max) }
+    }
   })
 })
