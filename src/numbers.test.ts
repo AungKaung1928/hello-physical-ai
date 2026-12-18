@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { CHAPTERS } from './App'
 import { STRINGS } from './i18n'
 import { ACT } from './data/act'
-import { DRAB, paired } from './data/drab'
+import { DRAB, DRBD, paired } from './data/drab'
 import { EDGE, periodMs, range } from './data/edge'
 import { LANGUAGE, cell, score } from './data/language'
 import { EXPERT, vsNominal } from './data/expert'
@@ -34,7 +34,7 @@ const EXPECTED: Record<string, string[]> = {
   '.drab.intro': [String(CHAPTERS.findIndex((c) => c.id === 'spread') + 1), DEF(5)],
   '.drab.tLabel': [DEF(5)],
   '.drab.check': [String(lag.bAhead), String(lag.n), f(lag.mean, 3), f(lag.t, 2), f(DRAB.t_crit_p05, 2),
-    String(seeds[0]), String(seeds.at(-3)), String(seeds.at(-2)), String(seeds.at(-1))],
+    String(seeds[0]), String(seeds.at(-3)), String(seeds.at(-2)), String(seeds.at(-1)), f(Math.abs(paired('laggy', DRBD).t), 2)],
   '.edge.intro': [String(EDGE.n_time), String(EDGE.rounds.length), String(EDGE.threads), String(EDGE.control_hz), String(periodMs)],
   '.edge.stat.p50': [DEF(50)],
   '.edge.stat.p99': [DEF(99), DEF(1), DEF(100)],

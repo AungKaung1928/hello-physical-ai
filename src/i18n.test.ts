@@ -33,6 +33,7 @@ describe('check questions name the toggles on screen', () => {
     const s = STRINGS[l]
     expect(s.language.check).toContain(s.language.tasks.noReach)
     expect(s.edge.check).toContain(s.edge.stat.p99.split(/ ?[(（]/)[0])
+    expect(s.drab.check).toContain('B → D') // DrAB.tsx PAIRS.bd button label
   })
 })
 

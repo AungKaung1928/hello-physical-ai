@@ -109,7 +109,7 @@ const en = {
     meanSd: 'mean ± sd',
     seedsAhead: 'seeds where the right arm is ahead',
     tLabel: 'paired t vs 5 % threshold',
-    check: 'Check: on laggy, B is ahead in 4 of 6 seeds by +0.122 on average, yet t = 1.59 stays under 2.57. With seeds 0 to 3 alone B led in every seed; seeds 4 and 5 both reversed it. How many seeds would you run before calling this an effect?',
+    check: 'Check: on laggy, B is ahead in 4 of 6 seeds by +0.122 on average, yet t = 1.59 stays under 2.57. With seeds 0 to 3 alone B led in every seed; seeds 4 and 5 both reversed it. How many seeds would you run before calling this an effect? Then switch to B → D: arm D, trained with the lag, is behind B on every cell in every seed (laggy t = -10.59). If training on the lag does not buy lag tolerance, where could B\'s laggy lead come from?',
   },
   replay: {
     nav: 'Replay one real episode',
@@ -241,7 +241,7 @@ const ja: Strings = {
     meanSd: '平均 ± 標準偏差',
     seedsAhead: '右側の条件が上回ったシード',
     tLabel: '対応のある t と 5 % の閾値',
-    check: '確認: laggy では B が 6 シード中 4 で上回り平均 +0.122 だが、t = 1.59 は 2.57 に届かない。シード 0 から 3 だけなら B はすべてのシードで上だったが、シード 4 と 5 はどちらも逆転した。効果と呼ぶ前に何シード回すか？',
+    check: '確認: laggy では B が 6 シード中 4 で上回り平均 +0.122 だが、t = 1.59 は 2.57 に届かない。シード 0 から 3 だけなら B はすべてのシードで上だったが、シード 4 と 5 はどちらも逆転した。効果と呼ぶ前に何シード回すか？ 次に B → D に切り替える: 遅延で学習した条件 D は、すべてのセル・すべてのシードで B を下回る（laggy の t = -10.59）。遅延で学習しても遅延に強くならないなら、B の laggy での優位はどこから来うるか？',
   },
   replay: {
     nav: '実機エピソードを 1 本再生',
