@@ -1,7 +1,7 @@
 {
  "_source": {
   "repo": "so-arm100-il",
-  "commit": "95669857546dbc37f79c756589d4c208598c9dbd",
+  "commit": "b99f24b1abddb26edc1700b427b19c196c419506",
   "files": [
    "runs/eval_bc_act_lift.json",
    "runs/eval_bc_act_lift_realfit.json"
@@ -17,72 +17,72 @@
   "small"
  ],
  "n_episodes": 100,
+ "seeds": [
+  1,
+  2,
+  3,
+  4
+ ],
  "cells": {
   "nominal": {
    "per_seed": [
-    0.84,
     0.7,
     0.76,
     0.78,
     0.75
    ],
-   "success_rate": 0.766,
-   "success_std": 0.05079370039680118
+   "success_rate": 0.7475,
+   "success_std": 0.03403429642777026
   },
   "real_fit": {
    "per_seed": [
-    0.8,
     0.73,
     0.72,
     0.73,
     0.75
    ],
-   "success_rate": 0.746,
-   "success_std": 0.03209361307176246
+   "success_rate": 0.7324999999999999,
+   "success_std": 0.012583057392117928
   },
   "heavy": {
    "per_seed": [
-    0.88,
     0.79,
     0.73,
     0.74,
     0.77
    ],
-   "success_rate": 0.7819999999999999,
-   "success_std": 0.05974947698515863
+   "success_rate": 0.7575000000000001,
+   "success_std": 0.027537852736430536
   },
   "weak": {
    "per_seed": [
-    0.72,
     0.7,
     0.64,
     0.7,
     0.75
    ],
-   "success_rate": 0.702,
-   "success_std": 0.040249223594996206
+   "success_rate": 0.6975,
+   "success_std": 0.04499999999999999
   },
   "laggy": {
    "per_seed": [
-    0.67,
     0.62,
     0.65,
     0.64,
     0.66
    ],
-   "success_rate": 0.648,
-   "success_std": 0.01923538406167136
+   "success_rate": 0.6425000000000001,
+   "success_std": 0.017078251276599347
   },
   "small": {
    "per_seed": [
-    0.36,
     0.33,
     0.35,
     0.45,
     0.41
    ],
-   "success_rate": 0.38,
-   "success_std": 0.04898979485566356
+   "success_rate": 0.385,
+   "success_std": 0.05507570547286102
   }
  }
 }

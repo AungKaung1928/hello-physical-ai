@@ -15,7 +15,15 @@ describe('ACT eval data', () => {
     const a = show('runs/eval_bc_act_lift.json'), b = show('runs/eval_bc_act_lift_realfit.json')
     const r = { ...a.results, ...b.results }
     expect(a.episodes).toBe(ACT.n_episodes)
-    for (const [p, v] of Object.entries(ACT.cells)) expect(v).toEqual({ per_seed: r[p].per_seed, success_rate: r[p].success_rate, success_std: r[p].success_std })
+    // Evaluation seed 0 resets to the scenes of the demonstrations, so the cells hold the other seeds of the same runs.
+    expect(ACT.seeds).toEqual([1, 2, 3, 4])
+    for (const [p, v] of Object.entries(ACT.cells)) {
+      const x = r[p].per_seed.filter((_: number, i: number) => ACT.seeds.includes(r[p].seeds[i]))
+      const m = x.reduce((s: number, q: number) => s + q, 0) / x.length
+      expect(v.per_seed).toEqual(x)
+      expect(v.success_rate).toBeCloseTo(m, 10)
+      expect(v.success_std).toBeCloseTo(Math.sqrt(x.reduce((s: number, q: number) => s + (q - m) ** 2, 0) / (x.length - 1)), 10)
+    }
   })
   it.skipIf(!existsSync(SRC) || !existsSync(SIM))('student and teacher ran the same cells: task, physics, DR, seeds, episodes, sim version', () => {
     const show = (repo: string, c: string, f: string) => JSON.parse(execFileSync('git', ['-C', repo, 'show', `${c}:${f}`], { encoding: 'utf8' }))
@@ -26,10 +34,10 @@ describe('ACT eval data', () => {
     for (const p of Object.keys(ACT.cells)) expect(pick(r[p])).toEqual(pick(e[`${ACT.task}/${p}`]))
   })
   it('pins the numbers on screen', () => {
-    expect(ACT.cells.nominal.success_rate.toFixed(2)).toBe('0.77')
-    expect(ACT.cells.real_fit.success_rate.toFixed(2)).toBe('0.75')
-    expect(ACT.cells.laggy.success_rate.toFixed(2)).toBe('0.65')
-    expect(ACT.cells.small.success_rate.toFixed(2)).toBe('0.38')
+    expect(ACT.cells.nominal.success_rate.toFixed(2)).toBe('0.75')
+    expect(ACT.cells.real_fit.success_rate.toFixed(2)).toBe('0.73')
+    expect(ACT.cells.laggy.success_rate.toFixed(2)).toBe('0.64')
+    expect(ACT.cells.small.success_rate.toFixed(2)).toBe('0.39')
     expect(teacher('laggy').success_rate.toFixed(2)).toBe('0.92')
   })
   it('the check question is true: real_fit is within the seed spread, laggy and small are not', () => {

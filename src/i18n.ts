@@ -57,7 +57,7 @@ const en = {
   imitation: {
     nav: 'Does the learned policy hold up?',
     title: 'Does the imitation policy hold up when physics changes?',
-    intro: 'ACT (Action Chunking with Transformers: it predicts a chunk of the next several actions at once, not one step at a time; here a reduced version without the original random style variable) was trained by behaviour cloning: it copies the scripted expert from recorded demonstrations on the lift task. Both were run on the same physics cells, 100 episodes on each of 5 seeds. Blue = expert (the teacher), orange = ACT (the student).',
+    intro: 'ACT (Action Chunking with Transformers: it predicts a chunk of the next several actions at once, not one step at a time; here a reduced version without the original random style variable) was trained by behaviour cloning: it copies the scripted expert from recorded demonstrations on the lift task. Both were run on the same physics cells, 100 episodes per seed: 5 seeds for the expert, 4 for ACT, because the first seed reuses the scenes of the demonstrations. ACT here is one training run, and repeated runs of the same recipe differ a lot. Blue = expert (the teacher), orange = ACT (the student).',
     physLabel: 'Physics',
     axis: 'lift success rate per seed',
     seeds: 'seeds shown',
@@ -203,7 +203,7 @@ const ja: Strings = {
   imitation: {
     nav: '学習した方策は耐えるか？',
     title: '模倣学習の方策は物理が変わっても耐えるか？',
-    intro: 'ACT（Action Chunking with Transformers。1 ステップずつではなく、次の数ステップ分の行動をまとめて（チャンクとして）予測する。ここでは元の手法のランダムなスタイル変数を省いた縮小版）は行動模倣で学習した: lift タスクで記録したデモから、スクリプト制御のエキスパートを真似る。両者を同じ物理セルで、シード 5 個それぞれ 100 エピソード実行した。青 = エキスパート（教師）、橙 = ACT（生徒）。',
+    intro: 'ACT（Action Chunking with Transformers。1 ステップずつではなく、次の数ステップ分の行動をまとめて（チャンクとして）予測する。ここでは元の手法のランダムなスタイル変数を省いた縮小版）は行動模倣で学習した: lift タスクで記録したデモから、スクリプト制御のエキスパートを真似る。両者を同じ物理セルで、シードごとに 100 エピソード実行した。エキスパートは 5 シード、ACT は 4 シード（最初のシードはデモと同じ場面を使うため除いた）。ACT は学習を一度だけ行った結果で、同じ手順でも学習ごとに成績は大きく変わる。青 = エキスパート（教師）、橙 = ACT（生徒）。',
     physLabel: '物理',
     axis: 'シードごとの lift 成功率',
     seeds: '表示中のシード',

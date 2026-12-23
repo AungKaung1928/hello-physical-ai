@@ -63,7 +63,7 @@ try {
   const LAST = {
     '#real2sim': lastOf(data('real2sim.json').sets.pickplace.stages), '#replay': lastOf(data('replay_ep40.json').real_deg),
     '#spread': lastOf(data('spread.json').episodes), '#seeds': lastOf(data('expert.json').cells['lift/nominal'].per_seed),
-    '#imitation': lastOf(data('act.json').cells.nominal.per_seed), '#drab': lastOf(data('dr_ab.json').train_seeds),
+    '#imitation': lastOf(data('expert.json').cells['lift/nominal'].per_seed), '#drab': lastOf(data('dr_ab.json').train_seeds),
     '#edge': lastOf(data('edge.json').rounds), '#language': lastOf(data('language.json').splits),
   }
   for (const hash of HASHES) {

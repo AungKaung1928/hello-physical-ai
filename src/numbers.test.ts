@@ -34,7 +34,7 @@ const EXPECTED: Record<string, string[]> = {
   '.spread.check': [String(outsideCount('default'))],
   '.seeds.intro': [String(EXPERT.n_episodes), String(EXPERT.cells['lift/nominal'].per_seed.length), DEF(1)],
   '.seeds.check': [f(-vsNominal('lift', 'small').delta, 2)],
-  '.imitation.intro': [String(ACT.n_episodes), String(ACT.cells.nominal.per_seed.length)],
+  '.imitation.intro': [String(ACT.n_episodes), String(EXPERT.cells['lift/nominal'].per_seed.length), String(ACT.seeds.length)],
   '.imitation.check': [String(laggySteps)],
   '.drab.intro': [String(CHAPTERS.findIndex((c) => c.id === 'spread') + 1), DEF(5)],
   '.drab.tLabel': [DEF(5)],

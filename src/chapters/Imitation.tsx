@@ -4,7 +4,7 @@ import { usePlayhead } from '../usePlayhead'
 import { settings } from '../data/expert'
 import { ACT, AXIS, actVsNominal, teacher } from '../data/act'
 
-const SEEDS = ACT.cells.nominal.per_seed.length
+const SEEDS = teacher('nominal').per_seed.length // the expert has every evaluation seed, ACT only ACT.seeds
 const SPEED = 3 // seeds per second while playing
 const { min: XMIN, max: XMAX } = AXIS
 
@@ -48,7 +48,7 @@ export function Imitation({ t }: { t: Strings }) {
                 <text x={left - 10} y={y + 15} textAnchor="end" className="jname">{p}</text>
                 {[teacher(p), ACT.cells[p]].map((cl, k) => (
                   <g key={k} className={k ? 'alt' : 'base'}>
-                    {cl.per_seed.slice(0, shown).map((s, i) => <circle key={i} cx={x(s)} cy={y + 6 + k * 10} r={3.5} className="seed" />)}
+                    {cl.per_seed.map((s, i) => (k ? ACT.seeds[i] : i) < shown && <circle key={i} cx={x(s)} cy={y + 6 + k * 10} r={3.5} className="seed" />)}
                   </g>
                 ))}
               </g>

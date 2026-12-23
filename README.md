@@ -30,8 +30,9 @@ a smaller cube drops lift from 0.93 to 0.73, beyond the seed spread, while push 
 physics change.
 
 Chapter 5 puts an ACT-style imitation policy (reduced ACT, no style variable) next to the scripted expert it learned from (lift task). On the fitted
-real-servo physics it stays inside its seed spread (0.77 to 0.75). With 3 control steps of latency it drops to 0.65
-while the expert holds 0.92.
+real-servo physics it stays inside its seed spread (0.75 to 0.73). With 3 control steps of latency it drops to 0.64
+while the expert holds 0.92. ACT is scored on 4 evaluation seeds, the expert on 5: the first seed reuses the scenes of the
+demonstrations. The policy is one training run, and repeated runs of the same recipe differ a lot.
 
 Chapter 6 compares two RL training recipes over 6 training seeds: default domain randomization against ranges
 centred on the real fit. On 3 steps of latency the centred recipe is ahead in 4 of 6 seeds (+0.122 ± 0.188), but the
