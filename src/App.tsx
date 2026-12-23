@@ -50,6 +50,9 @@ export function App() {
         </div>
       </header>
       <nav aria-label={t.chapters} className="chapters">
+        <select id="chapter-picker" className="chapter-picker" aria-label={t.chapters} value={CHAPTERS[ch].id} onChange={e => { location.hash = e.target.value }}>
+          {CHAPTERS.map((c, i) => <option key={c.id} value={c.id}>{i + 1} · {c.nav(t)}</option>)}
+        </select>
         <ol>{CHAPTERS.map((c, i) => (
           <li key={c.id}><a id={`nav-${c.id}`} href={`#${c.id}`} aria-current={i === ch ? 'page' : undefined}>{i + 1} · {c.nav(t)}</a></li>
         ))}</ol>

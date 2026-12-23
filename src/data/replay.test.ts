@@ -57,6 +57,27 @@ describe('replay text quotes the data', () => {
     const { intro, check } = STRINGS.en.replay
     expect(intro).toContain(`episode ${REPLAY.episode}`)
     expect(intro).toContain(`${((REPLAY.real_deg.length - 1) / REPLAY.fps).toFixed(2)} s at ${REPLAY.fps} frames per second`)
-    expect(check).toContain(`${meanErr(0).toFixed(3)}° at 0 frames to ${meanErr(5).toFixed(3)}° at 5`)
+    expect(check).toContain(`Try ${DELAYS[0]} and ${DELAYS.at(-1)} frames`)
+  })
+})
+
+describe('3D replay', () => {
+  it('matches the MuJoCo body positions at every frame after rounding the exported angles', async () => {
+    const { armPose } = await import('../chapters/armPose')
+    const arm = armPose(REPLAY.rig)
+    const real = { deg: REPLAY.real_deg, jaw_deg: REPLAY.real_jaw_deg, arm_mm: REPLAY.real_arm_mm }
+    let max = 0
+    for (const track of [real, ...Object.values(REPLAY.sim_by_delay)]) {
+      expect(track.jaw_deg).toHaveLength(track.deg.length)
+      track.deg.forEach((angles, f) => {
+        arm.setPose(angles, track.jaw_deg[f])
+        arm.base.updateMatrixWorld()
+        track.arm_mm[f].forEach(([r, h], i) => {
+          const m = arm.joints[i + 1].body.matrixWorld.elements
+          max = Math.max(max, Math.abs(1000 * Math.hypot(m[12], m[13]) - r), Math.abs(1000 * m[14] - h))
+        })
+      })
+    }
+    expect(max).toBeLessThan(0.15)
   })
 })

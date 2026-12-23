@@ -1,0 +1,4 @@
+SO-ARM100 by The Robot Studio, via MuJoCo Menagerie (Apache-2.0).
+https://github.com/google-deepmind/mujoco_menagerie/tree/822c2d8f877dd166c5b7d3c9f7e3c3b6589473b7/trs_so_arm100
+The visual STL files are unmodified. The replay uses the local joint transforms
+from so_arm100.xml with fitted offsets. Colors and lighting are set in the viewer.

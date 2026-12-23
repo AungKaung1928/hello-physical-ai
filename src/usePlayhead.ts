@@ -14,7 +14,7 @@ export function keyAction(key: string): 1 | -1 | 'toggle' | null {
   return key === 'ArrowRight' ? 1 : key === 'ArrowLeft' ? -1 : key === ' ' ? 'toggle' : null
 }
 
-export function usePlayhead(last: number, speed: number) {
+export function usePlayhead(last: number, speed: number, pauseAt = last) {
   const [cursor, setCursor] = useState(() => (reduced() ? last : 0))
   const [playing, setPlaying] = useState(() => !reduced())
   const prev = useRef<number | null>(null)
@@ -28,17 +28,19 @@ export function usePlayhead(last: number, speed: number) {
       prev.current = now
       setCursor((x) => {
         const n = x + dt * speed
-        if (n >= last) { setPlaying(false); return last }
+        const stop = x < pauseAt ? pauseAt : last
+        if (n >= stop) { setPlaying(false); return stop }
         return n
       })
     }, 16)
     return () => clearInterval(id)
-  }, [playing, last, speed])
+  }, [playing, last, speed, pauseAt])
 
   const step = (d: number) => { setPlaying(false); setCursor((x) => stepCursor(x, d, last)) }
   const toggle = () => { if (!playing && cursor >= last) setCursor(0); setPlaying((p) => !p) }
   const scrub = (v: number) => { setPlaying(false); setCursor(v) }
   const onKey = (e: React.KeyboardEvent) => {
+    if (e.key === ' ' && e.target instanceof HTMLButtonElement) return
     const a = keyAction(e.key)
     if (a === null) return
     e.preventDefault()

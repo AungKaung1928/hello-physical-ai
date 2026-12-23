@@ -6,7 +6,7 @@ import { DRAB, DRBD, paired } from './data/drab'
 import { EDGE, periodMs, range } from './data/edge'
 import { LANGUAGE, cell, score } from './data/language'
 import { EXPERT, vsNominal } from './data/expert'
-import { DELAYS, REPLAY, meanErr } from './data/replay'
+import { DELAYS, REPLAY } from './data/replay'
 import { SPREAD, outsideCount } from './data/spread'
 
 // Every number in the English text, string by string. Each is either computed from a data file or marked DEF:
@@ -24,7 +24,12 @@ const EXPECTED: Record<string, string[]> = {
   '.real2sim.stages.1': [DEF(1)],
   '.real2sim.stages.2': [DEF(2)],
   '.replay.intro': [String(REPLAY.episode), f((REPLAY.real_deg.length - 1) / REPLAY.fps, 2), String(REPLAY.fps)],
-  '.replay.check': [f(meanErr(DELAYS[0]), 3), String(DELAYS[0]), f(meanErr(DELAYS.at(-1)!), 3), String(DELAYS.at(-1)), String(DELAYS[0])],
+  '.replay.reconstruction': [DEF(3)],
+  '.replay.model': [DEF(100), DEF(3)], // SO-ARM100, 3D
+  '.replay.loading3d': [DEF(3)],
+  '.replay.fallback': [DEF(3)],
+  '.replay.check': [String(DELAYS[0]), String(DELAYS.at(-1))],
+  '.replay.peakLesson': [String(DELAYS.at(-1))],
   '.spread.intro': [String(SPREAD.episodes.length), DEF(1)],
   '.spread.check': [String(outsideCount('default'))],
   '.seeds.intro': [String(EXPERT.n_episodes), String(EXPERT.cells['lift/nominal'].per_seed.length), DEF(1)],

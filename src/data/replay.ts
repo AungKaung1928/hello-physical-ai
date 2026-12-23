@@ -7,9 +7,11 @@ export type ReplayData = {
   fps: number
   joints: string[]
   fitted: Record<string, number>
+  rig: { name: string; position: number[]; wxyz: number[]; axis: number[]; offset: number }[]
+  real_jaw_deg: number[]
   real_deg: number[][]
   real_arm_mm: Pt[][]
-  sim_by_delay: Record<string, { deg: number[][]; err_deg: number[]; arm_mm: Pt[][] }>
+  sim_by_delay: Record<string, { jaw_deg: number[]; deg: number[][]; err_deg: number[]; arm_mm: Pt[][] }>
 }
 export const REPLAY = raw as unknown as ReplayData
 export const DELAYS = Object.keys(REPLAY.sim_by_delay).map(Number)

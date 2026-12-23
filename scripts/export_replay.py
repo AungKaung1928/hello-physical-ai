@@ -52,10 +52,25 @@ def deg(q):
     return np.rad2deg((q[:, :5] - off) / sign).round(2).tolist()
 
 
+# MJCF uses local wxyz quaternions. Preserve the body hierarchy and calibrated zero angles.
+rig = []
+for i, name in enumerate(["Rotation_Pitch", *CHAIN, "Moving_Jaw"]):
+    body = model.body(name)
+    joint = model.joint(i)
+    assert body.parentid[0] == model.body(rig[-1]["name"] if rig else "Base").id
+    assert joint.bodyid[0] == body.id and not joint.pos.any()
+    rig.append({"name": name, "position": body.pos.tolist(), "wxyz": body.quat.tolist(),
+                "axis": joint.axis.tolist(), "offset": float(off[i]) if i < len(off) else 0})
+
+
+def jaw(q):
+    return np.rad2deg(q[:, 5]).round(3).tolist()
+
+
 sim = {}
 for d in range(a.max_delay + 1):
     q = R.replay(model, q_cmd, q_real[0], fps=30, delay=d)
-    sim[str(d)] = {"deg": deg(q), "err_deg": R.tracking_error(q, q_real).round(4).tolist(), "arm_mm": side_view(q)}
+    sim[str(d)] = {"deg": deg(q), "jaw_deg": jaw(q), "err_deg": R.tracking_error(q, q_real).round(4).tolist(), "arm_mm": side_view(q)}
 commit = subprocess.run(["git", "-C", str(sim_repo), "rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout.strip()
 dirty = subprocess.run(["git", "-C", str(sim_repo), "status", "--porcelain", "so_arm100_sim", "runs/real2sim_fit.json"],
                        capture_output=True, text=True, check=True).stdout.strip()
@@ -65,7 +80,7 @@ out = {
                 "generated_by": "scripts/export_replay.py", "dataset_file": Path(a.parquet).name,
                 "dataset_sha256": hashlib.sha256(Path(a.parquet).read_bytes()).hexdigest(), "mujoco": mujoco.__version__},
     "episode": a.episode, "fps": 30, "joints": list(ARM_JOINTS), "fitted": fit["fitted"],
-    "real_deg": deg(q_real), "real_arm_mm": side_view(q_real), "sim_by_delay": sim,
+    "rig": rig, "real_jaw_deg": jaw(q_real), "real_deg": deg(q_real), "real_arm_mm": side_view(q_real), "sim_by_delay": sim,
 }
 Path(a.out).write_text(json.dumps(out, separators=(",", ":")))
 print(a.out, len(action), "frames;", {d: round(float(np.mean(v["err_deg"])), 3) for d, v in sim.items()})
