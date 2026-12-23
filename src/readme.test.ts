@@ -35,7 +35,7 @@ const EXPECTED: Record<string, string[]> = {
     f(lag.t, 2), f(DRAB.t_crit_p05, 2), DEF(5), String(DRBD.train_seeds.length), f(Math.abs(lagD.t), 2), f(DRBD.t_crit_p05, 2)],
   7: [DEF(7), String(EDGE.threads), String(EDGE.rounds.length), ...range('torch', 'p50').map((x) => f(x, 2)),
     ...range('cpp', 'p50').map((x) => f(x, 2)), DEF(1), String(periodMs), DEF(99), ...range('cpp', 'p99').map((x) => f(x, 2)), DEF(99)],
-  8: [DEF(8), String(LANGUAGE.n_episodes), String(LANGUAGE.n_seeds),
+  8: [DEF(8), String(LANGUAGE.n_episodes), ...LANGUAGE.n_seeds_range.map(String),
     ...(['seen', 'paraphrase', 'combo'] as const).map((s) => f(score('minilm', s, 'all').rate, 3)),
     f(lang('minilm', 'seen').by_task.reach, 3), f(score('minilm', 'seen', 'noReach').rate, 3), f(score('minilm', 'combo', 'noReach').rate, 3),
     f(score('hash', 'combo', 'noReach').rate, 3), f(score('hash', 'seen', 'noReach').rate, 3)],
@@ -57,7 +57,7 @@ describe('README numbers come from the data', () => {
 describe('README ch 8 claim stays inside the spread', () => {
   it('says the hash gap is inside the seed spread', () => {
     const md = readFileSync(join(__dirname, '..', 'README.md'), 'utf8').replace(/\s+/g, ' ')
-    expect(md).toContain('than on seen (0.017), a gap inside the seed spread')
+    expect(md).toContain('than on seen (0.015), a gap inside the seed spread')
   })
 })
 
@@ -70,6 +70,6 @@ describe('README source list', () => {
     }
     expect(readme).toContain(EDGE._source.control_hz_from.file)
     expect(readme).toContain(`${EDGE.control_hz} Hz control rate`)
-    for (const file of LANGUAGE._source.files) expect(file).toMatch(/^runs\/eval_policy_\w+_s0_\w+\.json$/)
+    for (const file of LANGUAGE._source.files) expect(readme, file).toContain(file.replace(/eval_policy_\w+_s0_\w+\.json$/, 'eval_policy_*_s0_*.json'))
   })
 })

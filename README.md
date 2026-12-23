@@ -43,11 +43,11 @@ Chapter 7 times one policy step (instruction already encoded; the text encoder i
 from C++ with ONNX Runtime, under 1 % of the 50 ms control period. The C++ p99 moves between 0.66 and 2.75 ms across
 rounds on a laptop running other jobs, so the chapter makes no p99 claim.
 
-Chapter 8 scores a language-conditioned policy on instructions it was not trained on, 20 episodes on each of 5 seeds
-per (task, colour) cell. With a MiniLM text encoder and FiLM, success is 0.110 on training sentences, 0.097 on new
-sentence templates and 0.027 on task and colour pairs never trained together. The combo split holds no reach cell, and
-reach is the easiest task (0.247 on seen). With reach dropped from every split it is 0.042 on seen against 0.027 on
-combo, and the hashed-words encoder scores higher on combo (0.027) than on seen (0.017), a gap inside the seed spread, so the combo drop is mostly
+Chapter 8 scores a language-conditioned policy on instructions it was not trained on, 20 episodes on each of 3 or
+4 seeds per (task, colour) cell; evaluation seeds that reuse a scene from the training demonstrations are left out. With
+a MiniLM text encoder and FiLM, success is 0.102 on training sentences, 0.098 on new sentence templates and 0.036 on
+task and colour pairs never trained together. The combo split holds no reach cell, and reach is the easiest task (0.217 on seen). With reach dropped from every split it is 0.044 on seen against 0.036 on
+combo, and the hashed-words encoder scores higher on combo (0.029) than on seen (0.015), a gap inside the seed spread, so the combo drop is mostly
 the task mix, not the words.
 
 ## Where the numbers come from
@@ -59,7 +59,7 @@ chapter 1 reads `runs/real2sim_fit.json` and `runs/real2sim_transfer.json`, chap
 arm model and the physics settings in `so_arm100_sim/dr.py`, and chapter 4 reads `runs/expert_success*.json` with the same physics settings.
 Chapter 5 reads `runs/eval_bc_act_lift*.json` from [so-arm100-il](https://github.com/AungKaung1928/so-arm100-il),
 chapter 6 `runs/dr_ab.json` and `runs/dr_ab_centred_lag_vs_centred.json` (arm D) from [so-arm100-rl](https://github.com/AungKaung1928/so-arm100-rl),
-chapters 7 and 8 `runs/act_cpp.json` and `runs/eval_policy_*_s0_*.json` from [so-arm100-vla](https://github.com/AungKaung1928/so-arm100-vla).
+chapters 7 and 8 `runs/act_cpp.json`, `runs/eval_policy_*_s0_*.json` and `runs/scene_overlap.json` from [so-arm100-vla](https://github.com/AungKaung1928/so-arm100-vla).
 The 20 Hz control rate in chapter 7 is read from `so_arm100_sim/env.py` in so-arm100-sim.
 
 ## Run it

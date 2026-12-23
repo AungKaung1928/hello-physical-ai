@@ -76,7 +76,7 @@ export function Language({ t }: { t: Strings }) {
       </div>
 
       <p className="check">{c.check}</p>
-      <p className="src">{t.source}: {LANGUAGE._source.repo} runs/eval_policy_*_s0_*.json @ {LANGUAGE._source.commit.slice(0, 7)}</p>
+      <p className="src">{t.source}: {LANGUAGE._source.repo} runs/eval_policy_*_s0_*.json, runs/scene_overlap.json @ {LANGUAGE._source.commit.slice(0, 7)}</p>
     </section>
   )
 }

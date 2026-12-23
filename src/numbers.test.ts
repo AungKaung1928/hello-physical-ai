@@ -45,7 +45,7 @@ const EXPECTED: Record<string, string[]> = {
   '.edge.stat.p99': [DEF(99), DEF(1), DEF(100)],
   '.edge.share': [String(periodMs)],
   '.edge.check': [DEF(99), DEF(99), ...range('cpp', 'p99').map((x) => f(x, 2)), DEF(50), ...range('cpp', 'p50').map((x) => f(x, 2)), DEF(99)],
-  '.language.intro': [String(LANGUAGE.n_episodes), String(LANGUAGE.n_seeds), DEF(1)],
+  '.language.intro': [String(LANGUAGE.n_episodes), ...LANGUAGE.n_seeds_range.map(String), DEF(1)],
   '.language.check': [f(cell('minilm', 'seen').by_task.reach, 3), ...(['seen', 'combo'] as const).map((sp) => f(score('minilm', sp, 'all').rate, 3)),
     ...(['seen', 'combo'] as const).map((sp) => f(score('minilm', sp, 'noReach').rate, 3))],
 }

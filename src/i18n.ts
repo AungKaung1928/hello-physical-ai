@@ -68,7 +68,7 @@ const en = {
   language: {
     nav: 'Does the policy follow words it never saw?',
     title: 'Does a language-conditioned policy follow instructions it was not trained on?',
-    intro: 'One policy reads an instruction (e.g. "pick up the red cube"), turns it into a vector with a text encoder, and acts. It was scored on three splits: seen (training sentences, training task and colour pairs), paraphrase (new sentence templates) and combo (task and colour pairs never trained together). A split score is the mean over its (task, colour) cells, each 20 episodes on each of 5 seeds; the line is ± 1 seed std, averaged over the cells. The table header gives the cell count. FiLM = the text vector scales and shifts the image features. MiniLM = a small pretrained sentence model, kept frozen; hash = words and word pairs hashed into a fixed vector, with nothing trained and no sense of meaning.',
+    intro: 'One policy reads an instruction (e.g. "pick up the red cube"), turns it into a vector with a text encoder, and acts. It was scored on three splits: seen (training sentences, training task and colour pairs), paraphrase (new sentence templates) and combo (task and colour pairs never trained together). A split score is the mean over its (task, colour) cells, each 20 episodes on each of 3 or 4 seeds (evaluation seeds that reuse a scene from the training demonstrations are left out); the line is ± 1 seed std, averaged over the cells. The table header gives the cell count. FiLM = the text vector scales and shifts the image features. MiniLM = a small pretrained sentence model, kept frozen; hash = words and word pairs hashed into a fixed vector, with nothing trained and no sense of meaning.',
     encLabel: 'encoder',
     split: { seen: 'seen', paraphrase: 'paraphrase', combo: 'combo' },
     enc: { minilm: 'MiniLM + FiLM', hash: 'hash + FiLM', minilm_nofilm: 'MiniLM no FiLM' },
@@ -76,7 +76,7 @@ const en = {
     kept: 'combo / seen',
     taskLabel: 'Tasks',
     tasks: { all: 'all tasks', noReach: 'without reach' },
-    check: 'Check: combo has no reach cell, and reach is the easiest task (0.247 on seen). Switch to without reach: MiniLM + FiLM goes from 0.110 to 0.027 with all tasks, but from 0.042 to 0.027 without reach, and hash scores higher on combo than on seen, though only inside the seed spread. What did the combo drop measure, and how would you build a held-out split that tests only the words?',
+    check: 'Check: combo has no reach cell, and reach is the easiest task (0.217 on seen). Switch to without reach: MiniLM + FiLM goes from 0.102 to 0.036 with all tasks, but from 0.044 to 0.036 without reach, and the other two encoders score higher on combo than on seen, though only inside the seed spread. What did the combo drop measure, and how would you build a held-out split that tests only the words?',
   },
   edge: {
     nav: 'Is the policy fast enough on the device?',
@@ -214,7 +214,7 @@ const ja: Strings = {
   language: {
     nav: '見たことのない言葉に従えるか',
     title: '言語条件付き方策は、学習していない指示に従えるか',
-    intro: '方策は指示文（例：「赤いキューブを持ち上げて」）をテキストエンコーダでベクトルにして動く。三つの分割で評価した: seen（学習した文、学習したタスクと色の組）、paraphrase（新しい文型）、combo（一緒に学習していないタスクと色の組）。分割のスコアは（タスク, 色）セルの平均で、各セルは 5 シードそれぞれ 20 エピソード。線は ± 1 シード標準偏差をセルで平均したもの。表の見出しの数はセル数。FiLM = テキストベクトルで画像特徴を拡大・シフトする仕組み。MiniLM = 学習済みの小さな文章モデルで、重みは固定。hash = 単語と隣り合う単語の組をハッシュで固定長のベクトルにしたもので、学習する部分はなく、意味も扱わない。',
+    intro: '方策は指示文（例：「赤いキューブを持ち上げて」）をテキストエンコーダでベクトルにして動く。三つの分割で評価した: seen（学習した文、学習したタスクと色の組）、paraphrase（新しい文型）、combo（一緒に学習していないタスクと色の組）。分割のスコアは（タスク, 色）セルの平均で、各セルは 3 または 4 シードそれぞれ 20 エピソード（学習デモと同じ場面を使う評価シードは除いた）。線は ± 1 シード標準偏差をセルで平均したもの。表の見出しの数はセル数。FiLM = テキストベクトルで画像特徴を拡大・シフトする仕組み。MiniLM = 学習済みの小さな文章モデルで、重みは固定。hash = 単語と隣り合う単語の組をハッシュで固定長のベクトルにしたもので、学習する部分はなく、意味も扱わない。',
     encLabel: 'エンコーダ',
     split: { seen: 'seen', paraphrase: 'paraphrase', combo: 'combo' },
     enc: { minilm: 'MiniLM + FiLM', hash: 'hash + FiLM', minilm_nofilm: 'MiniLM no FiLM' },
@@ -222,7 +222,7 @@ const ja: Strings = {
     kept: 'combo / seen',
     taskLabel: 'タスク',
     tasks: { all: '全タスク', noReach: 'reach なし' },
-    check: '確認: combo には reach のセルがなく、reach は一番易しいタスク（seen で 0.247）。reach なしに切り替えると、MiniLM + FiLM は全タスクで 0.110 から 0.027、reach なしでは 0.042 から 0.027。hash は seen より combo の方が高いが、差はシードのばらつきの範囲内。combo の低下は何を測っていたか？ 言葉だけを試すホールドアウト分割はどう作るか？',
+    check: '確認: combo には reach のセルがなく、reach は一番易しいタスク（seen で 0.217）。reach なしに切り替えると、MiniLM + FiLM は全タスクで 0.102 から 0.036、reach なしでは 0.044 から 0.036。残り二つのエンコーダは seen より combo の方が高いが、差はシードのばらつきの範囲内。combo の低下は何を測っていたか？ 言葉だけを試すホールドアウト分割はどう作るか？',
   },
   edge: {
     nav: '方策はデバイス上で十分速いか？',

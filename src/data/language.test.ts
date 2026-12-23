@@ -10,22 +10,32 @@ const show = (f: string) => execFileSync('git', ['-C', VLA, 'show', `${LANGUAGE.
 
 describe('language split data', () => {
   it.skipIf(!existsSync(VLA))('matches the source files at the recorded commit', () => {
+    const { clean, dropped_seeds } = JSON.parse(show('runs/scene_overlap.json'))
     for (const e of LANGUAGE.encoders) for (const s of LANGUAGE.splits) {
       const src = JSON.parse(show(`runs/eval_policy_${e}_s0_${s}.json`))
       expect(src.split).toBe(s)
+      expect(src.n_episodes).toBe(LANGUAGE.n_episodes)
       const { cells, ...summary } = cell(e, s)
-      expect(summary).toEqual({ success_rate: src.success_rate, success_std_mean: src.success_std_mean, by_task: src.by_task })
+      expect(summary).toEqual(clean[e][s])
       expect(Object.keys(cells)).toEqual(Object.keys(src.cells))
-      for (const [k, v] of Object.entries(cells)) expect(v).toEqual({ success_rate: src.cells[k].success_rate, success_std: src.cells[k].success_std })
-      expect([src.n_episodes, src.seeds.length]).toEqual([LANGUAGE.n_episodes, LANGUAGE.n_seeds])
+      // each cell again from the raw per-seed rates, without the seeds that reuse a training scene
+      for (const [k, v] of Object.entries(cells)) {
+        const kept = src.cells[k].per_seed.filter((_: number, i: number) => !dropped_seeds[k].includes(src.cells[k].seeds[i])) as number[]
+        const m = kept.reduce((p, q) => p + q, 0) / kept.length
+        expect(v.n_seeds, k).toBe(kept.length)
+        expect(v.success_rate, k).toBeCloseTo(m, 12)
+        expect(v.success_std, k).toBeCloseTo(Math.sqrt(kept.reduce((p, q) => p + (q - m) ** 2, 0) / (kept.length - 1)), 12)
+      }
     }
   })
   it('pins the numbers on screen', () => {
-    expect([LANGUAGE.n_episodes, LANGUAGE.n_seeds]).toEqual([20, 5])
+    expect(LANGUAGE.n_episodes).toBe(20)
+    const n = Object.values(LANGUAGE.cells).flatMap((c) => Object.values(c.cells).map((v) => v.n_seeds))
+    expect([Math.min(...n), Math.max(...n)]).toEqual(LANGUAGE.n_seeds_range)
     const r = (e: 'minilm' | 'hash' | 'minilm_nofilm') => LANGUAGE.splits.map((s) => cell(e, s).success_rate.toFixed(3))
-    expect(r('minilm')).toEqual(['0.110', '0.097', '0.027'])
-    expect(r('hash')).toEqual(['0.092', '0.073', '0.027'])
-    expect(r('minilm_nofilm')).toEqual(['0.137', '0.110', '0.033'])
+    expect(r('minilm')).toEqual(['0.102', '0.098', '0.036'])
+    expect(r('hash')).toEqual(['0.083', '0.065', '0.029'])
+    expect(r('minilm_nofilm')).toEqual(['0.127', '0.099', '0.029'])
     // score() reproduces the source summary from its cells
     for (const e of LANGUAGE.encoders) for (const sp of LANGUAGE.splits) {
       expect(score(e, sp, 'all').rate).toBeCloseTo(cell(e, sp).success_rate, 12)
@@ -35,11 +45,11 @@ describe('language split data', () => {
     for (const e of LANGUAGE.encoders) expect(score(e, 'combo', 'noReach')).toEqual(score(e, 'combo', 'all'))
     expect(LANGUAGE.splits.map((sp) => score('minilm', sp, 'all').n)).toEqual([9, 9, 3])
     const nr = (e: 'minilm' | 'hash' | 'minilm_nofilm') => LANGUAGE.splits.map((sp) => score(e, sp, 'noReach').rate.toFixed(3))
-    expect(nr('minilm')).toEqual(['0.042', '0.027', '0.027'])
-    expect(nr('hash')).toEqual(['0.017', '0.018', '0.027'])
-    expect(nr('minilm_nofilm')).toEqual(['0.033', '0.027', '0.033'])
-    expect(Math.round(kept('minilm', 'all') * 100)).toBe(24)
-    expect(Math.round(kept('minilm', 'noReach') * 100)).toBe(64)
+    expect(nr('minilm')).toEqual(['0.044', '0.033', '0.036'])
+    expect(nr('hash')).toEqual(['0.015', '0.017', '0.029'])
+    expect(nr('minilm_nofilm')).toEqual(['0.026', '0.019', '0.029'])
+    expect(Math.round(kept('minilm', 'all') * 100)).toBe(35)
+    expect(Math.round(kept('minilm', 'noReach') * 100)).toBe(81)
   })
 })
 
@@ -67,8 +77,8 @@ describe('the check question is true', () => {
     for (const [k, v] of Object.entries(t)) if (k !== 'reach') expect(t.reach, k).toBeGreaterThan(v)
     expect(Object.keys(cell('minilm', 'combo').cells).some((k) => k.startsWith('reach:'))).toBe(false)
   })
-  it('hash is higher on combo than on seen without reach, but only inside the seed spread', () => {
-    const [seen, combo] = [score('hash', 'seen', 'noReach'), score('hash', 'combo', 'noReach')]
+  it.each(['hash', 'minilm_nofilm'] as const)('%s is higher on combo than on seen without reach, but only inside the seed spread', (e) => {
+    const [seen, combo] = [score(e, 'seen', 'noReach'), score(e, 'combo', 'noReach')]
     expect(combo.rate).toBeGreaterThan(seen.rate)
     expect(combo.rate - seen.rate).toBeLessThan(seen.sd + combo.sd)
   })

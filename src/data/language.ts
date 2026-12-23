@@ -3,14 +3,15 @@ import raw from './language.json'
 export type Encoder = 'minilm' | 'hash' | 'minilm_nofilm'
 export type Split = 'seen' | 'paraphrase' | 'combo'
 export type Tasks = 'all' | 'noReach'
-type Rate = { success_rate: number; success_std: number }
+type Rate = { success_rate: number; success_std: number; n_seeds: number }
 type Cell = { success_rate: number; success_std_mean: number; by_task: Record<string, number>; cells: Record<string, Rate> }
 export const LANGUAGE = raw as {
   _source: { repo: string; commit: string; files: string[] }
   encoders: Encoder[]
   splits: Split[]
   n_episodes: number
-  n_seeds: number
+  /** Fewest and most evaluation seeds in a cell: seeds whose scenes were also training scenes are left out. */
+  n_seeds_range: number[]
   cells: Record<`${Encoder}_${Split}`, Cell>
 }
 export const cell = (e: Encoder, s: Split) => LANGUAGE.cells[`${e}_${s}`]
