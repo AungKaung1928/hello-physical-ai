@@ -77,6 +77,10 @@ Checks: `npm test` (tests that read the sibling arm repos are skipped when those
 `npm run build`. The two browser checks, `node scripts/verify.mjs` and `node scripts/clicks.mjs`, need the build and a Chrome
 (`CHROME=/path/to/chrome` if it is not on PATH).
 
+`scripts/export_replay.py` reads one file of the public dataset
+[lerobot/svla_so100_pickplace](https://huggingface.co/datasets/lerobot/svla_so100_pickplace), `data/chunk-000/file-000.parquet`,
+and a clone of so-arm100-sim. The command is at the top of the script.
+
 ## Arm model
 
 The 3D replay loads Three.js and the [SO-ARM100 visual meshes](public/so100/NOTICE.txt) only in chapter 2.
