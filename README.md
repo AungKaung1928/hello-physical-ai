@@ -58,8 +58,9 @@ chapter 1 reads `runs/real2sim_fit.json` and `runs/real2sim_transfer.json`, chap
 `runs/real2sim_fit.json` and `so_arm100_sim/real_replay.py` (above), chapter 3 reads `runs/real2sim_spread.json`, the
 arm model and the physics settings in `so_arm100_sim/dr.py`, and chapter 4 reads `runs/expert_success*.json` with the same physics settings.
 Chapter 5 reads `runs/eval_bc_act_lift*.json` from [so-arm100-il](https://github.com/AungKaung1928/so-arm100-il),
-chapter 6 `runs/dr_ab.json` from [so-arm100-rl](https://github.com/AungKaung1928/so-arm100-rl),
+chapter 6 `runs/dr_ab.json` and `runs/dr_ab_centred_lag_vs_centred.json` (arm D) from [so-arm100-rl](https://github.com/AungKaung1928/so-arm100-rl),
 chapters 7 and 8 `runs/act_cpp.json` and `runs/eval_policy_*_s0_*.json` from [so-arm100-vla](https://github.com/AungKaung1928/so-arm100-vla).
+The 20 Hz control rate in chapter 7 is read from `so_arm100_sim/env.py` in so-arm100-sim.
 
 ## Arm model
 

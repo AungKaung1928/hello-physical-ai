@@ -60,3 +60,16 @@ describe('README ch 8 claim stays inside the spread', () => {
     expect(md).toContain('than on seen (0.017), a gap inside the seed spread')
   })
 })
+
+// "Where the numbers come from" must name every run file a data file records, so a reader can find the source.
+describe('README source list', () => {
+  it('names every run file the data files record', () => {
+    for (const d of [R2S, REPLAY, SPREAD, EXPERT, ACT, DRAB, DRBD, EDGE]) for (const file of d._source.files) {
+      const name = file.replace(/expert_success\w*\.json/, 'expert_success*.json').replace(/eval_bc_act_lift\w*\.json/, 'eval_bc_act_lift*.json')
+      if (name !== 'docs/DETAILS.md' && !name.includes('assets/')) expect(readme, file).toContain(name)
+    }
+    expect(readme).toContain(EDGE._source.control_hz_from.file)
+    expect(readme).toContain(`${EDGE.control_hz} Hz control rate`)
+    for (const file of LANGUAGE._source.files) expect(file).toMatch(/^runs\/eval_policy_\w+_s0_\w+\.json$/)
+  })
+})
