@@ -62,6 +62,21 @@ chapter 6 `runs/dr_ab.json` and `runs/dr_ab_centred_lag_vs_centred.json` (arm D)
 chapters 7 and 8 `runs/act_cpp.json` and `runs/eval_policy_*_s0_*.json` from [so-arm100-vla](https://github.com/AungKaung1928/so-arm100-vla).
 The 20 Hz control rate in chapter 7 is read from `so_arm100_sim/env.py` in so-arm100-sim.
 
+## Run it
+
+Node 22 or newer, no GPU.
+
+```bash
+git clone <this repo URL>
+cd hello-physical-ai
+npm ci          # first time only
+npm run dev     # http://localhost:5173
+```
+
+Checks: `npm test` (tests that read the sibling arm repos are skipped when those are not next to this folder), `npm run lint`,
+`npm run build`. The two browser checks, `node scripts/verify.mjs` and `node scripts/clicks.mjs`, need the build and a Chrome
+(`CHROME=/path/to/chrome` if it is not on PATH).
+
 ## Arm model
 
 The 3D replay loads Three.js and the [SO-ARM100 visual meshes](public/so100/NOTICE.txt) only in chapter 2.
