@@ -2,6 +2,7 @@ import { execFileSync } from 'node:child_process'
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
+import { STRINGS } from '../i18n'
 import { AXIS, EXPERT, vsNominal } from './expert'
 
 // Sibling source repo on the author's machine; CI has no copy, so the cross-check skips there.
@@ -17,6 +18,15 @@ describe('expert success data', () => {
     }
     const dr = show('so_arm100_sim/dr.py')
     for (const [p, o] of Object.entries(EXPERT.overrides)) expect(dr).toMatch(new RegExp(`"${p}":\\s*${o.replace(/[{}.]/g, '\\$&')},`))
+  })
+  it.skipIf(!existsSync(SRC))('the intro names every task whose target spot the seed draws: push and pick_place (env.py reset)', () => {
+    const reset = show('so_arm100_sim/env.py').split('def reset')[1].split('\n    def ')[0]
+    const branch = (kind: string) => reset.split(kind)[1].split(/\n        el(?:if|se)/)[0]
+    expect(branch('kind == "push"')).toContain('self.rng.uniform')
+    expect(branch('# pick_place')).toContain('self._sample_xy')
+    for (const kind of ['kind == "reach"', 'kind == "lift"']) expect(branch(kind)).not.toMatch(/rng|_sample_xy/)
+    expect(STRINGS.en.seeds.intro).toContain('for push and pick_place the target spot')
+    expect(STRINGS.ja.seeds.intro).toContain('push と pick_place では目標地点')
   })
   it('pins the numbers on screen', () => {
     expect(EXPERT.cells['lift/small'].success_rate.toFixed(2)).toBe('0.73')

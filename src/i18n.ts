@@ -44,7 +44,7 @@ const en = {
   seeds: {
     nav: 'Is the gap real or seed noise?',
     title: 'Is the gap real, or seed noise?',
-    intro: 'A scripted expert (hand-written controller, no learning) ran each task under nominal physics (the default simulator settings) and under changed physics. Each cell (one task under one physics setting) is 100 episodes on each of 5 random seeds (a seed fixes the random start of every episode: the arm start pose, the cube position and angle, and for push the target spot). A gap only counts if it is wider than the seed spread: here, the two mean ± 1 std (standard deviation) bands do not touch.',
+    intro: 'A scripted expert (hand-written controller, no learning) ran each task under nominal physics (the default simulator settings) and under changed physics. Each cell (one task under one physics setting) is 100 episodes on each of 5 random seeds (a seed fixes the random start of every episode: the arm start pose, the cube position and angle, and for push and pick_place the target spot). A gap only counts if it is wider than the seed spread: here, the two mean ± 1 std (standard deviation) bands do not touch.',
     physLabel: 'Physics',
     axis: 'success rate per seed',
     seeds: 'seeds shown',
@@ -191,7 +191,7 @@ const ja: Strings = {
   seeds: {
     nav: '差は本物か、シードのばらつきか？',
     title: '差は本物か、それともシードのばらつきか？',
-    intro: 'スクリプト制御のエキスパート（手書きの制御器、学習なし）で各タスクを既定の物理と変更した物理の下で実行した。各セル（1 つのタスク × 1 つの物理設定）は乱数シード 5 個それぞれで 100 エピソード（シードは各エピソードのランダムな初期状態を固定する: アームの初期姿勢、キューブの位置と角度、push では目標地点）。差として数えるのは、シードのばらつきより大きい場合だけ: ここでは平均 ± 1 標準偏差の帯どうしが重ならないこと。',
+    intro: 'スクリプト制御のエキスパート（手書きの制御器、学習なし）で各タスクを既定の物理と変更した物理の下で実行した。各セル（1 つのタスク × 1 つの物理設定）は乱数シード 5 個それぞれで 100 エピソード（シードは各エピソードのランダムな初期状態を固定する: アームの初期姿勢、キューブの位置と角度、push と pick_place では目標地点）。差として数えるのは、シードのばらつきより大きい場合だけ: ここでは平均 ± 1 標準偏差の帯どうしが重ならないこと。',
     physLabel: '物理',
     axis: 'シードごとの成功率',
     seeds: '表示中のシード',
