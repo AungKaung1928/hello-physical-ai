@@ -208,7 +208,7 @@ const en = {
     col: { smokeTrain: 'smoke, training pairs', smokeHeld: 'smoke, held-out pairs', grasp: 'grasps, closed loop', changed: 'action weights changed' },
     notRun: 'not run',
     check: 'Check: switch to new layouts and step through the runs. In run 4, the lift error is 4.30° on training demos and 10.28° on new layouts, where holding still scores 12.39°. The smoke check counts 4 of 12 for run 3 and 2 of 12 for run 4, one episode per pair. Can those two counts say which run is better? What would you measure next, and on how many episodes?',
-    limit: 'Not measured: a success rate for any fine-tuned run. The smoke check is one episode per pair, and the closed-loop check (8 episodes per run: 4 tasks, each on one new layout, at two replanning intervals) never grasped the cube. Run 1 was scored on 6 action chunks per dot, from other episodes than runs 2 to 4 (15 chunks), so its dots compare only loosely with theirs. Also not separated: which of the three changes in the second run helped. Nothing here ran on a real arm.',
+    limit: 'Not measured: a success rate for any fine-tuned run. The smoke check is one episode per pair, and the closed-loop check (8 episodes per run: 4 tasks, each on one new layout, at two replanning intervals) never grasped the cube. Run 1 was scored on 6 action chunks per dot, from other episodes and under another MuJoCo version than runs 2 to 4 (15 chunks), so its dots compare only loosely with theirs. Also not separated: which of the three changes in the second run helped. Nothing here ran on a real arm.',
   },
 }
 type Strings = typeof en
@@ -420,7 +420,7 @@ const ja: Strings = {
     col: { smokeTrain: 'スモーク、学習した組', smokeHeld: 'スモーク、ホールドアウトの組', grasp: '把持、閉ループ', changed: '変化した行動部分の重み' },
     notRun: '未実施',
     check: '確認: 新しい配置に切り替えて、実行を順に見よう。実行 4 の lift の誤差は、学習デモ上で 4.30°、新しい配置では 10.28° で、そこでの静止の誤差は 12.39°。スモークチェックは実行 3 が 12 回中 4 回、実行 4 が 12 回中 2 回の成功で、どれも組ごとに 1 エピソード。この二つの数で、どちらの実行が良いと言えるか？ 次に何を、何エピソードで測るか？',
-    limit: '測っていないこと: ファインチューニングした実行の成功率。スモークチェックは組ごとに 1 エピソードで、閉ループの確認（実行ごとに 8 エピソード: 4 タスクそれぞれ新しい配置一つで、再計画の間隔を二通り）では一度もキューブをつかめなかった。実行 1 は点ごとに 6 個の行動チャンクで、実行 2 から 4（15 個）とは別のエピソードで測ったので、その点は大まかにしか比べられない。二回目の実行の三つの変更のうち、どれが効いたのかも切り分けていない。実機のアームでは何も動かしていない。',
+    limit: '測っていないこと: ファインチューニングした実行の成功率。スモークチェックは組ごとに 1 エピソードで、閉ループの確認（実行ごとに 8 エピソード: 4 タスクそれぞれ新しい配置一つで、再計画の間隔を二通り）では一度もキューブをつかめなかった。実行 1 は点ごとに 6 個の行動チャンクで、実行 2 から 4（15 個）とは別のエピソード、別の MuJoCo バージョンで測ったので、その点は大まかにしか比べられない。二回目の実行の三つの変更のうち、どれが効いたのかも切り分けていない。実機のアームでは何も動かしていない。',
   },
 }
 

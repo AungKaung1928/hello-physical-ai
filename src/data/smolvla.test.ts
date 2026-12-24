@@ -41,6 +41,7 @@ describe('SmolVLA fine-tune data', () => {
         expect({ ...r.err[t][w], joint_peak: e.joint_peak }, `run ${r.id} ${t} ${w}`).toEqual(e)
         expect(chunks).toBe(r.chunks)
       }
+      expect(r.mujoco).toBe(m.mujoco)
       const cells = Object.assign({}, ...f.smoke.map((s) => read(s).cells))
       expect(r.smoke).toEqual({ training: count(cells, 'seen'), held_out: count(cells, 'combo') })
       const cl = (Object.values(m.closed_loop) as { success: boolean; grasped: boolean; closest_cm: number }[][]).flat()
@@ -98,6 +99,12 @@ describe('the chapter text is true', () => {
     const c = STRINGS[l].smolvla
     expect(c.intro).toContain('Kaggle')
     expect(c.check).toContain(c.where.new)
+  })
+  it('run 1 was scored under another MuJoCo version than runs 2 to 4, as the limit text says', () => {
+    expect(new Set(SMOLVLA.runs.slice(1).map((r) => r.mujoco)).size).toBe(1)
+    expect(SMOLVLA.runs[0].mujoco).not.toBe(SMOLVLA.runs[1].mujoco)
+    expect(STRINGS.en.smolvla.limit).toContain('another MuJoCo version')
+    expect(STRINGS.ja.smolvla.limit).toContain('別の MuJoCo バージョン')
   })
   it('one description per run', () => {
     expect(STRINGS.en.smolvla.what).toHaveLength(SMOLVLA.runs.length)

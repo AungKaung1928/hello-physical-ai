@@ -147,7 +147,8 @@
      5.2
     ]
    },
-   "expert_changed": 0.5453
+   "expert_changed": 0.5453,
+   "mujoco": "4.1.0"
   },
   {
    "id": 2,
@@ -221,7 +222,8 @@
      6.0
     ]
    },
-   "expert_changed": 1.0
+   "expert_changed": 1.0,
+   "mujoco": "3.13.0"
   },
   {
    "id": 3,
@@ -295,7 +297,8 @@
      6.0
     ]
    },
-   "expert_changed": 1.0
+   "expert_changed": 1.0,
+   "mujoco": "3.13.0"
   },
   {
    "id": 4,
@@ -369,7 +372,8 @@
      5.7
     ]
    },
-   "expert_changed": null
+   "expert_changed": null,
+   "mujoco": "3.13.0"
   }
  ]
 }

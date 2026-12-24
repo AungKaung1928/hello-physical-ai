@@ -6,6 +6,8 @@ type Run = {
   id: number
   /** Action chunks averaged per (task, where) cell. */
   chunks: number
+  /** MuJoCo version the diagnostic of this run was scored under. */
+  mujoco: string
   err: Record<string, Record<Where, Err>>
   /** One episode per (task, colour) pair: [successes, episodes]. */
   smoke: { training: number[]; held_out: number[] }
