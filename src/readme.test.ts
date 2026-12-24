@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { ACT, teacher } from './data/act'
+import { AUDIT, firstClear, set as auditSet } from './data/audit'
 import { DRAB, DRBD, paired } from './data/drab'
 import { EDGE, periodMs, range } from './data/edge'
 import { EXPERT, cell as expert } from './data/expert'
@@ -45,6 +46,8 @@ const EXPECTED: Record<string, string[]> = {
     ...(['seen', 'paraphrase', 'combo'] as const).map((s) => f(score('minilm', s, 'all').rate, 3)),
     f(lang('minilm', 'seen').by_task.reach, 3), f(score('minilm', 'seen', 'noReach').rate, 3), f(score('minilm', 'combo', 'noReach').rate, 3),
     f(score('hash', 'combo', 'noReach').rate, 3), f(score('hash', 'seen', 'noReach').rate, 3)],
+  9: [DEF(9), String(auditSet('svla_so100_stacking').flagged.length), String(auditSet('svla_so100_stacking').episodes),
+    f(auditSet('svla_so100_stacking').drop!.mean_percent_of_l1, 2), f(100 * AUDIT.frac, 0), String(firstClear(auditSet('svla_so100_stacking'))), String(AUDIT.draws)],
 }
 
 const readme = readFileSync(join(import.meta.dirname, '../README.md'), 'utf8')
@@ -55,7 +58,7 @@ const nums = (s: string) => (s.match(/\d+(?:\.\d+)?/g) ?? []).sort()
 describe('README numbers come from the data', () => {
   it.each(paras.map((p) => [key(p), p]))('paragraph %s', (k, p) => expect(nums(p)).toEqual([...(EXPECTED[k] ?? [])].sort()))
   it('every chapter has a README paragraph', () => {
-    expect(paras.map(key).filter((k) => /^\d+$/.test(k))).toEqual(['1', '2', '3', '4', '5', '6', '7', '8'])
+    expect(paras.map(key).filter((k) => /^\d+$/.test(k))).toEqual(['1', '2', '3', '4', '5', '6', '7', '8', '9'])
   })
 })
 

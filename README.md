@@ -55,6 +55,11 @@ task and colour pairs never trained together. The combo split holds no reach cel
 combo, and the hashed-words encoder scores higher on combo (0.029) than on seen (0.015), a gap inside the seed spread, so the combo drop is mostly
 the task mix, not the words.
 
+Chapter 9 asks whether the demonstrations an audit flags as broken hurt a policy. On a public stacking recording the
+audit flags 5 of 56 episodes (too short, or standing still). Dropping them makes a linear policy's held-out action error
+0.27 % worse, a change inside the noise band, while delaying the commands of 20 % of the clean demos by 3 frames puts the
+error above the band in all 10 random draws. This is offline action error, not a success rate on a robot.
+
 ## Where the numbers come from
 
 No number is typed in by hand. Each data file in `src/data/` records its source repo, file and commit in `_source`,
@@ -66,6 +71,8 @@ Chapter 5 reads `runs/eval_bc_act_lift*.json` from [so-arm100-il](https://github
 chapter 6 `runs/dr_ab.json` and `runs/dr_ab_centred_lag_vs_centred.json` (arm D) from [so-arm100-rl](https://github.com/AungKaung1928/so-arm100-rl),
 chapters 7 and 8 `runs/act_cpp.json`, `runs/eval_policy_*_s0_*.json` and `runs/scene_overlap.json` from [so-arm100-vla](https://github.com/AungKaung1928/so-arm100-vla).
 The 20 Hz control rate in chapter 7 is read from `so_arm100_sim/env.py` in so-arm100-sim.
+Chapter 9 reads `runs/*_audit.json`, `runs/*_drop.json`, `runs/*_draws.json` and `runs/svla_so100_stacking_nonlinear.json` from
+[robot-demo-audit](https://github.com/AungKaung1928/robot-demo-audit), and the flag rule from its `drop_test.py`.
 
 ## Run it
 

@@ -1,0 +1,277 @@
+{
+ "_source": {
+  "repo": "robot-demo-audit",
+  "commit": "2f503d8baedf04ed34d34036897c9721e4c418dc",
+  "files": [
+   "runs/svla_so100_stacking_audit.json",
+   "runs/svla_so100_stacking_drop.json",
+   "runs/svla_so100_stacking_draws.json",
+   "runs/svla_so100_sorting_audit.json",
+   "runs/svla_so100_sorting_drop.json",
+   "runs/svla_so100_sorting_draws.json",
+   "runs/svla_so100_pickplace_audit.json",
+   "runs/svla_so100_pickplace_drop.json",
+   "runs/svla_so100_pickplace_draws.json",
+   "runs/svla_so101_pickplace_audit.json",
+   "runs/svla_so101_pickplace_drop.json",
+   "runs/svla_so101_pickplace_draws.json",
+   "drop_test.py",
+   "draws_check.py",
+   "runs/svla_so100_stacking_nonlinear.json"
+  ]
+ },
+ "rule": {
+  "min_frames": 30,
+  "max_idle_fraction": 0.5
+ },
+ "band_std": 2,
+ "frac": 0.2,
+ "draws": 10,
+ "datasets": [
+  {
+   "id": "svla_so100_stacking",
+   "episodes": 56,
+   "flagged": [
+    {
+     "episode": 20,
+     "length": 1,
+     "idle_fraction": 0.0
+    },
+    {
+     "episode": 37,
+     "length": 14,
+     "idle_fraction": 0.0
+    },
+    {
+     "episode": 38,
+     "length": 28,
+     "idle_fraction": 0.9643
+    },
+    {
+     "episode": 39,
+     "length": 434,
+     "idle_fraction": 0.9977
+    },
+    {
+     "episode": 55,
+     "length": 141,
+     "idle_fraction": 0.9929
+    }
+   ],
+   "clean_l1": 0.9303,
+   "band": 0.0139,
+   "drop": {
+    "pairs": 1000,
+    "gap": 0.0026,
+    "mean": 0.0025,
+    "ci95": [
+     0.0003,
+     0.0058
+    ],
+    "mean_percent_of_l1": 0.27
+   },
+   "delays": [
+    {
+     "shift": 1,
+     "above_band": 0,
+     "gap_mean": 0.002,
+     "gap_min": 0.0001,
+     "gap_max": 0.0032
+    },
+    {
+     "shift": 2,
+     "above_band": 4,
+     "gap_mean": 0.0136,
+     "gap_min": 0.0098,
+     "gap_max": 0.0161
+    },
+    {
+     "shift": 3,
+     "above_band": 10,
+     "gap_mean": 0.035,
+     "gap_min": 0.0291,
+     "gap_max": 0.0399
+    },
+    {
+     "shift": 5,
+     "above_band": 10,
+     "gap_mean": 0.0994,
+     "gap_min": 0.0888,
+     "gap_max": 0.1118
+    }
+   ],
+   "mse": [
+    2.4287,
+    2.4318,
+    2.4641,
+    2.53,
+    2.7637
+   ]
+  },
+  {
+   "id": "svla_so100_sorting",
+   "episodes": 52,
+   "flagged": [
+    {
+     "episode": 8,
+     "length": 339,
+     "idle_fraction": 0.9971
+    },
+    {
+     "episode": 23,
+     "length": 51,
+     "idle_fraction": 0.9804
+    }
+   ],
+   "clean_l1": 0.7756,
+   "band": 0.0065,
+   "drop": {
+    "pairs": 1000,
+    "gap": 0.0008,
+    "mean": 0.0008,
+    "ci95": [
+     0.0003,
+     0.0015
+    ],
+    "mean_percent_of_l1": 0.11
+   },
+   "delays": [
+    {
+     "shift": 1,
+     "above_band": 0,
+     "gap_mean": 0.0042,
+     "gap_min": 0.0038,
+     "gap_max": 0.0046
+    },
+    {
+     "shift": 2,
+     "above_band": 10,
+     "gap_mean": 0.0195,
+     "gap_min": 0.018,
+     "gap_max": 0.0213
+    },
+    {
+     "shift": 3,
+     "above_band": 10,
+     "gap_mean": 0.0464,
+     "gap_min": 0.0425,
+     "gap_max": 0.0508
+    },
+    {
+     "shift": 5,
+     "above_band": 10,
+     "gap_mean": 0.1256,
+     "gap_min": 0.1148,
+     "gap_max": 0.1367
+    }
+   ],
+   "mse": [
+    1.229,
+    1.2393,
+    1.2735,
+    1.3362,
+    1.5392
+   ]
+  },
+  {
+   "id": "svla_so100_pickplace",
+   "episodes": 50,
+   "flagged": [],
+   "clean_l1": 0.7126,
+   "band": 0.0051,
+   "drop": null,
+   "delays": [
+    {
+     "shift": 1,
+     "above_band": 0,
+     "gap_mean": 0.0023,
+     "gap_min": 0.0017,
+     "gap_max": 0.003
+    },
+    {
+     "shift": 2,
+     "above_band": 10,
+     "gap_mean": 0.0153,
+     "gap_min": 0.0121,
+     "gap_max": 0.0191
+    },
+    {
+     "shift": 3,
+     "above_band": 10,
+     "gap_mean": 0.0398,
+     "gap_min": 0.0317,
+     "gap_max": 0.0498
+    },
+    {
+     "shift": 5,
+     "above_band": 10,
+     "gap_mean": 0.1153,
+     "gap_min": 0.0927,
+     "gap_max": 0.1423
+    }
+   ],
+   "mse": [
+    1.1376,
+    1.1473,
+    1.1844,
+    1.2538,
+    1.483
+   ]
+  },
+  {
+   "id": "svla_so101_pickplace",
+   "episodes": 50,
+   "flagged": [],
+   "clean_l1": 1.3061,
+   "band": 0.0116,
+   "drop": null,
+   "delays": [
+    {
+     "shift": 1,
+     "above_band": 0,
+     "gap_mean": -0.0149,
+     "gap_min": -0.0168,
+     "gap_max": -0.0119
+    },
+    {
+     "shift": 2,
+     "above_band": 0,
+     "gap_mean": -0.0107,
+     "gap_min": -0.0165,
+     "gap_max": -0.0034
+    },
+    {
+     "shift": 3,
+     "above_band": 6,
+     "gap_mean": 0.0151,
+     "gap_min": 0.0027,
+     "gap_max": 0.0309
+    },
+    {
+     "shift": 5,
+     "above_band": 10,
+     "gap_mean": 0.1256,
+     "gap_min": 0.0941,
+     "gap_max": 0.1623
+    }
+   ],
+   "mse": [
+    4.1799,
+    4.21,
+    4.3367,
+    4.578,
+    5.4582
+   ]
+  }
+ ],
+ "nonlinear_drop": {
+  "dataset": "svla_so100_stacking",
+  "pairs": 400,
+  "mean": 0.0003,
+  "ci95": [
+   -0.0021,
+   0.0025
+  ],
+  "mean_percent_of_l1": 0.04
+ }
+}

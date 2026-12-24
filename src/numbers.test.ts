@@ -8,6 +8,7 @@ import { LANGUAGE, cell, score } from './data/language'
 import { EXPERT, vsNominal } from './data/expert'
 import { DELAYS, REPLAY } from './data/replay'
 import { HERO_DELAY } from './chapters/heroLoop'
+import { AUDIT, firstClear, set } from './data/audit'
 import { SPREAD, outsideCount, secondBelow, secondKp } from './data/spread'
 
 // Every number in the English text, string by string. Each is either computed from a data file or marked DEF:
@@ -18,6 +19,8 @@ const f = (x: number, d: number) => x.toFixed(d)
 const laggySteps = JSON.parse(EXPERT.overrides.laggy).latency as number
 const lag = paired('laggy')
 const seeds = DRAB.train_seeds
+const stack = set('svla_so100_stacking')
+const so101 = set('svla_so101_pickplace')
 
 const EXPECTED: Record<string, string[]> = {
   '.real2sim.intro': [DEF(100)],
@@ -52,6 +55,12 @@ const EXPECTED: Record<string, string[]> = {
   '.language.intro': [String(LANGUAGE.n_episodes), ...LANGUAGE.n_seeds_range.map(String), DEF(1)],
   '.language.check': [f(cell('minilm', 'seen').by_task.reach, 3), ...(['seen', 'combo'] as const).map((sp) => f(score('minilm', sp, 'all').rate, 3)),
     ...(['seen', 'combo'] as const).map((sp) => f(score('minilm', sp, 'noReach').rate, 3))],
+  '.audit.intro': [String(AUDIT.rule.min_frames), DEF(100), String(stack.flagged.length), String(stack.episodes), f(100 * AUDIT.frac, 0),
+    ...stack.delays.map((d) => String(d.shift)), String(AUDIT.draws), String(AUDIT.band_std)],
+  '.audit.sets.svla_so101_pickplace': [DEF(101)],
+  '.audit.interval': [DEF(95)],
+  '.audit.check': [f(stack.drop!.mean_percent_of_l1, 2), String(firstClear(stack)), DEF(101), ...so101.delays.filter((d) => d.gap_mean < 0).map((d) => String(d.shift))],
+  '.audit.limit': [...stack.drop!.ci95.map((x) => f(x, 4)), String(stack.drop!.pairs), ...AUDIT.nonlinear_drop.ci95.map((x) => f(Math.abs(x), 4)), DEF(101), DEF(0)],
 }
 
 const leaves = (v: unknown, p = ''): [string, string][] =>

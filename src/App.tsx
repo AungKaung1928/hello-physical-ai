@@ -8,6 +8,7 @@ import { Imitation } from './chapters/Imitation'
 import { DrAB } from './chapters/DrAB'
 import { Edge } from './chapters/Edge'
 import { Language } from './chapters/Language'
+import { Audit } from './chapters/Audit'
 import { HomeHero } from './chapters/HomeHero'
 
 export const CHAPTERS = [
@@ -19,6 +20,7 @@ export const CHAPTERS = [
   { id: 'drab', nav: (t: Strings) => t.drab.nav, View: DrAB },
   { id: 'edge', nav: (t: Strings) => t.edge.nav, View: Edge },
   { id: 'language', nav: (t: Strings) => t.language.nav, View: Language },
+  { id: 'audit', nav: (t: Strings) => t.audit.nav, View: Audit },
 ] as const
 const chapterFromHash = () => Math.max(0, CHAPTERS.findIndex((c) => '#' + c.id === location.hash))
 
