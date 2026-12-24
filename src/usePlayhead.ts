@@ -9,8 +9,11 @@ export function stepCursor(x: number, d: number, last: number): number {
 const reduced = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches
 
 /** Shared time cursor 0..last that plays on mount. Reduced motion: still frame at `last`, no autoplay. */
-/** Keys every chapter instrument answers: Right / Left step one frame, Space plays or pauses. */
-export function keyAction(key: string): 1 | -1 | 'toggle' | null {
+/** Keys every chapter instrument answers: Right / Left step one frame, Space plays or pauses.
+ * On the timeline slider itself Up / Down step one frame too: a range input moves on all four arrows, and its own
+ * step (0.01 of a frame, for smooth playback) would make Up / Down look dead. Elsewhere Up / Down scroll the page. */
+export function keyAction(key: string, onSlider = false): 1 | -1 | 'toggle' | null {
+  if (onSlider && (key === 'ArrowUp' || key === 'ArrowDown')) return key === 'ArrowUp' ? 1 : -1
   return key === 'ArrowRight' ? 1 : key === 'ArrowLeft' ? -1 : key === ' ' ? 'toggle' : null
 }
 
@@ -41,7 +44,7 @@ export function usePlayhead(last: number, speed: number, pauseAt = last) {
   const scrub = (v: number) => { setPlaying(false); setCursor(v) }
   const onKey = (e: React.KeyboardEvent) => {
     if (e.key === ' ' && e.target instanceof HTMLButtonElement) return
-    const a = keyAction(e.key)
+    const a = keyAction(e.key, e.target instanceof HTMLInputElement && e.target.type === 'range')
     if (a === null) return
     e.preventDefault()
     if (a === 'toggle') toggle()

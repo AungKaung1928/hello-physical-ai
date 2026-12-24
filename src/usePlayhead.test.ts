@@ -28,6 +28,11 @@ describe('keyboard', () => {
     expect([keyAction('ArrowRight'), keyAction('ArrowLeft'), keyAction(' '), keyAction('Tab'), keyAction('Enter')])
       .toEqual([1, -1, 'toggle', null, null])
   })
+  it('on the timeline slider Up / Down step a frame like Right / Left; off the slider they are left to the page', () => {
+    expect([keyAction('ArrowUp', true), keyAction('ArrowDown', true)]).toEqual([1, -1])
+    expect([keyAction('ArrowUp'), keyAction('ArrowDown')]).toEqual([null, null])
+    expect([keyAction('ArrowRight', true), keyAction('ArrowLeft', true), keyAction(' ', true), keyAction('Home', true)]).toEqual([1, -1, 'toggle', null])
+  })
   it('every chapter instrument is focusable and wired to the shared key handler', () => {
     const dir = join(import.meta.dirname, 'chapters')
     const src = readdir(dir).map((f) => readFileSync(join(dir, f), 'utf8')).join('\n')
