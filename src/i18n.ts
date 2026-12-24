@@ -39,6 +39,7 @@ const en = {
     episode: 'episode',
     outsideLabel: 'episodes outside the band',
     check: 'Check: with the default DR, all 20 real friction fits sit above the band. What does a policy trained on that band never see, and why does widening only frictionloss fix it?',
+    limit: 'Limit: this is a single recording. A second public recording of the same kind of arm (stacking), fitted the same way, puts kp below both bands in 19 of 20 episodes (×0.36 to ×0.78). Neither DR config covers it.',
   },
   seeds: {
     nav: 'Is the gap real or seed noise?',
@@ -185,6 +186,7 @@ const ja: Strings = {
     episode: 'エピソード',
     outsideLabel: '帯の外のエピソード',
     check: '確認: 既定の DR では、実機の摩擦同定 20 個すべてが帯より上にある。この帯で学習した方策が一度も見ないものは何か？ なぜ frictionloss だけを広げれば解決するのか？',
+    limit: '限界: これは単一の記録にすぎない。同じ種類のアームの別の公開記録（積み上げ）を同じ方法で同定すると、20 エピソード中 19 で kp が両方の帯より下になる（×0.36〜×0.78）。どちらの DR 設定もこの記録をカバーしない。',
   },
   seeds: {
     nav: '差は本物か、シードのばらつきか？',

@@ -2,7 +2,7 @@ import { execFileSync } from 'node:child_process'
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { AXIS_MAX, PARAMS, SPREAD, factor, outsideCount } from './spread'
+import { AXIS_MAX, PARAMS, SPREAD, factor, outsideCount, secondBelow, secondKp } from './spread'
 
 // Sibling source repo on the author's machine; CI has no copy, so the cross-check skips there.
 const SRC = join(import.meta.dirname, '../../../ml/so-arm100-sim')
@@ -15,6 +15,10 @@ describe('spread data', () => {
     expect(SPREAD.episodes).toEqual(src.episodes)
     expect(SPREAD.kp).toEqual(col('kp'))
     expect(SPREAD.frictionloss).toEqual(col('frictionloss'))
+    const second = JSON.parse(show('runs/real2sim_spread_stacking.json'))
+    expect(SPREAD.second.episodes).toEqual(second.episodes)
+    expect(SPREAD.second.kp).toEqual(second.per_episode.map((e: number[]) => e[second.params.indexOf('kp')]))
+    expect(second.params).toEqual(src.params)
     const xml = show('so_arm100_sim/assets/trs_so_arm100/so_arm100.xml')
     expect(xml).toContain(`kp="${SPREAD.nominal.kp}"`)
     expect(xml).toContain(`frictionloss="${SPREAD.nominal.frictionloss}"`)
@@ -38,6 +42,12 @@ describe('spread data', () => {
     expect(SPREAD.dr.real_informed.frictionloss[1]).toBeGreaterThan(SPREAD.dr.default.frictionloss[1])
   })
 
+  it('the limit is true: on the second recording kp sits below both DR bands in 19 of 20 episodes (x0.36 to x0.78)', () => {
+    expect(SPREAD.second.kp).toHaveLength(SPREAD.second.episodes.length)
+    expect([secondBelow, secondKp.length]).toEqual([19, 20])
+    expect([Math.min(...secondKp).toFixed(2), Math.max(...secondKp).toFixed(2)]).toEqual(['0.36', '0.78'])
+    expect(SPREAD.dr.real_informed.kp).toEqual(SPREAD.dr.default.kp)
+  })
   it('one fit per episode per param, and every DR band runs low to high', () => {
     for (const p of PARAMS) {
       expect(SPREAD[p].length, p).toBe(SPREAD.episodes.length)

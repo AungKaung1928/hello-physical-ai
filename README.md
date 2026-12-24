@@ -23,7 +23,8 @@ the dataset); its `_source` records the so-arm100-sim commit, the dataset hash a
 
 Chapter 3 asks whether domain randomization covers the real arm. The joint friction refitted on each of 20 real
 episodes alone comes out at 2.13 to 2.96 times the simulator value, so all 20 fall outside the default randomization
-range (up to 2.0 times). The real-informed range (up to 3.5 times) covers all of them.
+range (up to 2.0 times). The real-informed range (up to 3.5 times) covers all of them. That holds for this one recording:
+on a second public recording (stacking) the refitted motor gain is below both ranges in 19 of 20 episodes.
 
 Chapter 4 asks whether a success-rate gap is real or seed noise. A scripted expert, 100 episodes on each of 5 seeds:
 a smaller cube drops lift from 0.93 to 0.73, beyond the seed spread, while push stays inside the spread under every
@@ -56,7 +57,7 @@ the task mix, not the words.
 No number is typed in by hand. Each data file in `src/data/` records its source repo, file and commit in `_source`,
 and a vitest test pins every number shown on screen. From [so-arm100-sim](https://github.com/AungKaung1928/so-arm100-sim):
 chapter 1 reads `runs/real2sim_fit.json` and `runs/real2sim_transfer.json`, chapter 2 is regenerated from
-`runs/real2sim_fit.json` and `so_arm100_sim/real_replay.py` (above), chapter 3 reads `runs/real2sim_spread.json`, the
+`runs/real2sim_fit.json` and `so_arm100_sim/real_replay.py` (above), chapter 3 reads `runs/real2sim_spread.json`, `runs/real2sim_spread_stacking.json`, the
 arm model and the physics settings in `so_arm100_sim/dr.py`, and chapter 4 reads `runs/expert_success*.json` with the same physics settings.
 Chapter 5 reads `runs/eval_bc_act_lift*.json` from [so-arm100-il](https://github.com/AungKaung1928/so-arm100-il),
 chapter 6 `runs/dr_ab.json` and `runs/dr_ab_centred_lag_vs_centred.json` (arm D) from [so-arm100-rl](https://github.com/AungKaung1928/so-arm100-rl),

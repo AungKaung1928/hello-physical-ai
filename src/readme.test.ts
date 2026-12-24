@@ -8,7 +8,7 @@ import { EXPERT, cell as expert } from './data/expert'
 import { LANGUAGE, cell as lang, score } from './data/language'
 import { R2S, mean } from './data/real2sim'
 import { DELAYS, REPLAY, meanErr } from './data/replay'
-import { SPREAD, factor } from './data/spread'
+import { SPREAD, factor, secondBelow, secondKp } from './data/spread'
 
 // The README chapter paragraphs repeat numbers from the data, so they are held to the same rule as the app text:
 // every number is computed from a data file or marked DEF (fixed by definition: chapter index, SO-ARM100 name, p50/p99).
@@ -26,7 +26,7 @@ const EXPECTED: Record<string, string[]> = {
   1: [DEF(1), f(mean(pp[0]), 3), f(mean(pp.at(-1)!), 3)],
   2: [DEF(2), String(REPLAY.real_deg.length), String(DELAYS[0]), String(DELAYS.at(-1)), f(meanErr(DELAYS[0]), 3), f(meanErr(DELAYS.at(-1)!), 3), DEF(100)],
   3: [DEF(3), String(fric.length), f(Math.min(...fric), 2), f(Math.max(...fric), 2), String(fric.length),
-    f(SPREAD.dr.default.frictionloss[1], 1), f(SPREAD.dr.real_informed.frictionloss[1], 1)],
+    f(SPREAD.dr.default.frictionloss[1], 1), f(SPREAD.dr.real_informed.frictionloss[1], 1), String(secondBelow), String(secondKp.length)],
   4: [DEF(4), String(EXPERT.n_episodes), String(expert('lift', 'nominal').per_seed.length),
     f(expert('lift', 'nominal').success_rate, 2), f(expert('lift', 'small').success_rate, 2)],
   5: [DEF(5), f(ACT.cells.nominal.success_rate, 2), f(ACT.cells.real_fit.success_rate, 2), laggySteps,

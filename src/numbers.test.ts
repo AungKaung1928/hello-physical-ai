@@ -7,7 +7,7 @@ import { EDGE, periodMs, range } from './data/edge'
 import { LANGUAGE, cell, score } from './data/language'
 import { EXPERT, vsNominal } from './data/expert'
 import { DELAYS, REPLAY } from './data/replay'
-import { SPREAD, outsideCount } from './data/spread'
+import { SPREAD, outsideCount, secondBelow, secondKp } from './data/spread'
 
 // Every number in the English text, string by string. Each is either computed from a data file or marked DEF:
 // fixed by definition (p50 / p99, mean ± 1 std, the 5 % level, ×1 = the simulator value, stage index, the SO-ARM100 name).
@@ -32,6 +32,7 @@ const EXPECTED: Record<string, string[]> = {
   '.replay.peakLesson': [String(DELAYS.at(-1))],
   '.spread.intro': [String(SPREAD.episodes.length), DEF(1)],
   '.spread.check': [String(outsideCount('default'))],
+  '.spread.limit': [String(secondBelow), String(secondKp.length), f(Math.min(...secondKp), 2), f(Math.max(...secondKp), 2)],
   '.seeds.intro': [String(EXPERT.n_episodes), String(EXPERT.cells['lift/nominal'].per_seed.length), DEF(1)],
   '.seeds.check': [f(-vsNominal('lift', 'small').delta, 2)],
   '.imitation.intro': [String(ACT.n_episodes), String(EXPERT.cells['lift/nominal'].per_seed.length), String(ACT.seeds.length)],
