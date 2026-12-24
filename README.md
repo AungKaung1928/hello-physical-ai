@@ -13,7 +13,7 @@ Text in English and Japanese.
 
 Chapter 1 asks whether the simulator matches the real arm. Fitting the joint offsets and the motor and friction
 parameters cuts the mean held-out tracking error on the pick-and-place data from 0.370° to 0.294°. Elbow stays the
-worst joint, on the fit task and on a new stacking task.
+worst joint, on the fit task and on a second, stacking dataset (its own offsets, the pick-and-place motor fit).
 
 Chapter 2, Ghost Arm, replays one held-out real episode (473 frames). A transparent simulated arm follows the recorded
 motion. Playback pauses at the largest joint error. The automatic camera looks down when the base rotation differs most.

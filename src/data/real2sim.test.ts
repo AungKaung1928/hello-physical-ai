@@ -16,6 +16,9 @@ describe('real2sim data', () => {
       expect(R2S.sets[set].stages).toEqual(KEYS.map((k) => src[k]))
       expect(R2S.sets[set].heldout_episodes).toEqual(src.heldout_episodes)
       expect(R2S.sets[set].fitted).toEqual(src.fitted)
+      expect(R2S.sets[set].train_episodes).toEqual(src.train_episodes)
+      expect(R2S.sets[set].offset_at_bound).toEqual(src.offset_at_bound)
+      if (set === 'stacking') expect(src.dynamics_from).toBe(files.pickplace)
     }
   })
   it('pins the numbers on screen', () => {
@@ -37,6 +40,14 @@ describe('real2sim data', () => {
   })
   it('the check question is true: Elbow is the worst joint after the full fit on both tasks', () => {
     for (const s of Object.values(R2S.sets)) expect(R2S.joints[s.stages[2].indexOf(Math.max(...s.stages[2]))]).toBe('Elbow')
+  })
+  it('the text is true: Elbow offset on its search bound in both fits, held-out episodes not in the fit, one motor fit for both sets', () => {
+    const elbow = R2S.joints.indexOf('Elbow')
+    for (const s of Object.values(R2S.sets)) {
+      expect(s.offset_at_bound[elbow]).toBe(true)
+      expect(s.heldout_episodes.filter((e) => s.train_episodes.includes(e))).toEqual([])
+    }
+    expect(R2S.sets.stacking.fitted).toEqual(R2S.sets.pickplace.fitted)
   })
   it('_source names the files the data came from', () => {
     expect(R2S._source.commit).toMatch(/^[0-9a-f]{40}$/)

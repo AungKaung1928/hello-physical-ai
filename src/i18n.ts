@@ -14,9 +14,9 @@ const en = {
   real2sim: {
     nav: 'Does the sim match the real arm?',
     title: 'Does the simulator match the real arm?',
-    intro: 'A real SO-ARM100 arm was driven by recorded commands. The same commands were replayed in MuJoCo (a physics simulator), and the joint angles were compared. Tracking error = mean absolute angle difference, in degrees, on held-out episodes (episodes the fit never saw). Fitting = searching for simulator settings that make the replay match the real log: first the joint offsets (the constant angle between the real servo reading and the simulator zero), then the motor and friction parameters (gain = how hard the servo pulls toward its target, damping = resistance that grows with speed, armature = extra rotor inertia felt at the joint).',
+    intro: 'A public dataset recorded a real SO-ARM100 arm while a person operated it: the commands sent to the arm and the joint angles it reached. The same commands were replayed in MuJoCo (a physics simulator), and the joint angles were compared. Tracking error = mean absolute angle difference, in degrees, on held-out episodes (episodes the fit never saw). Fitting = searching for simulator settings that make the replay match the real log: first the joint offsets (the constant angle between the real servo reading and the simulator zero), then the motor and friction parameters (gain = how hard the servo pulls toward its target, damping = resistance that grows with speed, armature = extra rotor inertia felt at the joint). The stacking data is a second recording: its offsets were fitted again on its own episodes, and the motor and friction values were carried over unchanged from pick-and-place.',
     setLabel: 'Data',
-    sets: { pickplace: 'pick-and-place (fit task)', stacking: 'stacking (new task)' },
+    sets: { pickplace: 'pick-and-place (fit task)', stacking: 'stacking (second dataset)' },
     stages: [
       'Stage 0: default physics, mid-range joint offsets',
       'Stage 1: joint offsets fitted',
@@ -27,7 +27,7 @@ const en = {
     worst: 'Worst joint now',
     meanLabel: 'Mean over joints',
     log: 'Event log',
-    check: 'Check: after the full fit, Elbow is still the worst joint on both tasks. Offsets only shift the zero angle; why can a constant shift not remove an error that changes with load?',
+    check: 'Check: after the full fit, Elbow is still the worst joint on both tasks, and in both fits the Elbow offset stopped at the edge of its search range. A wrong zero angle and a servo that sags under load would both leave an Elbow error. What extra measurement would tell the two apart?',
   },
   spread: {
     nav: 'Does training cover the real arm?',
@@ -160,9 +160,9 @@ const ja: Strings = {
   real2sim: {
     nav: 'シミュレータは実機と一致するか？',
     title: 'シミュレータは実機アームと一致するか？',
-    intro: '実機の SO-ARM100 を記録済みの指令で動かした。同じ指令を物理シミュレータ MuJoCo で再生し、関節角を比較する。追従誤差 = 角度差の絶対値の平均（度）。評価はホールドアウトのエピソード（同定に使っていないエピソード）で行う。同定 = 再生が実機ログに合うようにシミュレータの設定を探すこと: まず関節オフセット（実機サーボの読み値とシミュレータのゼロとの一定の角度差）、次にモータと摩擦のパラメータ（ゲイン = サーボが目標角へ引き戻す強さ、減衰 = 速さに比例する抵抗、アーマチュア = 関節に加わるモータ回転子の慣性）。',
+    intro: '公開データセットに、人が操作した実機 SO-ARM100 の記録がある: アームに送った指令と、実際に到達した関節角。同じ指令を物理シミュレータ MuJoCo で再生し、関節角を比較する。追従誤差 = 角度差の絶対値の平均（度）。評価はホールドアウトのエピソード（同定に使っていないエピソード）で行う。同定 = 再生が実機ログに合うようにシミュレータの設定を探すこと: まず関節オフセット（実機サーボの読み値とシミュレータのゼロとの一定の角度差）、次にモータと摩擦のパラメータ（ゲイン = サーボが目標角へ引き戻す強さ、減衰 = 速さに比例する抵抗、アーマチュア = 関節に加わるモータ回転子の慣性）。積み上げのデータは別の記録で、オフセットはそのデータ自身のエピソードで同定し直し、モータと摩擦の値はピック＆プレースの同定結果をそのまま使った。',
     setLabel: 'データ',
-    sets: { pickplace: 'ピック＆プレース（同定に使ったタスク）', stacking: '積み上げ（新しいタスク）' },
+    sets: { pickplace: 'ピック＆プレース（同定に使ったタスク）', stacking: '積み上げ（別のデータセット）' },
     stages: [
       '段階 0: 既定の物理パラメータ、関節オフセットは可動域の中央',
       '段階 1: 関節オフセットを同定',
@@ -173,7 +173,7 @@ const ja: Strings = {
     worst: 'いま誤差が最大の関節',
     meanLabel: '関節平均',
     log: 'イベントログ',
-    check: '確認: 全同定の後も、両タスクで最悪の関節は Elbow のまま。オフセットはゼロ角をずらすだけ。負荷で変わる誤差を一定のずれで消せないのはなぜか？',
+    check: '確認: 全同定の後も、両タスクで最悪の関節は Elbow のまま。どちらの同定でも Elbow のオフセットは探索範囲の端で止まった。ゼロ角のずれでも、負荷でたわむサーボでも、Elbow の誤差は残る。両者を見分けるには、どんな追加の計測が必要か？',
   },
   spread: {
     nav: '学習は実機をカバーしているか？',
