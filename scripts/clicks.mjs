@@ -44,7 +44,11 @@ try {
   let id = 0
   const pending = new Map()
   ws.onmessage = (m) => { const x = JSON.parse(m.data); if (x.id && pending.has(x.id)) { pending.get(x.id)(x); pending.delete(x.id) } }
+  // Chrome can exit before it answers (always possible for Browser.close). A call with no answer would wait for ever
+  // and the preview server child keeps Node alive, so a closed socket fails every waiting call and every later one.
+  ws.onclose = () => { for (const f of pending.values()) f({ error: { message: 'connection to Chrome closed' } }); pending.clear() }
   const send = (method, params = {}) => new Promise((res, rej) => {
+    if (ws.readyState !== WebSocket.OPEN) return rej(new Error(`${method}: connection to Chrome closed`))
     const n = ++id
     pending.set(n, (x) => (x.error ? rej(new Error(`${method}: ${x.error.message}`)) : res(x.result)))
     ws.send(JSON.stringify({ id: n, method, params }))
