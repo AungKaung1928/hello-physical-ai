@@ -29,6 +29,8 @@ function chrome(url, { size = '1280,1000', shot, reduce = false, budget = 2500 }
   let r = spawnSync(CHROME, [...args, url], { encoding: 'utf8', timeout: 60_000 })
   // A cold Chrome start returned an empty DOM once in 6 runs (2026-12-07); retry that case once, and say so.
   if (!shot && !r.stdout?.trim()) { console.log(`RETRY empty DOM: ${url}`); r = spawnSync(CHROME, [...args, url], { encoding: 'utf8', timeout: 60_000 }) }
+  // Same for a screenshot that was not written: with the 3D scene drawn in software one replay shot ran out of the 60 s on the CI runner (2026-12-24).
+  if (shot && !existsSync(join(OUT, shot))) { console.log(`RETRY no screenshot: ${url}`); r = spawnSync(CHROME, [...args, url], { encoding: 'utf8', timeout: 120_000 }) }
   const errors = (r.stderr ?? '').split('\n').filter((l) => /CONSOLE.*(Uncaught|Error)|Uncaught/.test(l))
   return { dom: r.stdout ?? '', errors }
 }
