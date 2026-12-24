@@ -19,8 +19,10 @@ if (!CHROME) throw new Error('no Chrome found: set CHROME=/path/to/chrome')
 const winPath = (p) => (CHROME.endsWith('.exe') ? spawnSync('wslpath', ['-w', p], { encoding: 'utf8' }).stdout.trim() : p)
 
 function chrome(url, { size = '1280,1000', shot, reduce = false, budget = 2500 } = {}) {
-  const args = ['--headless=new', '--disable-gpu', '--no-first-run', '--hide-scrollbars', `--window-size=${size}`,
-    `--virtual-time-budget=${budget}`, '--enable-logging=stderr', '--v=0']
+  // The two swiftshader flags: the home hero and the replay chapter draw with WebGL 2. A current Chrome on a machine with no GPU
+  // (the CI runner) gives a page no WebGL context unless software rendering is asked for; the hero check failed there (2026-12-24).
+  const args = ['--headless=new', '--disable-gpu', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--no-first-run', '--hide-scrollbars',
+    `--window-size=${size}`, `--virtual-time-budget=${budget}`, '--enable-logging=stderr', '--v=0']
   if (reduce) args.push('--force-prefers-reduced-motion')
   if (shot) args.push(`--screenshot=${winPath(join(OUT, shot))}`)
   else args.push('--dump-dom')
