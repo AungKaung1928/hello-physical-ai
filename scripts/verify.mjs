@@ -66,6 +66,23 @@ try {
     '#imitation': lastOf(data('expert.json').cells['lift/nominal'].per_seed), '#drab': lastOf(data('dr_ab.json').train_seeds),
     '#edge': lastOf(data('edge.json').rounds), '#language': lastOf(data('language.json').splits),
   }
+  // Home screen (no chapter in the address): the Ghost Arm hero is there, its 3D scene is drawn, it moves without a click,
+  // and under reduced motion it holds one frame: the largest joint gap at the hero's delay (same rule as data/replay.ts worstMoment).
+  const ep = data('replay_ep40.json')
+  const heroDelay = Number((readFileSync(join(ROOT, 'src/chapters/heroLoop.ts'), 'utf8').match(/HERO_DELAY = (\d+)/) ?? [])[1])
+  let still = { frame: 0, gap: 0 }
+  ep.real_deg.forEach((r, f) => r.forEach((v, j) => { const g = Math.abs(ep.sim_by_delay[heroDelay].deg[f][j] - v); if (g > still.gap) still = { frame: f, gap: g } }))
+  const heroOf = (dom) => ({ frame: Number((dom.match(/id="hero"[^>]*data-frame="(\d+)"/) ?? [])[1] ?? NaN), ready: /<canvas[^>]*data-ready="true"/.test(dom), link: dom.includes('id="hero-open" href="#replay"') })
+  for (const lang of Object.keys(TITLES)) {
+    const { dom, errors } = chrome(`${BASE}?lang=${lang}`, { budget: 6000 })
+    const h = heroOf(dom)
+    check(h.link && h.ready, `${lang} home: Ghost Arm hero with its link, 3D scene drawn`)
+    check(h.frame > 0, `${lang} home: hero moves without a click (frame ${h.frame})`)
+    check(errors.length === 0, `${lang} home: no console error${errors.length ? ': ' + errors[0] : ''}`)
+  }
+  const stillHero = heroOf(chrome(BASE, { reduce: true, budget: 6000 }).dom)
+  check(stillHero.frame === still.frame && stillHero.ready, `reduced motion home: hero holds frame ${still.frame} (got ${stillHero.frame})`)
+  check(!chrome(BASE + '#real2sim', { budget: 1000 }).dom.includes('id="hero"'), 'a chapter address shows no hero')
   for (const hash of HASHES) {
     const c = cursorOf(chrome(BASE + hash, { reduce: true }).dom)
     check(c === LAST[hash], `reduced motion ${hash}: still frame at the last step (cursor ${c})`)

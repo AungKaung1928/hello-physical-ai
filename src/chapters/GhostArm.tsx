@@ -10,10 +10,12 @@ type Props = {
   delay: number
   peak: boolean
   lessonGap?: number
+  /** Home-screen version: no camera buttons, no lesson line, a lower canvas. */
+  compact?: boolean
   children: ReactNode
 }
 
-export function GhostArm({ r, c, frame, delay, peak, lessonGap, children }: Props) {
+export function GhostArm({ r, c, frame, delay, peak, lessonGap, compact, children }: Props) {
   const canvas = useRef<HTMLCanvasElement>(null)
   const [scene, setScene] = useState<ReturnType<typeof createScene>>()
   const [failed, setFailed] = useState(false)
@@ -48,15 +50,15 @@ export function GhostArm({ r, c, frame, delay, peak, lessonGap, children }: Prop
     if (!failed) scene?.update(frame, delay, overhead)
   }, [scene, failed, frame, delay, overhead])
 
-  if (failed) return <div className="arm-fallback">{children}<p className="keys">{c.fallback}</p></div>
+  if (failed) return <div className="arm-fallback">{children}{!compact && <p className="keys">{c.fallback}</p>}</div>
   return (
-    <div className="arm-studio">
+    <div className={compact ? 'arm-studio compact' : 'arm-studio'}>
       <div className="studio-head">
         <span>SO-ARM100</span>
-        <div className="seg" role="group" aria-label={c.camera}>
+        {!compact && <div className="seg" role="group" aria-label={c.camera}>
           {(['auto', 'side', 'top'] as const).map(mode =>
             <button key={mode} id={'camera-' + mode} aria-pressed={mode === camera} onClick={() => setCamera(mode)}>{c[mode]}</button>)}
-        </div>
+        </div>}
       </div>
       <canvas ref={canvas} role="img" aria-label={c.model} data-ready={!!scene} data-view={overhead ? 'top' : 'side'} />
       {scene && lessonGap !== undefined && <p className="view-lesson" role="status">

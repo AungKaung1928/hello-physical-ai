@@ -8,6 +8,7 @@ import { Imitation } from './chapters/Imitation'
 import { DrAB } from './chapters/DrAB'
 import { Edge } from './chapters/Edge'
 import { Language } from './chapters/Language'
+import { HomeHero } from './chapters/HomeHero'
 
 export const CHAPTERS = [
   { id: 'real2sim', nav: (t: Strings) => t.real2sim.nav, View: Real2Sim },
@@ -33,8 +34,10 @@ const LANG_NAME: Record<Lang, string> = { en: 'EN', ja: '日本語' }
 export function App() {
   const [lang, setLang] = useState<Lang>(initialLang)
   const [ch, setCh] = useState(chapterFromHash)
+  // Home screen = no chapter in the address: it carries the Ghost Arm hero above the chapter list.
+  const [home, setHome] = useState(() => location.hash === '')
   const t = STRINGS[lang]
-  useEffect(() => { const on = () => setCh(chapterFromHash()); addEventListener('hashchange', on); return () => removeEventListener('hashchange', on) }, [])
+  useEffect(() => { const on = () => { setCh(chapterFromHash()); setHome(location.hash === '') }; addEventListener('hashchange', on); return () => removeEventListener('hashchange', on) }, [])
   useEffect(() => { document.documentElement.lang = lang; document.title = t.title }, [lang, t.title])
   return (
     <div className="shell">
@@ -49,6 +52,7 @@ export function App() {
           ))}
         </div>
       </header>
+      {home && <HomeHero t={t} />}
       <nav aria-label={t.chapters} className="chapters">
         <select id="chapter-picker" className="chapter-picker" aria-label={t.chapters} value={CHAPTERS[ch].id} onChange={e => { location.hash = e.target.value }}>
           {CHAPTERS.map((c, i) => <option key={c.id} value={c.id}>{i + 1} · {c.nav(t)}</option>)}

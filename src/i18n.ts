@@ -9,6 +9,12 @@ const en = {
   play: 'Play',
   pause: 'Pause',
   keys: 'Left / Right: step  ·  Space: play',
+  hero: {
+    label: 'Ghost Arm: a recorded robot arm and its simulated twin',
+    caption: 'Solid arm: a real SO-ARM100, recorded (episode 40, 473 frames). Transparent arm: its MuJoCo twin, given the same commands 5 frames late.',
+    open: 'Open the full replay',
+    fallback: 'The 3D arm cannot be drawn in this browser.',
+  },
   noChange: 'no change: the default simulator settings',
   source: 'Source',
   real2sim: {
@@ -156,6 +162,12 @@ const ja: Strings = {
   play: '再生',
   pause: '一時停止',
   keys: '← / →: 1 ステップ移動  ·  Space: 再生',
+  hero: {
+    label: 'Ghost Arm: 記録した実機アームと、シミュレーション上の双子',
+    caption: '不透明なアーム: 実機の SO-ARM100 の記録 (エピソード 40、473 フレーム)。半透明のアーム: MuJoCo 上の双子で、同じ指令を 5 フレーム遅れて受け取る。',
+    open: '完全なリプレイを開く',
+    fallback: 'このブラウザでは 3D アームを描画できない。',
+  },
   noChange: '変更なし: 既定のシミュレータ設定',
   source: '出典',
   real2sim: {

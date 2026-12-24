@@ -67,6 +67,19 @@ try {
     await send('Emulation.setDeviceMetricsOverride', { width, height: 1600, deviceScaleFactor: 1, mobile: false })
     await open(BASE, 'h1')
     check((await js('innerWidth')) === width, `viewport ${width} px`)
+    // Home hero: canvas above the fold (phone 844 px, laptop 800 px tall), the box keeps its height while the scene loads,
+    // the frame advances, and the link opens chapter 2 (where the hero is gone).
+    const heroBox = () => js(`(() => { const h = document.querySelector('#hero .hero-stage'), c = document.querySelector('#hero canvas'); return [Math.round(h.getBoundingClientRect().height), c ? Math.round(c.getBoundingClientRect().bottom) : -1, Number(document.querySelector('#hero').dataset.frame ?? -1)] })()`)
+    const before = await heroBox()
+    await until('hero scene', () => js(`document.querySelector('#hero canvas')?.dataset.ready === 'true'`), 30000)
+    const a = await heroBox()
+    await sleep(700)
+    const b = await heroBox()
+    check(a[1] > 0 && a[1] <= (width === 390 ? 844 : 800), `${width} home: hero canvas above the fold (bottom ${a[1]} px)`)
+    check(before[0] === a[0], `${width} home: hero box keeps its height while loading (${before[0]} -> ${a[0]} px)`)
+    check(b[2] > a[2] || b[2] < 5, `${width} home: hero frame advances (${a[2]} -> ${b[2]})`)
+    await click('#hero-open')
+    check((await js(`location.hash + ' ' + !!document.querySelector('#hero')`)) === '#replay false', `${width} home: hero link opens #replay, hero gone there`)
     for (const lang of ['en', 'ja']) {
       for (const h of HASHES) {
         await open(`${BASE}?lang=${lang}#${h}`, `#${h}`)

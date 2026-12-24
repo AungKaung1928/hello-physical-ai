@@ -179,3 +179,11 @@ h2 { font-size: 1.25rem; }
 .view-lesson { padding: 4px 14px 10px; font-size: 14px; min-height: 4.2em; }
 .lag-estimate { display: grid; gap: 2px; font-size: 14px; font-variant-numeric: tabular-nums; }
 .lag-estimate span { color: var(--muted); font-size: 13px; }
+
+/* Home-screen Ghost Arm. The stage keeps the height of the compact studio (head + canvas) while the scene loads, so nothing below it moves. */
+.hero { display: grid; gap: 8px; }
+.hero-stage { display: grid; min-height: calc(clamp(190px, 28vw, 300px) + 30px); border-radius: 6px; background: linear-gradient(145deg,#fafbff,#dde4f1); }
+.arm-studio.compact canvas { height: clamp(190px, 28vw, 300px); }
+.arm-studio.compact .studio-head { min-height: 30px; box-sizing: border-box; padding-top: 10px; }
+.hero-caption { margin: 0; color: var(--muted); font-size: 14px; }
+.hero-caption a { color: inherit; }

@@ -7,6 +7,7 @@ import { EDGE, periodMs, range } from './data/edge'
 import { LANGUAGE, cell, score } from './data/language'
 import { EXPERT, vsNominal } from './data/expert'
 import { DELAYS, REPLAY } from './data/replay'
+import { HERO_DELAY } from './chapters/heroLoop'
 import { SPREAD, outsideCount, secondBelow, secondKp } from './data/spread'
 
 // Every number in the English text, string by string. Each is either computed from a data file or marked DEF:
@@ -23,6 +24,8 @@ const EXPECTED: Record<string, string[]> = {
   '.real2sim.stages.0': [DEF(0)],
   '.real2sim.stages.1': [DEF(1)],
   '.real2sim.stages.2': [DEF(2)],
+  '.hero.caption': [DEF(100), String(REPLAY.episode), String(REPLAY.real_deg.length), String(HERO_DELAY)],
+  '.hero.fallback': [DEF(3)],
   '.replay.intro': [String(REPLAY.episode), f((REPLAY.real_deg.length - 1) / REPLAY.fps, 2), String(REPLAY.fps)],
   '.replay.reconstruction': [DEF(3)],
   '.replay.model': [DEF(100), DEF(3)], // SO-ARM100, 3D
