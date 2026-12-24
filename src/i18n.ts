@@ -158,7 +158,7 @@ const en = {
     setLabel: 'Recording',
     sets: { svla_so100_stacking: 'stacking', svla_so100_sorting: 'sorting', svla_so100_pickplace: 'pick-place', svla_so101_pickplace: 'pick-place (SO-101)' },
     rowDrop: 'drop flagged',
-    rowDelay: '{n} frames late',
+    rowDelay: '{n}-frame delay',
     axis: 'Change in held-out action error; right = worse. Top row: without the flagged demos against with them, bar = interval of the paired test. Other rows: against no delay, bar = lowest to highest draw.',
     gapDrop: 'change in error, flagged demos dropped',
     gapDraws: 'change in error, mean of the draws',
