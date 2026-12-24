@@ -10,6 +10,7 @@ import { LANGUAGE, cell as lang, score } from './data/language'
 import { R2S, mean } from './data/real2sim'
 import { DELAYS, REPLAY, meanErr } from './data/replay'
 import { HERO_DELAY } from './chapters/heroLoop'
+import { WM, idx, mean as avg, value } from './data/worldmodel'
 import { SPREAD, factor, secondBelow, secondKp } from './data/spread'
 
 // The README chapter paragraphs repeat numbers from the data, so they are held to the same rule as the app text:
@@ -21,6 +22,7 @@ const fric = SPREAD.episodes.map((_, i) => factor('frictionloss', i))
 const lag = paired('laggy')
 const lagD = paired('laggy', DRBD)
 const pp = R2S.sets.pickplace.stages
+const fx2 = idx('friction_double')
 
 // docs/ghost-arm.gif: scripts/hero_frames.mjs takes every STEP-th episode frame, scripts/hero_gif.py shows each for FRAME_MS.
 const script = (f: string, name: string) => Number(readFileSync(join(import.meta.dirname, '../scripts', f), 'utf8').match(new RegExp(`${name} = (\\d+)`))![1])
@@ -48,6 +50,9 @@ const EXPECTED: Record<string, string[]> = {
     f(score('hash', 'combo', 'noReach').rate, 3), f(score('hash', 'seen', 'noReach').rate, 3)],
   9: [DEF(9), String(auditSet('svla_so100_stacking').flagged.length), String(auditSet('svla_so100_stacking').episodes),
     f(auditSet('svla_so100_stacking').drop!.mean_percent_of_l1, 2), f(100 * AUDIT.frac, 0), String(firstClear(auditSet('svla_so100_stacking'))), String(AUDIT.draws)],
+  10: [DEF(10), String(WM.members), String(WM.train_episodes), f(value(fx2, 'err', 'rel'), 2), f(value(fx2, 'dis', 'rel'), 2), ...WM.conditions[fx2].flagged!.map(String),
+    f(value(idx('reach'), 'dis', 'rel'), 2), f(value(idx('push'), 'dis', 'rel'), 2), DEF(100), String(WM.real.k), f(avg(WM.real.transfer_k10_deg.sim_mlp), 2),
+    f(avg(WM.real.transfer_k10_deg.zero), 2), f(avg(WM.real.twin_mlp_k10_deg), 3), f(avg(WM.real.real_mlp_k10_deg), 3)],
 }
 
 const readme = readFileSync(join(import.meta.dirname, '../README.md'), 'utf8')
@@ -58,7 +63,7 @@ const nums = (s: string) => (s.match(/\d+(?:\.\d+)?/g) ?? []).sort()
 describe('README numbers come from the data', () => {
   it.each(paras.map((p) => [key(p), p]))('paragraph %s', (k, p) => expect(nums(p)).toEqual([...(EXPECTED[k] ?? [])].sort()))
   it('every chapter has a README paragraph', () => {
-    expect(paras.map(key).filter((k) => /^\d+$/.test(k))).toEqual(['1', '2', '3', '4', '5', '6', '7', '8', '9'])
+    expect(paras.map(key).filter((k) => /^\d+$/.test(k))).toEqual(['1', '2', '3', '4', '5', '6', '7', '8', '9', '10'])
   })
 })
 
@@ -91,6 +96,7 @@ describe('README source list', () => {
     }
     expect(readme).toContain(EDGE._source.control_hz_from.file)
     expect(readme).toContain(`${EDGE.control_hz} Hz control rate`)
+    for (const file of WM._source.files) expect(readme, file).toContain(file)
     for (const file of LANGUAGE._source.files) expect(readme, file).toContain(file.replace(/eval_policy_\w+_s0_\w+\.json$/, 'eval_policy_*_s0_*.json'))
   })
 })

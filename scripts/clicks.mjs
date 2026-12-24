@@ -14,7 +14,7 @@ const PORT = 4797, DEBUG = 9237, BASE = `http://127.0.0.1:${PORT}/`
 const CHROME = [process.env.CHROME, 'google-chrome', 'chromium', 'chromium-browser'].filter(Boolean)
   .find((c) => (c.includes('/') ? spawnSync(c, ['--version']).status === 0 : spawnSync('which', [c]).status === 0))
 if (!CHROME) throw new Error('no Linux Chrome found: set CHROME=/path/to/chrome')
-const HASHES = ['real2sim', 'replay', 'spread', 'seeds', 'imitation', 'drab', 'edge', 'language', 'audit']
+const HASHES = ['real2sim', 'replay', 'spread', 'seeds', 'imitation', 'drab', 'edge', 'language', 'audit', 'worldmodel']
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 const until = async (what, f, ms = 15000) => {
   for (const t = Date.now(); ; await sleep(150)) {

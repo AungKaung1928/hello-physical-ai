@@ -47,7 +47,7 @@ writeFileSync(join(ROOT, 'dist/phone.html'), `<!doctype html><html><body style="
 const vite = spawn(join(ROOT, 'node_modules/.bin/vite'), ['preview', '--port', String(PORT), '--strictPort', '--host', '127.0.0.1'], { cwd: ROOT, stdio: 'ignore' })
 try {
   for (let i = 0; i < 50; i++) { try { await fetch(BASE); break } catch { await new Promise((r) => setTimeout(r, 200)) } }
-  const HASHES = ['#real2sim', '#replay', '#spread', '#seeds', '#imitation', '#drab', '#edge', '#language', '#audit']
+  const HASHES = ['#real2sim', '#replay', '#spread', '#seeds', '#imitation', '#drab', '#edge', '#language', '#audit', '#worldmodel']
   const TITLES = { en: 'From demonstrations to intelligent robots.', ja: 'デモンストレーションから、賢いロボットへ。' }
   for (const [lang, title] of Object.entries(TITLES)) {
     for (const hash of HASHES) {
@@ -68,6 +68,7 @@ try {
     '#imitation': lastOf(data('expert.json').cells['lift/nominal'].per_seed), '#drab': lastOf(data('dr_ab.json').train_seeds),
     '#edge': lastOf(data('edge.json').rounds), '#language': lastOf(data('language.json').splits),
     '#audit': data('audit.json').datasets[0].delays.length, // row 0 = drop, then one row per delay
+    '#worldmodel': lastOf(data('worldmodel.json').conditions),
   }
   // Home screen (no chapter in the address): the Ghost Arm hero is there, its 3D scene is drawn, it moves without a click,
   // and under reduced motion it holds one frame: the largest joint gap at the hero's delay (same rule as data/replay.ts worstMoment).

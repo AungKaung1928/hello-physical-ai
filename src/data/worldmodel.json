@@ -1,0 +1,95 @@
+{
+ "_source": {
+  "repo": "so-arm100-world-model",
+  "commit": "ea0ac7903b02109eee0e2e4a3b91c239ad05ce5d",
+  "files": [
+   "runs/slice2_ensemble.json",
+   "runs/slice4_friction.json",
+   "runs/slice8_residual_detector.json",
+   "runs/slice5_transfer.json",
+   "runs/slice5_twin.json",
+   "runs/slice5_real.json"
+  ]
+ },
+ "unit": "rad, joint positions",
+ "members": 5,
+ "train_episodes": 40,
+ "test_episodes": 10,
+ "conditions": [
+  {
+   "id": "trained",
+   "friction": 1,
+   "err_median": 0.0018184103640321594,
+   "dis_median": 0.0010608040298394385,
+   "flagged": [
+    1,
+    10
+   ]
+  },
+  {
+   "id": "friction_half",
+   "friction": 0.5,
+   "err_median": 0.0018661360993926382,
+   "dis_median": 0.0011121958686548551,
+   "flagged": [
+    1,
+    10
+   ]
+  },
+  {
+   "id": "friction_double",
+   "friction": 2,
+   "err_median": 0.0027260806843984802,
+   "dis_median": 0.0010283075005539776,
+   "flagged": [
+    10,
+    10
+   ]
+  },
+  {
+   "id": "reach",
+   "friction": null,
+   "err_median": 0.005074270910760226,
+   "dis_median": 0.0025993438324566614,
+   "flagged": null
+  },
+  {
+   "id": "push",
+   "friction": null,
+   "err_median": 0.010057901443646485,
+   "dis_median": 0.002966464778237774,
+   "flagged": null
+  }
+ ],
+ "real": {
+  "test_episodes": 12,
+  "seeds": 3,
+  "k": 10,
+  "inside_sim_range": 0.0,
+  "transfer_unit": "deg, 5 arm joints, 20 Hz",
+  "transfer_hz": 20,
+  "transfer_k10_deg": {
+   "zero": [
+    8.733396973973168,
+    8.658970310516839,
+    8.703978878379088
+   ],
+   "sim_mlp": [
+    13.419631862439546,
+    16.52038328623239,
+    9.608214509581764
+   ]
+  },
+  "fps": 30,
+  "twin_mlp_k10_deg": [
+   0.7662645142230505,
+   0.783311879490019,
+   0.7593629951826811
+  ],
+  "real_mlp_k10_deg": [
+   0.7231209028749025,
+   0.7206608366843178,
+   0.6556660186855797
+  ]
+ }
+}

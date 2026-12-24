@@ -1,0 +1,69 @@
+import { execFileSync } from 'node:child_process'
+import { existsSync } from 'node:fs'
+import { join } from 'node:path'
+import { describe, expect, it } from 'vitest'
+import { MODES, SIGNALS, WM, axisMax, idx, mean, value } from './worldmodel'
+
+// Sibling source repo on the author's machine; CI has no copy, so the cross-check skips there.
+const SRC = join(import.meta.dirname, '../../../ml/so-arm100-world-model')
+const show = (f: string) => JSON.parse(execFileSync('git', ['-C', SRC, 'show', `${WM._source.commit}:${f}`], { encoding: 'utf8' }))
+const fx2 = idx('friction_double')
+
+describe('world model data', () => {
+  it.skipIf(!existsSync(SRC))('matches the run files at the recorded commit', () => {
+    const s2 = show('runs/slice2_ensemble.json'), s4 = show('runs/slice4_friction.json'), s8 = show('runs/slice8_residual_detector.json')
+    expect([WM.members, WM.train_episodes, WM.test_episodes, WM.unit]).toEqual([s2.args.members, s2.args.train, s2.args.test, s2.unit])
+    // Slices 2 and 4 score the same ensemble: same training settings, and the same medians on the training conditions.
+    for (const k of ['task', 'train', 'test', 'members', 'epochs']) expect(s4.args[k], k).toBe(s2.args[k])
+    expect([s4.results.x1.err_median, s4.results.x1.dis_median]).toEqual([s2.ood.in_dist.err_median, s2.ood.in_dist.dis_median])
+    expect(s8.args.episodes).toBe(WM.test_episodes)
+    for (const c of WM.conditions) {
+      const src = c.friction === null ? s2.ood[`${c.id}:red`] : s4.results[`x${c.friction}`]
+      expect([c.err_median, c.dis_median], c.id).toEqual([src.err_median, src.dis_median])
+      const det = c.friction === null ? undefined : s8.results[`x${c.friction}`]
+      expect(c.flagged, c.id).toEqual(det ? [det.episode_alarms, det.episodes] : null)
+    }
+    const tr = show('runs/slice5_transfer.json'), tw = show('runs/slice5_twin.json'), re = show('runs/slice5_real.json')
+    const r = WM.real
+    expect([r.test_episodes, r.seeds, r.k, r.inside_sim_range, r.transfer_unit]).toEqual([tr.args.test_eps, tr.args.seeds, tr.args.k, tr.coverage.real_rows_inside_all, tr.unit])
+    expect(r.transfer_k10_deg).toEqual({ zero: tr.results.zero.k10, sim_mlp: tr.results['sim MLP'].k10 })
+    expect([r.fps, r.twin_mlp_k10_deg, r.real_mlp_k10_deg]).toEqual([re.fps, tw.results['twin MLP'].k10, re.results.mlp.k10])
+    // The twin and real-trained models share the test split, the number of splits and the rollout length.
+    for (const k of ['seeds', 'test_eps', 'k']) { expect(tw.args[k], k).toBe(re.args[k]); expect(tr.args[k], k).toBe(re.args[k]) }
+    expect(tw.unit).toContain(`${re.fps} fps`)
+  })
+  it('pins the numbers on screen', () => {
+    expect(WM.conditions.map((c) => c.id)).toEqual(['trained', 'friction_half', 'friction_double', 'reach', 'push'])
+    expect(WM.conditions.map((_, i) => SIGNALS.map((s) => value(i, s, 'abs').toFixed(2)))).toEqual(
+      [['1.82', '1.06'], ['1.87', '1.11'], ['2.73', '1.03'], ['5.07', '2.60'], ['10.06', '2.97']])
+    expect(WM.conditions.map((_, i) => SIGNALS.map((s) => value(i, s, 'rel').toFixed(2)))).toEqual(
+      [['1.00', '1.00'], ['1.03', '1.05'], ['1.50', '0.97'], ['2.79', '2.45'], ['5.53', '2.80']])
+    expect(WM.conditions.map((c) => c.flagged)).toEqual([[1, 10], [1, 10], [10, 10], null, null])
+    const r = WM.real
+    expect([mean(r.transfer_k10_deg.sim_mlp).toFixed(2), mean(r.transfer_k10_deg.zero).toFixed(2), mean(r.twin_mlp_k10_deg).toFixed(3), mean(r.real_mlp_k10_deg).toFixed(3)])
+      .toEqual(['13.18', '8.70', '0.770', '0.700'])
+  })
+  it('the check question is true: friction x2 raises the error and not the disagreement, the unseen tasks raise both', () => {
+    expect(value(fx2, 'err', 'rel')).toBeGreaterThan(1.4)
+    expect(value(fx2, 'dis', 'rel')).toBeLessThan(1)
+    for (const id of ['reach', 'push'] as const) for (const s of SIGNALS) expect(value(idx(id), s, 'rel'), `${id} ${s}`).toBeGreaterThan(2)
+    // The residual test flags every friction x2 episode, and one false alarm on the training conditions.
+    expect(WM.conditions[fx2].flagged).toEqual([10, 10])
+  })
+  it('the real-arm text is true', () => {
+    const r = WM.real
+    // Worse than predicting no motion in every split, and no real pose inside the simulated training range.
+    r.transfer_k10_deg.sim_mlp.forEach((v, i) => expect(v, `split ${i}`).toBeGreaterThan(r.transfer_k10_deg.zero[i]))
+    expect(r.inside_sim_range).toBe(0)
+    expect(r.transfer_unit).toContain(`${r.transfer_hz} Hz`)
+    expect(mean(r.twin_mlp_k10_deg)).toBeGreaterThan(mean(r.real_mlp_k10_deg))
+    for (const xs of [r.transfer_k10_deg.zero, r.transfer_k10_deg.sim_mlp, r.twin_mlp_k10_deg, r.real_mlp_k10_deg]) expect(xs).toHaveLength(r.seeds)
+  })
+  it('every bar fits the chart axis in both scales, and the row on the training conditions is the first one', () => {
+    expect(WM.conditions[0].friction).toBe(1)
+    for (const m of MODES) {
+      expect(axisMax(m)).toBeGreaterThan(0)
+      for (let i = 0; i < WM.conditions.length; i++) for (const s of SIGNALS) expect(value(i, s, m)).toBeGreaterThan(0)
+    }
+  })
+})

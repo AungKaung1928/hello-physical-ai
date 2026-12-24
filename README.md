@@ -60,6 +60,14 @@ audit flags 5 of 56 episodes (too short, or standing still). Dropping them makes
 0.27 % worse, a change inside the noise band, while delaying the commands of 20 % of the clean demos by 3 frames puts the
 error above the band in all 10 random draws. This is offline action error, not a success rate on a robot.
 
+Chapter 10 asks whether a learned world model (a network that predicts the arm's next joint positions) knows when
+it is wrong. For an ensemble of 5 networks trained on 40 simulated episodes, doubling the joint friction raises the
+median error to 1.50 times its trained value while the disagreement between the networks stays at 0.97 times, so the
+ensemble gives no warning; a test on the prediction residual flags 10 of 10 such episodes. On tasks it never saw, the
+disagreement does rise (2.45 and 2.80 times). On real SO-100 joints the simulator-trained model is worse than predicting
+no motion over 10 steps (13.18° against 8.70°); trained on a MuJoCo twin of the real commands it reaches 0.770° against
+0.700° for a model trained on the real episodes. A friction change on the real arm was not measured.
+
 ## Where the numbers come from
 
 No number is typed in by hand. Each data file in `src/data/` records its source repo, file and commit in `_source`,
@@ -73,6 +81,8 @@ chapters 7 and 8 `runs/act_cpp.json`, `runs/eval_policy_*_s0_*.json` and `runs/s
 The 20 Hz control rate in chapter 7 is read from `so_arm100_sim/env.py` in so-arm100-sim.
 Chapter 9 reads `runs/*_audit.json`, `runs/*_drop.json`, `runs/*_draws.json` and `runs/svla_so100_stacking_nonlinear.json` from
 [robot-demo-audit](https://github.com/AungKaung1928/robot-demo-audit), and the flag rule from its `drop_test.py`.
+Chapter 10 reads `runs/slice2_ensemble.json`, `runs/slice4_friction.json`, `runs/slice8_residual_detector.json`, `runs/slice5_transfer.json`,
+`runs/slice5_twin.json` and `runs/slice5_real.json` from [so-arm100-world-model](https://github.com/AungKaung1928/so-arm100-world-model).
 
 ## Run it
 

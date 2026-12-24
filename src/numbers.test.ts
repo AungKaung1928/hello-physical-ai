@@ -9,6 +9,7 @@ import { EXPERT, vsNominal } from './data/expert'
 import { DELAYS, REPLAY } from './data/replay'
 import { HERO_DELAY } from './chapters/heroLoop'
 import { AUDIT, firstClear, set } from './data/audit'
+import { WM, idx, mean, value } from './data/worldmodel'
 import { SPREAD, outsideCount, secondBelow, secondKp } from './data/spread'
 
 // Every number in the English text, string by string. Each is either computed from a data file or marked DEF:
@@ -21,6 +22,7 @@ const lag = paired('laggy')
 const seeds = DRAB.train_seeds
 const stack = set('svla_so100_stacking')
 const so101 = set('svla_so101_pickplace')
+const fx2 = idx('friction_double')
 
 const EXPECTED: Record<string, string[]> = {
   '.real2sim.intro': [DEF(100)],
@@ -61,6 +63,12 @@ const EXPECTED: Record<string, string[]> = {
   '.audit.interval': [DEF(95)],
   '.audit.check': [f(stack.drop!.mean_percent_of_l1, 2), String(firstClear(stack)), DEF(101), ...so101.delays.filter((d) => d.gap_mean < 0).map((d) => String(d.shift))],
   '.audit.limit': [...stack.drop!.ci95.map((x) => f(x, 4)), String(stack.drop!.pairs), ...AUDIT.nonlinear_drop.ci95.map((x) => f(Math.abs(x), 4)), DEF(101), DEF(0)],
+  '.worldmodel.intro': [String(WM.train_episodes), String(WM.members), String(WM.members), String(WM.conditions.length), String(WM.conditions[fx2].friction)],
+  '.worldmodel.residual': [String(WM.conditions[fx2].flagged![1]), String(WM.conditions[fx2].flagged![1])],
+  '.worldmodel.check': [String(WM.conditions[fx2].friction), f(value(fx2, 'err', 'rel'), 2), f(value(fx2, 'dis', 'rel'), 2), String(WM.members)],
+  '.worldmodel.real': [String(WM.real.test_episodes), DEF(100), String(WM.real.seeds), String(WM.real.k), f(mean(WM.real.transfer_k10_deg.sim_mlp), 2),
+    f(mean(WM.real.transfer_k10_deg.zero), 2), f(mean(WM.real.twin_mlp_k10_deg), 3), f(mean(WM.real.real_mlp_k10_deg), 3), String(WM.real.transfer_hz), String(WM.real.fps)],
+  '.worldmodel.limit': [String(WM.conditions.filter((k) => k.friction === null).length), String(WM.test_episodes)],
 }
 
 const leaves = (v: unknown, p = ''): [string, string][] =>
