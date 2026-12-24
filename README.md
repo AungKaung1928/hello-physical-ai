@@ -1,5 +1,8 @@
 # Hello Physical AI
 
+![Ghost Arm: a recorded robot arm and its transparent simulated twin](docs/ghost-arm.gif)
+The home screen of the [live app](https://hello-physical-ai.vercel.app/): a real SO-ARM100 recording (episode 40, 473 frames) and its MuJoCo twin, which gets the same commands 5 frames late. The loop plays at about 2 times real speed.
+
 **Live: https://hello-physical-ai.vercel.app**
 
 From demonstrations to intelligent robots. Understand how robots learn.

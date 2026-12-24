@@ -8,6 +8,7 @@ import { EXPERT, cell as expert } from './data/expert'
 import { LANGUAGE, cell as lang, score } from './data/language'
 import { R2S, mean } from './data/real2sim'
 import { DELAYS, REPLAY, meanErr } from './data/replay'
+import { HERO_DELAY } from './chapters/heroLoop'
 import { SPREAD, factor, secondBelow, secondKp } from './data/spread'
 
 // The README chapter paragraphs repeat numbers from the data, so they are held to the same rule as the app text:
@@ -20,8 +21,13 @@ const lag = paired('laggy')
 const lagD = paired('laggy', DRBD)
 const pp = R2S.sets.pickplace.stages
 
+// docs/ghost-arm.gif: scripts/hero_frames.mjs takes every STEP-th episode frame, scripts/hero_gif.py shows each for FRAME_MS.
+const script = (f: string, name: string) => Number(readFileSync(join(import.meta.dirname, '../scripts', f), 'utf8').match(new RegExp(`${name} = (\\d+)`))![1])
+const gifSpeed = script('hero_frames.mjs', 'STEP') / REPLAY.fps / (script('hero_gif.py', 'FRAME_MS') / 1000)
+
 const EXPECTED: Record<string, string[]> = {
   intro: [DEF(100)],
+  hero: [DEF(100), String(REPLAY.episode), String(REPLAY.real_deg.length), String(HERO_DELAY), String(Math.round(gifSpeed))],
   figure: [DEF(1), DEF(1)],
   1: [DEF(1), f(mean(pp[0]), 3), f(mean(pp.at(-1)!), 3)],
   2: [DEF(2), String(REPLAY.real_deg.length), String(DELAYS[0]), String(DELAYS.at(-1)), f(meanErr(DELAYS[0]), 3), f(meanErr(DELAYS.at(-1)!), 3), DEF(100)],
@@ -43,13 +49,25 @@ const EXPECTED: Record<string, string[]> = {
 
 const readme = readFileSync(join(import.meta.dirname, '../README.md'), 'utf8')
 const paras = readme.slice(0, readme.indexOf('## Where the numbers come from')).split(/\n\n+/).filter((p) => /\d/.test(p))
-const key = (p: string) => p.match(/^Chapter (\d+)/)?.[1] ?? (p.startsWith('![') ? 'figure' : 'intro')
+const key = (p: string) => p.match(/^Chapter (\d+)/)?.[1] ?? (p.startsWith('![Ghost Arm') ? 'hero' : p.startsWith('![') ? 'figure' : 'intro')
 const nums = (s: string) => (s.match(/\d+(?:\.\d+)?/g) ?? []).sort()
 
 describe('README numbers come from the data', () => {
   it.each(paras.map((p) => [key(p), p]))('paragraph %s', (k, p) => expect(nums(p)).toEqual([...(EXPECTED[k] ?? [])].sort()))
   it('every chapter has a README paragraph', () => {
     expect(paras.map(key).filter((k) => /^\d+$/.test(k))).toEqual(['1', '2', '3', '4', '5', '6', '7', '8'])
+  })
+})
+
+describe('README Ghost Arm GIF', () => {
+  const gif = readFileSync(join(import.meta.dirname, '../docs/ghost-arm.gif'))
+  it('is a GIF GitHub can show inline: at most 720 px wide, under 5 MB', () => {
+    expect(gif.subarray(0, 6).toString('latin1')).toBe('GIF89a')
+    expect(gif.readUInt16LE(6)).toBeLessThanOrEqual(720)
+    expect(gif.length).toBeLessThan(5e6)
+  })
+  it('plays at about the speed the caption says', () => {
+    expect(Math.abs(gifSpeed - Math.round(gifSpeed))).toBeLessThan(0.15)
   })
 })
 
