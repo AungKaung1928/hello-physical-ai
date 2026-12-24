@@ -31,6 +31,9 @@ describe('audit data', () => {
     }
     const { dataset, ...paired } = AUDIT.nonlinear_drop
     expect(paired).toEqual(JSON.parse(show(`runs/${dataset}_nonlinear.json`)).paired_drop)
+    const splits = JSON.parse(show(`runs/${AUDIT.drop_splits.dataset}_drop.json`)).held_out_splits
+    expect(AUDIT.drop_splits.gaps).toEqual(splits.rows.map((r: { delta_B_minus_A: number }) => r.delta_B_minus_A))
+    expect(AUDIT.drop_splits.null_count).toBe(splits.null_count)
     const dropTest = show('drop_test.py')
     expect(dropTest).toContain(`r["length"] < ${AUDIT.rule.min_frames} or r["idle_fraction"] > ${AUDIT.rule.max_idle_fraction}`)
     expect(dropTest).toContain(`SWEEP = (${AUDIT.datasets[0].delays.map((d) => d.shift).join(', ')})`)
@@ -67,6 +70,12 @@ describe('audit data', () => {
   it('the limit is true', () => {
     // Squared error rises with every delay on every recording.
     for (const s of AUDIT.datasets) for (let i = 1; i < s.mse.length; i++) expect(s.mse[i], `${s.id} ${i}`).toBeGreaterThan(s.mse[i - 1])
+    // The split shown has the largest gap of the 5, every split is inside the band rule, and one gap is negative.
+    const { gaps, null_count } = AUDIT.drop_splits
+    expect(Math.max(...gaps)).toBe(gaps[0])
+    expect(null_count).toBe(gaps.length)
+    expect(gaps.filter((g) => g < 0)).toHaveLength(1)
+    expect(gaps.slice(1).map((g) => signed(g, 4))).toEqual(['+0.0010', '+0.0009', '-0.0002', '+0.0019'])
     // The nonlinear policy's paired interval holds 0; the linear one's does not, on both recordings with flagged demos.
     expect(AUDIT.nonlinear_drop.ci95[0]).toBeLessThan(0)
     expect(AUDIT.nonlinear_drop.ci95[1]).toBeGreaterThan(0)

@@ -27,6 +27,8 @@ export const AUDIT = raw as {
   draws: number
   datasets: AuditSet[]
   nonlinear_drop: Paired & { dataset: string }
+  /** Plain gap of the drop test on each of the 5 disjoint held-out splits (the figure and the paired test use the first). */
+  drop_splits: { dataset: string; gaps: number[]; null_count: number }
 }
 export type SetId = string
 export const set = (id: SetId) => AUDIT.datasets.find((s) => s.id === id)!

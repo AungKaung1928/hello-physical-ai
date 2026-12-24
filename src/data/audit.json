@@ -273,5 +273,16 @@
    0.0025
   ],
   "mean_percent_of_l1": 0.04
+ },
+ "drop_splits": {
+  "dataset": "svla_so100_stacking",
+  "gaps": [
+   0.0027,
+   0.001,
+   0.0009,
+   -0.0002,
+   0.0019
+  ],
+  "null_count": 5
  }
 }

@@ -50,7 +50,7 @@ const EXPECTED: Record<string, string[]> = {
     f(lang('minilm', 'seen').by_task.reach, 3), f(score('minilm', 'seen', 'noReach').rate, 3), f(score('minilm', 'combo', 'noReach').rate, 3),
     f(score('hash', 'combo', 'noReach').rate, 3), f(score('hash', 'seen', 'noReach').rate, 3)],
   9: [DEF(9), String(auditSet('svla_so100_stacking').flagged.length), String(auditSet('svla_so100_stacking').episodes),
-    f(auditSet('svla_so100_stacking').drop!.mean_percent_of_l1, 2), f(100 * AUDIT.frac, 0), String(firstClear(auditSet('svla_so100_stacking'))), String(AUDIT.draws)],
+    f(auditSet('svla_so100_stacking').drop!.mean_percent_of_l1, 2), f(100 * AUDIT.frac, 0), String(firstClear(auditSet('svla_so100_stacking'))), String(AUDIT.draws), String(AUDIT.drop_splits.gaps.length)],
   10: [DEF(10), String(WM.members), String(WM.train_episodes), f(value(fx2, 'err', 'rel'), 2), f(value(fx2, 'dis', 'rel'), 2), ...WM.conditions[fx2].flagged!.map(String),
     f(value(idx('reach'), 'dis', 'rel'), 2), f(value(idx('push'), 'dis', 'rel'), 2), DEF(100), String(WM.real.k), f(avg(WM.real.transfer_k10_deg.sim_mlp), 2),
     f(avg(WM.real.transfer_k10_deg.zero), 2), f(avg(WM.real.twin_mlp_k10_deg), 3), f(avg(WM.real.real_mlp_k10_deg), 3)],

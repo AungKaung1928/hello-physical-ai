@@ -57,7 +57,7 @@ the task mix, not the words.
 
 Chapter 9 asks whether the demonstrations an audit flags as broken hurt a policy. On a public stacking recording the
 audit flags 5 of 56 episodes (too short, or standing still). Dropping them makes a linear policy's held-out action error
-0.27 % worse, a change inside the noise band, while delaying the commands of 20 % of the clean demos by 3 frames puts the
+0.27 % worse on the held-out split shown (the largest gap of 5 splits), a change inside the noise band, while delaying the commands of 20 % of the clean demos by 3 frames puts the
 error above the band in all 10 random draws. This is offline action error, not a success rate on a robot.
 
 Chapter 10 asks whether a learned world model (a network that predicts the arm's next joint positions) knows when

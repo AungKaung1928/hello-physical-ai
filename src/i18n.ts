@@ -169,8 +169,8 @@ const en = {
     bandLabel: 'noise band',
     flaggedLabel: 'flagged episodes',
     noFlag: 'nothing flagged, nothing to drop',
-    check: 'Check: the flagged stacking demos look the worst of all, yet dropping them moves the error by 0.27 %, and in the wrong direction. A delay of 3 frames, which nobody sees by looking at one episode, is above the band in every draw. Why can a very short or idle episode do so little to this policy, and a small time shift so much? Then pick pick-place (SO-101): there a delay of 1 or 2 frames lowers the error. Read the limit below before calling that a gain.',
-    limit: 'Limit: this is the action error of a linear policy on held-out data, not a success rate on a robot. The loss from dropping the flagged demos is small but its paired interval stays above 0 (+0.0003 to +0.0058 over 1000 paired redraws). A second policy in the source repo, with nonlinear features, shows no clear change (-0.0021 to +0.0025), so an effect this small depends on the model. On the SO-101 recording the lower error at short delays is in absolute error only: the squared error, which the fit minimizes, rises with every delay on every recording. The delays are injected, not found in the data, and no ACT or vision-language-action policy was trained.',
+    check: 'Check: the flagged stacking demos look the worst of all, yet dropping them moves the error by only 0.27 %, and upward on the held-out episodes used here. A delay of 3 frames, which nobody sees by looking at one episode, is above the band in every draw. Why can a very short or idle episode do so little to this policy, and a small time shift so much? Then pick pick-place (SO-101): there a delay of 1 or 2 frames lowers the error. Read the limit below before calling that a gain.',
+    limit: 'Limit: this is the action error of a linear policy on held-out data, not a success rate on a robot. The loss from dropping the flagged demos is small but its paired interval stays above 0 (+0.0003 to +0.0058 over 1000 paired redraws). That test redraws the training episodes only and uses one held-out split of 5, the one with the largest gap; on the other splits the plain gap is +0.0010, +0.0009, -0.0002 and +0.0019, each inside the noise band, so even the direction is not the same on every split. A second policy in the source repo, with nonlinear features, shows no clear change (-0.0021 to +0.0025), so an effect this small depends on the model. On the SO-101 recording the lower error at short delays is in absolute error only: the squared error, which the fit minimizes, rises with every delay on every recording. The delays are injected, not found in the data, and no ACT or vision-language-action policy was trained.',
   },
   worldmodel: {
     nav: 'Does a world model know when it is wrong?',
@@ -381,8 +381,8 @@ const ja: Strings = {
     bandLabel: 'ノイズの帯',
     flaggedLabel: '印の付いたエピソード',
     noFlag: '印なし、除くものがない',
-    check: '確認: 積み重ねの記録で印の付いたデモは最も悪く見えるのに、除いても誤差は 0.27 % しか動かず、しかも悪い方向である。3 フレームの遅れは、エピソードを 1 つ眺めても誰にも見えないが、すべての引き直しで帯を超える。とても短い、または止まったままのエピソードがこの方策にほとんど影響せず、小さな時間のずれが大きく影響するのはなぜか？ 次に ピック&プレース (SO-101) を選ぶ。そこでは 1、2 フレームの遅れで誤差が下がる。それを改善と呼ぶ前に、下の限界を読むこと。',
-    limit: '限界: これはホールドアウトのデータに対する線形の方策の行動誤差であり、ロボットでの成功率ではない。印の付いたデモを除いたときの悪化は小さいが、対応のある区間は 0 より上にとどまる (+0.0003 から +0.0058、対応のある引き直し 1000 回)。出典リポジトリにある非線形の特徴を使ったもう 1 つの方策では、はっきりした変化がない (-0.0021 から +0.0025)。これほど小さい効果はモデルによって変わる。SO-101 の記録で短い遅れのとき誤差が下がるのは絶対誤差だけで、当てはめが最小化する二乗誤差は、どの記録でも遅れが増えるたびに上がる。遅れは人工的に入れたもので、データの中から見つけたものではない。ACT や視覚・言語・行動の方策は学習していない。',
+    check: '確認: 積み重ねの記録で印の付いたデモは最も悪く見えるのに、除いても誤差は 0.27 % しか動かず、しかもここで使ったホールドアウトのエピソードでは上がる方向である。3 フレームの遅れは、エピソードを 1 つ眺めても誰にも見えないが、すべての引き直しで帯を超える。とても短い、または止まったままのエピソードがこの方策にほとんど影響せず、小さな時間のずれが大きく影響するのはなぜか？ 次に ピック&プレース (SO-101) を選ぶ。そこでは 1、2 フレームの遅れで誤差が下がる。それを改善と呼ぶ前に、下の限界を読むこと。',
+    limit: '限界: これはホールドアウトのデータに対する線形の方策の行動誤差であり、ロボットでの成功率ではない。印の付いたデモを除いたときの悪化は小さいが、対応のある区間は 0 より上にとどまる (+0.0003 から +0.0058、対応のある引き直し 1000 回)。この検定は学習エピソードだけを引き直し、5 通りのホールドアウトの分割のうち差が最も大きい 1 つだけを使う。ほかの分割での単純な差は +0.0010、+0.0009、-0.0002、+0.0019 で、どれもノイズの帯の中にあり、方向さえ分割によって同じではない。出典リポジトリにある非線形の特徴を使ったもう 1 つの方策では、はっきりした変化がない (-0.0021 から +0.0025)。これほど小さい効果はモデルによって変わる。SO-101 の記録で短い遅れのとき誤差が下がるのは絶対誤差だけで、当てはめが最小化する二乗誤差は、どの記録でも遅れが増えるたびに上がる。遅れは人工的に入れたもので、データの中から見つけたものではない。ACT や視覚・言語・行動の方策は学習していない。',
   },
   worldmodel: {
     nav: '世界モデルは自分の間違いに気づけるか？',
