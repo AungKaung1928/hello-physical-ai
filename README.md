@@ -68,6 +68,12 @@ disagreement does rise (2.45 and 2.80 times). On real SO-100 joints the simulato
 no motion over 10 steps (13.18° against 8.70°); trained on a MuJoCo twin of the real commands it reaches 0.770° against
 0.700° for a model trained on the real episodes. A friction change on the real arm was not measured.
 
+Chapter 11 fine-tunes SmolVLA, a pretrained vision-language-action model, on the same simulated tasks: four training
+runs on a free Kaggle notebook GPU, every measurement on a laptop CPU. With no training it solves 0 of 40 episodes.
+In run 4 the lift error against the expert is 4.30° on its training demonstrations but 10.28° on cube layouts it never
+saw, close to the 12.39° of not moving at all, and replaying the expert with a 1° offset already drops lift to 0.30. Smoke counts of 4 of 12 and 2 of 12 (one episode per pair) cannot rank runs 3 and
+4, and no run grasped the cube in its 8 closed-loop episodes, so the chapter claims no success rate.
+
 ## Where the numbers come from
 
 No number is typed in by hand. Each data file in `src/data/` records its source repo, file and commit in `_source`,
@@ -83,6 +89,8 @@ Chapter 9 reads `runs/*_audit.json`, `runs/*_drop.json`, `runs/*_draws.json` and
 [robot-demo-audit](https://github.com/AungKaung1928/robot-demo-audit), and the flag rule from its `drop_test.py`.
 Chapter 10 reads `runs/slice2_ensemble.json`, `runs/slice4_friction.json`, `runs/slice8_residual_detector.json`, `runs/slice5_transfer.json`,
 `runs/slice5_twin.json` and `runs/slice5_real.json` from [so-arm100-world-model](https://github.com/AungKaung1928/so-arm100-world-model).
+Chapter 11 reads `runs/smolvla_zero_shot.json`, `runs/smolvla_diag_data.json`, `runs/smolvla_*diag_model.json`, `runs/smolvla_*diag_weights.json`,
+`runs/smolvla_ft_smoke*.json` and `runs/smolvla_run*_smoke.json` from so-arm100-vla; the four fine-tunes behind them trained on a Kaggle GPU.
 
 ## Run it
 

@@ -1,0 +1,375 @@
+{
+ "_source": {
+  "repo": "so-arm100-vla",
+  "commit": "8bae718f11024d03be75cea4db21564260c9a7b8",
+  "files": [
+   "runs/smolvla_zero_shot.json",
+   "runs/smolvla_diag_data.json",
+   "runs/smolvla_diag_model.json",
+   "runs/smolvla_ft_smoke_seen.json",
+   "runs/smolvla_ft_smoke.json",
+   "runs/smolvla_diag_weights.json",
+   "runs/smolvla_run2_diag_model.json",
+   "runs/smolvla_run2_smoke.json",
+   "runs/smolvla_run2_diag_weights.json",
+   "runs/smolvla_run3_diag_model.json",
+   "runs/smolvla_run3_smoke.json",
+   "runs/smolvla_run3_diag_weights.json",
+   "runs/smolvla_run4_diag_model.json",
+   "runs/smolvla_run4_smoke.json"
+  ]
+ },
+ "tasks": [
+  "reach:red",
+  "push:green",
+  "lift:red",
+  "pick_place:red"
+ ],
+ "zero_shot": {
+  "episodes": 40,
+  "successes": 0
+ },
+ "tolerance": {
+  "episodes_per_pair": 20,
+  "sd_deg": [
+   0.0,
+   0.5,
+   1.0,
+   2.0,
+   3.0,
+   5.0
+  ],
+  "success": {
+   "reach:red": [
+    1.0,
+    0.9,
+    0.8,
+    0.7,
+    0.5,
+    0.3
+   ],
+   "push:green": [
+    1.0,
+    0.55,
+    0.3,
+    0.25,
+    0.35,
+    0.0
+   ],
+   "lift:red": [
+    0.95,
+    0.6,
+    0.3,
+    0.2,
+    0.2,
+    0.05
+   ],
+   "pick_place:red": [
+    0.95,
+    0.75,
+    0.5,
+    0.4,
+    0.15,
+    0.15
+   ]
+  }
+ },
+ "runs": [
+  {
+   "id": 1,
+   "chunks": 6,
+   "err": {
+    "reach:red": {
+     "training": {
+      "chunk": 5.68,
+      "first10": 5.57,
+      "hold_still": 8.82
+     },
+     "new": {
+      "chunk": 7.28,
+      "first10": 6.78,
+      "hold_still": 10.52
+     }
+    },
+    "push:green": {
+     "training": {
+      "chunk": 11.1,
+      "first10": 7.62,
+      "hold_still": 16.93
+     },
+     "new": {
+      "chunk": 8.39,
+      "first10": 7.37,
+      "hold_still": 12.92
+     }
+    },
+    "lift:red": {
+     "training": {
+      "chunk": 8.71,
+      "first10": 5.62,
+      "hold_still": 12.38
+     },
+     "new": {
+      "chunk": 12.5,
+      "first10": 6.57,
+      "hold_still": 12.68
+     }
+    },
+    "pick_place:red": {
+     "training": {
+      "chunk": 7.55,
+      "first10": 6.43,
+      "hold_still": 13.19
+     },
+     "new": {
+      "chunk": 10.97,
+      "first10": 6.89,
+      "hold_still": 13.69
+     }
+    }
+   },
+   "smoke": {
+    "training": [
+     3,
+     9
+    ],
+    "held_out": [
+     0,
+     3
+    ]
+   },
+   "closed_loop": {
+    "episodes": 8,
+    "success": 1,
+    "grasped": 0,
+    "closest_cm": [
+     1.8,
+     5.2
+    ]
+   },
+   "expert_changed": 0.5453
+  },
+  {
+   "id": 2,
+   "chunks": 15,
+   "err": {
+    "reach:red": {
+     "training": {
+      "chunk": 3.58,
+      "first10": 3.59,
+      "hold_still": 8.24
+     },
+     "new": {
+      "chunk": 4.85,
+      "first10": 4.57,
+      "hold_still": 10.22
+     }
+    },
+    "push:green": {
+     "training": {
+      "chunk": 4.21,
+      "first10": 2.93,
+      "hold_still": 13.78
+     },
+     "new": {
+      "chunk": 10.96,
+      "first10": 7.07,
+      "hold_still": 15.68
+     }
+    },
+    "lift:red": {
+     "training": {
+      "chunk": 3.74,
+      "first10": 2.29,
+      "hold_still": 11.6
+     },
+     "new": {
+      "chunk": 10.51,
+      "first10": 5.47,
+      "hold_still": 12.39
+     }
+    },
+    "pick_place:red": {
+     "training": {
+      "chunk": 6.28,
+      "first10": 3.3,
+      "hold_still": 17.14
+     },
+     "new": {
+      "chunk": 11.88,
+      "first10": 6.68,
+      "hold_still": 14.97
+     }
+    }
+   },
+   "smoke": {
+    "training": [
+     1,
+     9
+    ],
+    "held_out": [
+     0,
+     3
+    ]
+   },
+   "closed_loop": {
+    "episodes": 8,
+    "success": 0,
+    "grasped": 0,
+    "closest_cm": [
+     1.8,
+     6.0
+    ]
+   },
+   "expert_changed": 1.0
+  },
+  {
+   "id": 3,
+   "chunks": 15,
+   "err": {
+    "reach:red": {
+     "training": {
+      "chunk": 3.82,
+      "first10": 3.82,
+      "hold_still": 8.24
+     },
+     "new": {
+      "chunk": 4.32,
+      "first10": 4.21,
+      "hold_still": 10.22
+     }
+    },
+    "push:green": {
+     "training": {
+      "chunk": 4.15,
+      "first10": 3.08,
+      "hold_still": 13.78
+     },
+     "new": {
+      "chunk": 11.24,
+      "first10": 6.99,
+      "hold_still": 15.68
+     }
+    },
+    "lift:red": {
+     "training": {
+      "chunk": 3.7,
+      "first10": 2.45,
+      "hold_still": 11.6
+     },
+     "new": {
+      "chunk": 9.0,
+      "first10": 4.85,
+      "hold_still": 12.39
+     }
+    },
+    "pick_place:red": {
+     "training": {
+      "chunk": 6.38,
+      "first10": 3.78,
+      "hold_still": 17.14
+     },
+     "new": {
+      "chunk": 11.43,
+      "first10": 6.42,
+      "hold_still": 14.97
+     }
+    }
+   },
+   "smoke": {
+    "training": [
+     4,
+     9
+    ],
+    "held_out": [
+     0,
+     3
+    ]
+   },
+   "closed_loop": {
+    "episodes": 8,
+    "success": 2,
+    "grasped": 0,
+    "closest_cm": [
+     2.2,
+     6.0
+    ]
+   },
+   "expert_changed": 1.0
+  },
+  {
+   "id": 4,
+   "chunks": 15,
+   "err": {
+    "reach:red": {
+     "training": {
+      "chunk": 4.46,
+      "first10": 4.44,
+      "hold_still": 8.24
+     },
+     "new": {
+      "chunk": 5.06,
+      "first10": 4.75,
+      "hold_still": 10.22
+     }
+    },
+    "push:green": {
+     "training": {
+      "chunk": 4.61,
+      "first10": 3.34,
+      "hold_still": 13.78
+     },
+     "new": {
+      "chunk": 11.07,
+      "first10": 7.22,
+      "hold_still": 15.68
+     }
+    },
+    "lift:red": {
+     "training": {
+      "chunk": 4.3,
+      "first10": 2.71,
+      "hold_still": 11.6
+     },
+     "new": {
+      "chunk": 10.28,
+      "first10": 5.54,
+      "hold_still": 12.39
+     }
+    },
+    "pick_place:red": {
+     "training": {
+      "chunk": 6.45,
+      "first10": 3.63,
+      "hold_still": 17.14
+     },
+     "new": {
+      "chunk": 11.7,
+      "first10": 6.84,
+      "hold_still": 14.97
+     }
+    }
+   },
+   "smoke": {
+    "training": [
+     2,
+     9
+    ],
+    "held_out": [
+     0,
+     3
+    ]
+   },
+   "closed_loop": {
+    "episodes": 8,
+    "success": 0,
+    "grasped": 0,
+    "closest_cm": [
+     2.5,
+     5.7
+    ]
+   },
+   "expert_changed": null
+  }
+ ]
+}

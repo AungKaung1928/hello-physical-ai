@@ -190,6 +190,26 @@ const en = {
     real: 'Real arm: models of the same kind were scored on 12 held-out episodes of a public SO-100 recording (3 different splits), by the error after 10 predicted steps. Trained in the simulator on the scripted task: 13.18°, worse than predicting no motion at all (8.70°); no real pose was inside the range that training data covered. Trained on a MuJoCo twin instead (the simulator replays the real commands, so the same poses are covered; it still needs those real commands and servo settings fitted on real recordings): 0.770°, against 0.700° for a model trained on the real episodes. The first pair is sampled at 20 Hz and the second at 30 frames per second, so compare inside a pair only.',
     limit: 'Not measured: a friction change on the real arm, any shift other than joint friction and the 2 unseen tasks, the residual test on the unseen tasks, and anything about the cube (it is not in the model state). This is a single ensemble, and each friction row comes from 10 test episodes.',
   },
+  smolvla: {
+    nav: 'Does fine-tuning a big model fix it?',
+    title: 'Does fine-tuning a large pretrained model fix the contact tasks?',
+    intro: 'Chapter 8 trained a small policy from scratch. This chapter starts from SmolVLA, a vision-language-action model already trained on many real arms, and adapts it to the simulated arm, with the same tasks and instructions. Used as it is, with no training here, it solved 0 of 40 episodes. It was then fine-tuned four times on demonstrations from the scripted expert. The training ran on a free Kaggle notebook GPU; every measurement below ran on a laptop CPU. Each dot is one run: the mean absolute joint error, in degrees, between the action chunk the model outputs (the next actions, predicted in one go) and what the expert did, on demonstrations it trained on or on cube layouts it never saw. The tall tick is the error of not moving at all (holding still). The dashed line marks 1°: replaying the expert with a random 1° offset per chunk already drops lift from 0.95 to 0.30 (20 episodes).',
+    whereLabel: 'Scored on',
+    where: { training: 'training demos', new: 'new layouts' },
+    axis: 'joint error of one action chunk (deg)',
+    run: 'Run',
+    legend: { earlier: 'earlier runs', current: 'this run', still: 'holding still' },
+    what: [
+      'First try: a short run with the default recipe. Its smoke check used a cube layout that was also in its training data.',
+      'Three changes at once: the action part of the model trained in full precision (before, about half of its weights never moved), more demonstrations, each on a cube layout of its own, and a much longer run.',
+      'One planned change: camera images twice as wide and twice as tall. The Kaggle time limit stopped it earlier than the run before, so it also trained less.',
+      'Control for the run before: the small images again, stopped at the same step count. Its weight check was not run.',
+    ],
+    col: { smokeTrain: 'smoke, training pairs', smokeHeld: 'smoke, held-out pairs', grasp: 'grasps, closed loop', changed: 'action weights changed' },
+    notRun: 'not run',
+    check: 'Check: switch to new layouts and step through the runs. In run 4, the lift error is 4.30° on training demos and 10.28° on new layouts, where holding still scores 12.39°. The smoke check counts 4 of 12 for run 3 and 2 of 12 for run 4, one episode per pair. Can those two counts say which run is better? What would you measure next, and on how many episodes?',
+    limit: 'Not measured: a success rate for any fine-tuned run. The smoke check is one episode per pair, and the closed-loop check (8 episodes per run: 4 tasks, each on one new layout, at two replanning intervals) never grasped the cube. Run 1 was scored on 6 action chunks per dot, from other episodes than runs 2 to 4 (15 chunks), so its dots compare only loosely with theirs. Also not separated: which of the three changes in the second run helped. Nothing here ran on a real arm.',
+  },
 }
 type Strings = typeof en
 
@@ -381,6 +401,26 @@ const ja: Strings = {
     check: '確認: 摩擦 ×2 まで進める。誤差は学習時の 1.50 倍だが、不一致は 0.97 倍のままで、アンサンブルは警告を出さない。reach と push ではどちらも上がる。5 個のネットワークはすべて同じ摩擦を学習した: 摩擦が変わったとき何を共有しているか？ 新しいタスクではなぜ不一致が出るのか？ 次に残差テストの数値を読む: 不一致が見逃すものを残差が捉えるのはなぜか？ 残差に必要で、不一致には不要なものは何か？',
     real: '実機: 同じ種類のモデルを、公開されている SO-100 の記録のホールドアウト 12 エピソード（3 通りの分割）で、10 ステップ予測した後の誤差で評価した。シミュレータ内のスクリプトのタスクで学習したモデル: 13.18°で、まったく動かないと予測する場合（8.70°）より悪い。実機の姿勢は、その学習データが覆う範囲に一つも入っていなかった。代わりに MuJoCo ツイン（シミュレータが実機の指令を再生するので、同じ姿勢を覆う。ただし実機の指令と、実機の記録に合わせたサーボ設定は必要である）で学習すると 0.770°、実機のエピソードで学習したモデルは 0.700°。前の組は 20 Hz、後の組は毎秒 30 フレームのデータなので、比較は組の中だけで行う。',
     limit: '未計測: 実機での摩擦の変化、関節摩擦と未学習の 2 タスク以外のずれ、未学習タスクでの残差テスト、キューブに関すること（モデルの状態に入っていない）。アンサンブルは単一で、摩擦の各行は 10 テストエピソードから得た。',
+  },
+  smolvla: {
+    nav: '大きなモデルを調整すれば解けるか',
+    title: '学習済みの大きなモデルをファインチューニングすれば、接触タスクは解けるか',
+    intro: '第 8 章は小さな方策を一から学習した。この章は SmolVLA から始める。SmolVLA は多くの実機アームのデータで学習済みの視覚・言語・行動モデルで、これをシミュレータのアームに合わせる。タスクと指示文は同じ。ここで何も学習させずにそのまま使うと、40 エピソード中 0 回の成功だった。次に、スクリプトのエキスパートのデモで四回ファインチューニングした。学習は無料の Kaggle ノートブックの GPU で行い、下の計測はすべてノート PC の CPU で行った。点は一回の実行を表す: モデルが出す行動チャンク（一度にまとめて予測する、この先の行動）とエキスパートの行動との、関節角度の平均絶対誤差（度）。学習に使ったデモの上か、見たことのないキューブ配置の上で測る。縦長の線は、まったく動かない場合（静止）の誤差。破線は 1° の位置: エキスパートの行動にチャンクごとに 1° のランダムなずれを足して再生するだけで、lift の成功率は 0.95 から 0.30 に落ちる（20 エピソード）。',
+    whereLabel: '評価する場面',
+    where: { training: '学習デモ', new: '新しい配置' },
+    axis: '行動チャンク一つの関節誤差（度）',
+    run: '実行',
+    legend: { earlier: '前の実行', current: 'この実行', still: '静止' },
+    what: [
+      '最初の試み: 既定のレシピで短く学習した。スモークチェックに使ったキューブ配置は学習データにも入っていた。',
+      '三つを同時に変えた: モデルの行動部分を完全な精度で学習（それまでは重みの約半分が動いていなかった）、デモを増やして一つずつ別のキューブ配置にし、学習もずっと長くした。',
+      '計画した変更は一つ: カメラ画像を縦横それぞれ二倍にした。Kaggle の時間制限で前の実行より早く止まったので、学習量も少ない。',
+      '前の実行の対照: 小さい画像に戻し、同じステップ数で止めた。重みの確認は行っていない。',
+    ],
+    col: { smokeTrain: 'スモーク、学習した組', smokeHeld: 'スモーク、ホールドアウトの組', grasp: '把持、閉ループ', changed: '変化した行動部分の重み' },
+    notRun: '未実施',
+    check: '確認: 新しい配置に切り替えて、実行を順に見よう。実行 4 の lift の誤差は、学習デモ上で 4.30°、新しい配置では 10.28° で、そこでの静止の誤差は 12.39°。スモークチェックは実行 3 が 12 回中 4 回、実行 4 が 12 回中 2 回の成功で、どれも組ごとに 1 エピソード。この二つの数で、どちらの実行が良いと言えるか？ 次に何を、何エピソードで測るか？',
+    limit: '測っていないこと: ファインチューニングした実行の成功率。スモークチェックは組ごとに 1 エピソードで、閉ループの確認（実行ごとに 8 エピソード: 4 タスクそれぞれ新しい配置一つで、再計画の間隔を二通り）では一度もキューブをつかめなかった。実行 1 は点ごとに 6 個の行動チャンクで、実行 2 から 4（15 個）とは別のエピソードで測ったので、その点は大まかにしか比べられない。二回目の実行の三つの変更のうち、どれが効いたのかも切り分けていない。実機のアームでは何も動かしていない。',
   },
 }
 

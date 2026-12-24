@@ -11,6 +11,7 @@ import { HERO_DELAY } from './chapters/heroLoop'
 import { AUDIT, firstClear, set } from './data/audit'
 import { WM, idx, mean, value } from './data/worldmodel'
 import { SPREAD, outsideCount, secondBelow, secondKp } from './data/spread'
+import { SMOLVLA, TOL_DEG, err, run, smokeTotal, still, tolerance } from './data/smolvla'
 
 // Every number in the English text, string by string. Each is either computed from a data file or marked DEF:
 // fixed by definition (p50 / p99, mean ± 1 std, the 5 % level, ×1 = the simulator value, stage index, the SO-ARM100 name).
@@ -69,6 +70,11 @@ const EXPECTED: Record<string, string[]> = {
   '.worldmodel.real': [String(WM.real.test_episodes), DEF(100), String(WM.real.seeds), String(WM.real.k), f(mean(WM.real.transfer_k10_deg.sim_mlp), 2),
     f(mean(WM.real.transfer_k10_deg.zero), 2), f(mean(WM.real.twin_mlp_k10_deg), 3), f(mean(WM.real.real_mlp_k10_deg), 3), String(WM.real.transfer_hz), String(WM.real.fps)],
   '.worldmodel.limit': [String(WM.conditions.filter((k) => k.friction === null).length), String(WM.test_episodes)],
+  '.smolvla.intro': [String(CHAPTERS.findIndex((c) => c.id === 'language') + 1), String(SMOLVLA.zero_shot.successes), String(SMOLVLA.zero_shot.episodes),
+    String(TOL_DEG), String(TOL_DEG), f(tolerance('lift:red', 0), 2), f(tolerance('lift:red'), 2), String(SMOLVLA.tolerance.episodes_per_pair)],
+  '.smolvla.check': [DEF(4), f(err(4, 'lift:red', 'training'), 2), f(err(4, 'lift:red', 'new'), 2), f(still(4, 'lift:red', 'new'), 2),
+    ...smokeTotal(3).map(String), DEF(3), ...smokeTotal(4).map(String), DEF(4)], // DEF = run index
+  '.smolvla.limit': [String(run(1).closed_loop.episodes), String(SMOLVLA.tasks.length), DEF(1), String(run(1).chunks), DEF(2), DEF(4), String(run(2).chunks)],
 }
 
 const leaves = (v: unknown, p = ''): [string, string][] =>
