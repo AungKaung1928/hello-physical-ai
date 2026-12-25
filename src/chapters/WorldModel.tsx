@@ -79,6 +79,7 @@ export function WorldModel({ t }: { t: Strings }) {
       <p className="lede">{c.residual}</p>
       <p className="check">{c.check}</p>
       <p className="lede">{c.real}</p>
+      <p className="lede">{c.rollout}</p>
       <p className="lede">{c.limit}</p>
       <p className="src">{t.source}: {WM._source.repo} {WM._source.files.join(', ')} @ {WM._source.commit.slice(0, 7)}</p>
     </section>

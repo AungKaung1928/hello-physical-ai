@@ -16,6 +16,8 @@ export const WM = raw as {
     test_episodes: number; seeds: number; k: number; inside_sim_range: number
     transfer_unit: string; transfer_hz: number; transfer_k10_deg: { zero: number[]; sim_mlp: number[] }
     fps: number; twin_mlp_k10_deg: number[]; real_mlp_k10_deg: number[]
+    /** Slice 10, error after k steps in deg per split, positions-only state (rollout_prev: with the previous positions too). */
+    rollout: Record<'stacking' | 'pickplace', { linear: number[]; one_step: number[]; rollout: number[]; rollout_prev: number[] }>
   }
 }
 export const SIGNALS: Signal[] = ['err', 'dis']

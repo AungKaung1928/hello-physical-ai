@@ -31,6 +31,14 @@ describe('world model data', () => {
     // The twin and real-trained models share the test split, the number of splits and the rollout length.
     for (const k of ['seeds', 'test_eps', 'k']) { expect(tw.args[k], k).toBe(re.args[k]); expect(tr.args[k], k).toBe(re.args[k]) }
     expect(tw.unit).toContain(`${re.fps} fps`)
+    for (const [key, file] of [['stacking', 'runs/slice10_rollout.json'], ['pickplace', 'runs/slice10_rollout_pickplace.json']] as const) {
+      const s10 = show(file), q = r.rollout[key]
+      expect([q.linear, q.one_step, q.rollout, q.rollout_prev], key).toEqual(
+        ['linear q', 'mlp 1-step loss q', 'mlp rollout loss q', 'mlp rollout loss q+prev'].map((n) => s10.results[n].k10))
+      // Same splits, rollout length and frame rate as the real-trained model of slice 5.
+      for (const k of ['seeds', 'test_eps', 'k', 'epochs']) expect(s10.args[k], k).toBe(re.args[k])
+      expect(s10.fps).toBe(re.fps)
+    }
   })
   it('pins the numbers on screen', () => {
     expect(WM.conditions.map((c) => c.id)).toEqual(['trained', 'friction_half', 'friction_double', 'reach', 'push'])
@@ -58,6 +66,21 @@ describe('world model data', () => {
     expect(r.transfer_unit).toContain(`${r.transfer_hz} Hz`)
     expect(mean(r.twin_mlp_k10_deg)).toBeGreaterThan(mean(r.real_mlp_k10_deg))
     for (const xs of [r.transfer_k10_deg.zero, r.transfer_k10_deg.sim_mlp, r.twin_mlp_k10_deg, r.real_mlp_k10_deg]) expect(xs).toHaveLength(r.seeds)
+  })
+  it('the rollout text is true', () => {
+    const { stacking: s, pickplace: p } = WM.real.rollout
+    for (const q of [s, p]) for (const xs of Object.values(q)) expect(xs).toHaveLength(WM.real.seeds)
+    // Stacking: linear beats the 1-step network, the rollout network beats linear in every split.
+    expect(mean(s.linear)).toBeLessThan(mean(s.one_step))
+    s.rollout.forEach((v, i) => expect(v, `split ${i}`).toBeLessThan(s.linear[i]))
+    expect([mean(s.linear), mean(s.one_step), mean(s.rollout)].map((v) => v.toFixed(3))).toEqual(['0.646', '0.710', '0.578'])
+    // Pick and place: the gain over linear is smaller than the spread between splits.
+    expect([mean(p.linear), mean(p.one_step), mean(p.rollout)].map((v) => v.toFixed(3))).toEqual(['0.416', '0.539', '0.402'])
+    const sd = (xs: number[]) => Math.sqrt(mean(xs.map((x) => (x - mean(xs)) ** 2)))
+    expect(mean(p.linear) - mean(p.rollout)).toBeLessThan(sd(p.linear) + sd(p.rollout))
+    expect(mean(s.linear) - mean(s.rollout)).toBeGreaterThan(sd(s.linear) + sd(s.rollout))
+    // Previous positions in the state: worse on both recordings.
+    for (const q of [s, p]) expect(mean(q.rollout_prev)).toBeGreaterThan(mean(q.rollout))
   })
   it('every bar fits the chart axis in both scales, and the row on the training conditions is the first one', () => {
     expect(WM.conditions[0].friction).toBe(1)

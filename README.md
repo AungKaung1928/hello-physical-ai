@@ -93,7 +93,7 @@ The 20 Hz control rate in chapter 7 is read from `so_arm100_sim/env.py` in so-ar
 Chapter 9 reads `runs/*_audit.json`, `runs/*_drop.json`, `runs/*_draws.json` and `runs/svla_so100_stacking_nonlinear.json` from
 [robot-demo-audit](https://github.com/AungKaung1928/robot-demo-audit), the flag rule from its `drop_test.py` and the width of the noise band from its `draws_check.py`.
 Chapter 10 reads `runs/slice2_ensemble.json`, `runs/slice4_friction.json`, `runs/slice8_residual_detector.json`, `runs/slice5_transfer.json`,
-`runs/slice5_twin.json` and `runs/slice5_real.json` from [so-arm100-world-model](https://github.com/AungKaung1928/so-arm100-world-model).
+`runs/slice5_twin.json`, `runs/slice5_real.json`, `runs/slice10_rollout.json` and `runs/slice10_rollout_pickplace.json` (these two ran on a Kaggle CPU notebook) from [so-arm100-world-model](https://github.com/AungKaung1928/so-arm100-world-model).
 Chapter 11 reads `runs/smolvla_zero_shot.json`, `runs/smolvla_diag_data.json`, `runs/smolvla_*diag_model.json`, `runs/smolvla_*diag_weights.json`,
 `runs/smolvla_ft_smoke*.json` and `runs/smolvla_run*_smoke.json` from so-arm100-vla; the four fine-tunes behind them trained on a Kaggle GPU.
 Chapter 12 reads `runs/scaling_act.json`, `runs/scaling_act_fresh_small.json` and `runs/scaling_act_fresh.json` from so-arm100-il.
