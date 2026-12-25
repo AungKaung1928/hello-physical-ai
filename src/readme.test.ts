@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
+import { CHAPTERS } from './App'
 import { ACT, teacher } from './data/act'
 import { AUDIT, firstClear, set as auditSet } from './data/audit'
 import { DRAB, DRBD, paired } from './data/drab'
@@ -13,6 +14,7 @@ import { HERO_DELAY } from './chapters/heroLoop'
 import { WM, idx, mean as avg, value } from './data/worldmodel'
 import { SPREAD, factor, secondBelow, secondKp } from './data/spread'
 import { SMOLVLA, TOL_DEG, err, run, smokeTotal, still, tolerance } from './data/smolvla'
+import { SCALING, gap, mean as netMean, seeds as nets } from './data/scaling'
 
 // The README chapter paragraphs repeat numbers from the data, so they are held to the same rule as the app text:
 // every number is computed from a data file or marked DEF (fixed by definition: chapter index, SO-ARM100 name, p50/p99).
@@ -54,6 +56,10 @@ const EXPECTED: Record<string, string[]> = {
   10: [DEF(10), String(WM.members), String(WM.train_episodes), f(value(fx2, 'err', 'rel'), 2), f(value(fx2, 'dis', 'rel'), 2), ...WM.conditions[fx2].flagged!.map(String),
     f(value(idx('reach'), 'dis', 'rel'), 2), f(value(idx('push'), 'dis', 'rel'), 2), DEF(100), String(WM.real.k), f(avg(WM.real.transfer_k10_deg.sim_mlp), 2),
     f(avg(WM.real.transfer_k10_deg.zero), 2), f(avg(WM.real.twin_mlp_k10_deg), 3), f(avg(WM.real.real_mlp_k10_deg), 3)],
+  12: [DEF(12), ...SCALING.sizes.map(String), String(SCALING.train_seeds), String(SCALING.eval_episodes), String(SCALING.eval_episodes),
+    f(netMean(nets('fresh_scenes', 0)), 2), f(netMean(nets('fresh_scenes', SCALING.sizes.length - 1)), 2), String(SCALING.train_seeds), String(SCALING.sizes.at(-1)),
+    f(Math.min(...nets('fresh_scenes', SCALING.sizes.length - 1)), 2), f(Math.max(...nets('fresh_scenes', SCALING.sizes.length - 1)), 2),
+    f(-gap(0), 2), String(SCALING.sizes[0]), f(-gap(SCALING.sizes.length - 1), 2), String(SCALING.sizes.at(-1))],
   11: [DEF(11), String(SMOLVLA.zero_shot.successes), String(SMOLVLA.zero_shot.episodes), DEF(4), f(err(4, 'lift:red', 'training'), 2),
     f(err(4, 'lift:red', 'new'), 2), f(still(4, 'lift:red', 'new'), 2), String(TOL_DEG), f(tolerance('lift:red'), 2),
     ...smokeTotal(3).map(String), ...smokeTotal(4).map(String), DEF(3), DEF(4), String(run(1).closed_loop.episodes)],
@@ -67,7 +73,7 @@ const nums = (s: string) => (s.match(/\d+(?:\.\d+)?/g) ?? []).sort()
 describe('README numbers come from the data', () => {
   it.each(paras.map((p) => [key(p), p]))('paragraph %s', (k, p) => expect(nums(p)).toEqual([...(EXPECTED[k] ?? [])].sort()))
   it('every chapter has a README paragraph', () => {
-    expect(paras.map(key).filter((k) => /^\d+$/.test(k))).toEqual(['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11'])
+    expect(paras.map(key).filter((k) => /^\d+$/.test(k))).toEqual(CHAPTERS.map((_, i) => String(i + 1)))
   })
 })
 
@@ -100,7 +106,7 @@ describe('README source list', () => {
     }
     expect(readme).toContain(EDGE._source.control_hz_from.file)
     expect(readme).toContain(`${EDGE.control_hz} Hz control rate`)
-    for (const file of WM._source.files) expect(readme, file).toContain(file)
+    for (const file of [...WM._source.files, ...SCALING._source.files]) expect(readme, file).toContain(file)
     for (const file of SMOLVLA._source.files) expect(readme, file).toContain(file.replace(/smolvla_(?:run\d_)?diag_(model|weights)\.json$/, 'smolvla_*diag_$1.json')
       .replace(/smolvla_run\d_smoke\.json$/, 'smolvla_run*_smoke.json').replace(/smolvla_ft_smoke\w*\.json$/, 'smolvla_ft_smoke*.json'))
     for (const file of LANGUAGE._source.files) expect(readme, file).toContain(file.replace(/eval_policy_\w+_s0_\w+\.json$/, 'eval_policy_*_s0_*.json'))

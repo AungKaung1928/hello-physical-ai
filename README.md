@@ -74,6 +74,11 @@ In run 4 the lift error against the expert is 4.30° on its training demonstrati
 saw, close to the 12.39° of not moving at all, and replaying the expert with a 1° offset already drops lift to 0.30. Smoke counts of 4 of 12 and 2 of 12 (one episode per pair) cannot rank runs 3 and
 4, and no run grasped the cube in its 8 closed-loop episodes, so the chapter claims no success rate.
 
+Chapter 12 trains the same reduced ACT on the first 10, 25, 50, 100 and 200 demonstrations, 6 training seeds per size, and scores every
+network twice: on 50 scenes the demonstrations were recorded on and on 50 fresh ones. On fresh scenes the mean success rises from 0.06 to 0.38,
+while the 6 networks at 200 demonstrations run from 0.08 to 0.60. On the demonstration scenes every mean is higher, by 0.02 at 10 demonstrations
+and by 0.12 at 200. Not separated: seen scenes and scene difficulty, because the two scores use two different sets of scenes.
+
 ## Where the numbers come from
 
 No number is typed in by hand. Each data file in `src/data/` records its source repo, file and commit in `_source`,
@@ -91,6 +96,7 @@ Chapter 10 reads `runs/slice2_ensemble.json`, `runs/slice4_friction.json`, `runs
 `runs/slice5_twin.json` and `runs/slice5_real.json` from [so-arm100-world-model](https://github.com/AungKaung1928/so-arm100-world-model).
 Chapter 11 reads `runs/smolvla_zero_shot.json`, `runs/smolvla_diag_data.json`, `runs/smolvla_*diag_model.json`, `runs/smolvla_*diag_weights.json`,
 `runs/smolvla_ft_smoke*.json` and `runs/smolvla_run*_smoke.json` from so-arm100-vla; the four fine-tunes behind them trained on a Kaggle GPU.
+Chapter 12 reads `runs/scaling_act.json`, `runs/scaling_act_fresh_small.json` and `runs/scaling_act_fresh.json` from so-arm100-il.
 
 ## Run it
 

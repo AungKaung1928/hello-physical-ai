@@ -210,6 +210,21 @@ const en = {
     check: 'Check: switch to new layouts and step through the runs. In run 4, the lift error is 4.30° on training demos and 10.28° on new layouts, where holding still scores 12.39°. The smoke check counts 4 of 12 for run 3 and 2 of 12 for run 4, one episode per pair. Can those two counts say which run is better? What would you measure next, and on how many episodes?',
     limit: 'Not measured: a success rate for any fine-tuned run. The smoke check is one episode per pair, and the closed-loop check (8 episodes per run: 4 tasks, each on one new layout, at two replanning intervals) never grasped the cube. Run 1 was scored on 6 action chunks per dot, from other episodes and under another MuJoCo version than runs 2 to 4 (15 chunks), so its dots compare only loosely with theirs. Also not separated: which of the three changes in the second run helped. Nothing here ran on a real arm.',
   },
+  scaling: {
+    nav: 'What do more demonstrations buy?',
+    title: 'What do more demonstrations buy, and on which scenes?',
+    intro: 'Chapter 5 scored one trained ACT. Here the same network is trained on the first 10, 25, 50, 100 and 200 recorded demonstrations of the lift task, 6 times per size. Each of the 6 uses another training seed (it fixes the random starting weights and the order of the training data), and every run makes 20 passes over its demonstrations. A dot is one trained network: its success rate over 50 episodes. The short upright line is the mean of the 6 dots. Every network was scored twice: on 50 start scenes the demonstrations were recorded on, and on 50 fresh scenes that no demonstration started from.',
+    scenesLabel: 'Scored on',
+    scenes: { demo_scenes: 'demonstration scenes', fresh_scenes: 'fresh scenes' },
+    axis: 'lift success rate per trained network',
+    demos: 'demonstrations',
+    legend: 'dot = one network · line = mean',
+    meanOf: 'mean ± sd',
+    range: 'lowest – highest network',
+    gap: 'fresh − demonstration scenes',
+    check: 'Check: step through the sizes on fresh scenes. The mean rises at every step, from 0.06 with 10 demonstrations to 0.38 with 200. Now read the dots at 200: they run from 0.08 to 0.60. From 100 to 200 the mean rises by 0.05. Can 6 networks per size tell you that 200 demonstrations beat 100? Then switch to demonstration scenes. Every mean is higher there: by 0.02 at 10 demonstrations and by 0.12 at 200. A training set of 10 demonstrations can hold at most 10 of those 50 scenes; from 50 demonstrations on it can hold all of them. What does that say about a score measured on the scenes of the training data?',
+    limit: 'Not measured: how much of the gap is scenes the network had seen and how much is scene difficulty. The two scores come from two different sets of 50 scenes, so one set may simply be easier. Up to 100 demonstrations, training seeds 1, 3 and 5 stay at or below 0.18 on fresh scenes: the rise of the mean comes from the other 3 seeds. Each network was scored on 50 episodes per scene set and trained for 20 passes only. One task, one cube colour, simulation only: nothing here ran on a real arm.',
+  },
 }
 type Strings = typeof en
 
@@ -421,6 +436,21 @@ const ja: Strings = {
     notRun: '未実施',
     check: '確認: 新しい配置に切り替えて、実行を順に見よう。実行 4 の lift の誤差は、学習デモ上で 4.30°、新しい配置では 10.28° で、そこでの静止の誤差は 12.39°。スモークチェックは実行 3 が 12 回中 4 回、実行 4 が 12 回中 2 回の成功で、どれも組ごとに 1 エピソード。この二つの数で、どちらの実行が良いと言えるか？ 次に何を、何エピソードで測るか？',
     limit: '測っていないこと: ファインチューニングした実行の成功率。スモークチェックは組ごとに 1 エピソードで、閉ループの確認（実行ごとに 8 エピソード: 4 タスクそれぞれ新しい配置一つで、再計画の間隔を二通り）では一度もキューブをつかめなかった。実行 1 は点ごとに 6 個の行動チャンクで、実行 2 から 4（15 個）とは別のエピソード、別の MuJoCo バージョンで測ったので、その点は大まかにしか比べられない。二回目の実行の三つの変更のうち、どれが効いたのかも切り分けていない。実機のアームでは何も動かしていない。',
+  },
+  scaling: {
+    nav: 'デモを増やすと何が得られるか',
+    title: 'デモを増やすと何が得られるか。どの場面で測った値か',
+    intro: '第 5 章は学習済みの ACT 一つを評価した。ここでは同じネットワークを、lift タスクで記録したデモの最初の 10、25、50、100、200 本で学習する。サイズごとに 6 回である。6 回はそれぞれ別の学習シード（重みの初期値と学習データの順番を決める乱数）を使い、どの学習もデモを 20 周する。点は学習したネットワーク一つで、50 エピソードでの成功率を表す。短い縦線は 6 個の点の平均である。どのネットワークも二回評価した: デモを記録したときの開始場面 50 個と、どのデモも使っていない新しい場面 50 個である。',
+    scenesLabel: '評価する場面',
+    scenes: { demo_scenes: 'デモの場面', fresh_scenes: '新しい場面' },
+    axis: '学習したネットワークごとの lift 成功率',
+    demos: 'デモの本数',
+    legend: '点 = ネットワーク一つ · 線 = 平均',
+    meanOf: '平均 ± 標準偏差',
+    range: '最低 – 最高のネットワーク',
+    gap: '新しい場面 − デモの場面',
+    check: '確認: 新しい場面でサイズを順に進めよう。平均は毎回上がり、デモ 10 本の 0.06 から 200 本の 0.38 になる。次に 200 本の点を見よう: 0.08 から 0.60 まで広がっている。100 本から 200 本で平均は 0.05 上がる。サイズごとに 6 個のネットワークで、200 本が 100 本より良いと言えるか？ 次にデモの場面に切り替えよう。平均はどのサイズでも高い: 10 本で 0.02、200 本で 0.12 の差である。デモ 10 本の学習データに入るのは、その 50 場面のうち多くても 10 個で、50 本以上ならすべて入りうる。学習データの場面で測った成績について、これは何を意味するか？',
+    limit: '測っていないこと: この差のうち、ネットワークが見たことのある場面による分と、場面の難しさによる分。二つの成績は別々の 50 場面で測ったので、片方が単に易しいだけかもしれない。デモ 100 本までは、学習シード 1、3、5 は新しい場面で 0.18 以下にとどまる: 平均の上昇は残りの 3 シードによる。各ネットワークの評価は場面の組ごとに 50 エピソードで、学習は 20 周だけである。タスクは一つ、キューブの色も一つで、シミュレーションのみ: 実機のアームでは何も動かしていない。',
   },
 }
 

@@ -12,6 +12,7 @@ import { AUDIT, firstClear, set } from './data/audit'
 import { WM, idx, mean, value } from './data/worldmodel'
 import { SPREAD, outsideCount, secondBelow, secondKp } from './data/spread'
 import { SMOLVLA, TOL_DEG, err, run, smokeTotal, still, tolerance } from './data/smolvla'
+import { SCALING, gap, lowSeeds, mean as avg, seeds as nets, seenAtMost, step } from './data/scaling'
 
 // Every number in the English text, string by string. Each is either computed from a data file or marked DEF:
 // fixed by definition (p50 / p99, mean ± 1 std, the 5 % level, ×1 = the simulator value, stage index, the SO-ARM100 name).
@@ -24,6 +25,8 @@ const seeds = DRAB.train_seeds
 const stack = set('svla_so100_stacking')
 const so101 = set('svla_so101_pickplace')
 const fx2 = idx('friction_double')
+const S = SCALING.sizes, top = S.length - 1, n = String(SCALING.train_seeds), ev = String(SCALING.eval_episodes)
+const low = lowSeeds(0.18, top - 1)
 
 const EXPECTED: Record<string, string[]> = {
   '.real2sim.intro': [DEF(100)],
@@ -75,6 +78,12 @@ const EXPECTED: Record<string, string[]> = {
     String(TOL_DEG), String(TOL_DEG), f(tolerance('lift:red', 0), 2), f(tolerance('lift:red'), 2), String(SMOLVLA.tolerance.episodes_per_pair)],
   '.smolvla.check': [DEF(4), f(err(4, 'lift:red', 'training'), 2), f(err(4, 'lift:red', 'new'), 2), f(still(4, 'lift:red', 'new'), 2),
     ...smokeTotal(3).map(String), DEF(3), ...smokeTotal(4).map(String), DEF(4)], // DEF = run index
+  '.scaling.intro': [String(CHAPTERS.findIndex((c) => c.id === 'imitation') + 1), ...S.map(String), n, n, String(SCALING.epochs), ev, n, ev, ev],
+  '.scaling.check': [f(avg(nets('fresh_scenes', 0)), 2), String(S[0]), f(avg(nets('fresh_scenes', top)), 2), String(S[top]), String(S[top]),
+    f(Math.min(...nets('fresh_scenes', top)), 2), f(Math.max(...nets('fresh_scenes', top)), 2), String(S[top - 1]), String(S[top]), f(step('fresh_scenes', top), 2),
+    n, String(S[top]), String(S[top - 1]), f(-gap(0), 2), String(S[0]), f(-gap(top), 2), String(S[top]), String(S[0]), String(seenAtMost(0)), ev, String(S.find((_, i) => seenAtMost(i) === SCALING.eval_episodes))],
+  '.scaling.limit': [ev, String(S[top - 1]), ...low.map(String), f(Math.max(...low.flatMap((k) => SCALING.fresh_scenes.success.slice(0, top).map((r) => r[k]))), 2),
+    String(SCALING.train_seeds - low.length), ev, String(SCALING.epochs)],
   '.smolvla.limit': [String(run(1).closed_loop.episodes), String(SMOLVLA.tasks.length), DEF(1), String(run(1).chunks), DEF(2), DEF(4), String(run(2).chunks)],
 }
 
