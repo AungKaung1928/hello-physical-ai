@@ -2,6 +2,7 @@ import { execFileSync } from 'node:child_process'
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
+import { STRINGS } from '../i18n'
 import { AXIS_MAX, LANGUAGE, cell, kept, score, type Encoder, type Split } from './language'
 
 // Sibling source repo on the author's machine; CI has no copy, so the cross-check skips there.
@@ -81,5 +82,14 @@ describe('the check question is true', () => {
     const [seen, combo] = [score(e, 'seen', 'noReach'), score(e, 'combo', 'noReach')]
     expect(combo.rate).toBeGreaterThan(seen.rate)
     expect(combo.rate - seen.rate).toBeLessThan(seen.sd + combo.sd)
+  })
+  it('says that each encoder is one training run, as the source file names show', () => {
+    // runs/eval_policy_<encoder>_s<training seed>_<split>.json: one training seed per encoder
+    for (const e of LANGUAGE.encoders) {
+      const seeds = new Set(LANGUAGE._source.files.flatMap((f) => f.match(new RegExp(`eval_policy_${e}_s(\\d+)_`))?.[1] ?? []))
+      expect(seeds.size, e).toBe(1)
+    }
+    expect(STRINGS.en.language.intro).toContain('Each encoder is one training run')
+    expect(STRINGS.ja.language.intro).toContain('各エンコーダは学習を一度だけ行った結果')
   })
 })

@@ -53,7 +53,7 @@ Chapter 8 scores a language-conditioned policy on instructions it was not traine
 a MiniLM text encoder and FiLM, success is 0.102 on training sentences, 0.098 on new sentence templates and 0.036 on
 task and colour pairs never trained together. The combo split holds no reach cell, and reach is the easiest task (0.217 on seen). With reach dropped from every split it is 0.044 on seen against 0.036 on
 combo, and the hashed-words encoder scores higher on combo (0.029) than on seen (0.015), a gap inside the seed spread, so the combo drop is mostly
-the task mix, not the words.
+the task mix, not the words. Each encoder is one training run, so a difference between two encoders may be training luck.
 
 Chapter 9 asks whether the demonstrations an audit flags as broken hurt a policy. On a public stacking recording the
 audit flags 5 of 56 episodes (too short, or standing still). Dropping them makes a linear policy's held-out action error
