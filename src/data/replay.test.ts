@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process'
-import { existsSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { DELAYS, REPLAY, lagPrediction, meanErr, worstMoment } from './replay'
@@ -16,6 +16,26 @@ describe('replay data', () => {
     expect(fit.heldout_episodes).toContain(REPLAY.episode)
   })
   it('uses the same fitted dynamics as chapter 1', () => expect(REPLAY.fitted).toEqual(R2S.sets.pickplace.fitted))
+  it.skipIf(!existsSync(SRC))('the frame rate is the one the source replay holds each command for', () => {
+    const replay = execFileSync('git', ['-C', SRC, 'show', `${REPLAY._source.commit}:so_arm100_sim/real_replay.py`], { encoding: 'utf8' })
+    expect(replay).toContain(`def replay(model, q_cmd, q0, fps=${REPLAY.fps}, delay=0):`)
+  })
+  it('the export script replays and labels the file with the same frame rate', () => {
+    const script = readFileSync(join(import.meta.dirname, '../../scripts/export_replay.py'), 'utf8')
+    expect(script).toContain(`fps=${REPLAY.fps}, delay=d)`)
+    expect(script).toContain(`"fps": ${REPLAY.fps},`)
+  })
+  it('the per-joint error of each delay is the mean gap between the two plotted tracks', () => {
+    // err_deg was computed before the angles were rounded to 0.01 deg for the file, so the two agree to well under that step.
+    for (const d of DELAYS) {
+      const { deg, err_deg } = REPLAY.sim_by_delay[d]
+      expect(err_deg).toHaveLength(REPLAY.joints.length)
+      err_deg.forEach((e, j) => {
+        const gap = deg.reduce((s, row, f) => s + Math.abs(row[j] - REPLAY.real_deg[f][j]), 0) / deg.length
+        expect(Math.abs(gap - e), `delay ${d} ${REPLAY.joints[j]}`).toBeLessThan(0.005)
+      })
+    }
+  })
   it('has one frame per row everywhere', () => {
     const n = REPLAY.real_deg.length
     expect(n).toBe(473)
