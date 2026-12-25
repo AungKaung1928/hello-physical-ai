@@ -86,7 +86,7 @@ chapter 6 `runs/dr_ab.json` and `runs/dr_ab_centred_lag_vs_centred.json` (arm D)
 chapters 7 and 8 `runs/act_cpp.json`, `runs/eval_policy_*_s0_*.json` and `runs/scene_overlap.json` from [so-arm100-vla](https://github.com/AungKaung1928/so-arm100-vla).
 The 20 Hz control rate in chapter 7 is read from `so_arm100_sim/env.py` in so-arm100-sim.
 Chapter 9 reads `runs/*_audit.json`, `runs/*_drop.json`, `runs/*_draws.json` and `runs/svla_so100_stacking_nonlinear.json` from
-[robot-demo-audit](https://github.com/AungKaung1928/robot-demo-audit), and the flag rule from its `drop_test.py`.
+[robot-demo-audit](https://github.com/AungKaung1928/robot-demo-audit), the flag rule from its `drop_test.py` and the width of the noise band from its `draws_check.py`.
 Chapter 10 reads `runs/slice2_ensemble.json`, `runs/slice4_friction.json`, `runs/slice8_residual_detector.json`, `runs/slice5_transfer.json`,
 `runs/slice5_twin.json` and `runs/slice5_real.json` from [so-arm100-world-model](https://github.com/AungKaung1928/so-arm100-world-model).
 Chapter 11 reads `runs/smolvla_zero_shot.json`, `runs/smolvla_diag_data.json`, `runs/smolvla_*diag_model.json`, `runs/smolvla_*diag_weights.json`,

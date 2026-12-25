@@ -105,4 +105,22 @@ describe('README source list', () => {
       .replace(/smolvla_run\d_smoke\.json$/, 'smolvla_run*_smoke.json').replace(/smolvla_ft_smoke\w*\.json$/, 'smolvla_ft_smoke*.json'))
     for (const file of LANGUAGE._source.files) expect(readme, file).toContain(file.replace(/eval_policy_\w+_s0_\w+\.json$/, 'eval_policy_*_s0_*.json'))
   })
+  it('names every chapter 9 run file and script (robot-demo-audit)', () => {
+    for (const file of AUDIT._source.files) expect(readme, file).toContain(file.replace(/^runs\/\w+_(audit|drop|draws)\.json$/, 'runs/*_$1.json'))
+  })
+  it('names the dataset file chapter 2 was exported from, and counts the fine-tunes as the data does', () => {
+    expect(readme).toContain(`\`data/chunk-000/${REPLAY._source.dataset_file}\``)
+    const words = ['zero', 'one', 'two', 'three', 'four', 'five', 'six']
+    expect(readme).toContain(`the ${words[SMOLVLA.runs.length]} fine-tunes behind them`)
+  })
+})
+
+describe('README run steps', () => {
+  it('asks for the Node version that package.json requires and CI installs', () => {
+    const root = (f: string) => readFileSync(join(import.meta.dirname, '..', f), 'utf8')
+    const node = JSON.parse(root('package.json')).engines.node.match(/^>=(\d+)$/)![1]
+    expect(readme).toContain(`Node ${node} or newer`)
+    expect(root('.github/workflows/ci.yml')).toContain(`node-version: ${node}\n`)
+    for (const script of ['clicks.mjs', 'hero_frames.mjs']) expect(root(`scripts/${script}`), script).toContain(`Node ${node}+`)
+  })
 })
