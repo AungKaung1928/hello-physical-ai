@@ -1,7 +1,7 @@
 {
  "_source": {
   "repo": "so-arm100-world-model",
-  "commit": "37df213fd2d7d54cf23fa39e4aa9c4e2a03f350f",
+  "commit": "23915e241e938fa551de13657fd4a0e9cbc7b3f8",
   "files": [
    "runs/slice2_ensemble.json",
    "runs/slice4_friction.json",

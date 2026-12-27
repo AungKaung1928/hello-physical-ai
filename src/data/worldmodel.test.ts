@@ -28,6 +28,10 @@ describe('world model data', () => {
     expect([r.test_episodes, r.seeds, r.k, r.inside_sim_range, r.transfer_unit]).toEqual([tr.args.test_eps, tr.args.seeds, tr.args.k, tr.coverage.real_rows_inside_all, tr.unit])
     expect(r.transfer_k10_deg).toEqual({ zero: tr.results.zero.k10, sim_mlp: tr.results['sim MLP'].k10 })
     expect([r.fps, r.twin_mlp_k10_deg, r.real_mlp_k10_deg]).toEqual([re.fps, tw.results['twin MLP'].k10, re.results.mlp.k10])
+    // The text says: some scored episodes were in the servo fit, and without them the twin is still behind.
+    const o = show('runs/slice5_twin_fit_overlap.json').results.stacking
+    for (const m of ['twin MLP', 'real MLP']) expect(o[m].all, m).toEqual(m === 'twin MLP' ? r.twin_mlp_k10_deg : r.real_mlp_k10_deg)
+    o.fit_episodes_in_test.forEach((n: number, i: number) => { expect(n).toBeGreaterThan(0); expect(o['twin MLP'].unseen[i], `split ${i}`).toBeGreaterThan(o['real MLP'].unseen[i]) })
     // The twin and real-trained models share the test split, the number of splits and the rollout length.
     for (const k of ['seeds', 'test_eps', 'k']) { expect(tw.args[k], k).toBe(re.args[k]); expect(tr.args[k], k).toBe(re.args[k]) }
     expect(tw.unit).toContain(`${re.fps} fps`)
