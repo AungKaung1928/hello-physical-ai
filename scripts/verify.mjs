@@ -80,11 +80,13 @@ try {
   const heroDelay = Number((readFileSync(join(ROOT, 'src/chapters/heroLoop.ts'), 'utf8').match(/HERO_DELAY = (\d+)/) ?? [])[1])
   let still = { frame: 0, gap: 0 }
   ep.real_deg.forEach((r, f) => r.forEach((v, j) => { const g = Math.abs(ep.sim_by_delay[heroDelay].deg[f][j] - v); if (g > still.gap) still = { frame: f, gap: g } }))
-  const heroOf = (dom) => ({ frame: Number((dom.match(/id="hero"[^>]*data-frame="(\d+)"/) ?? [])[1] ?? NaN), ready: /<canvas[^>]*data-ready="true"/.test(dom), link: dom.includes('id="hero-open" href="#replay"') })
+  const heroOf = (dom) => ({ frame: Number((dom.match(/id="hero"[^>]*data-frame="(\d+)"/) ?? [])[1] ?? NaN), ready: /<canvas[^>]*data-ready="true"/.test(dom), link: dom.includes('id="hero-start"') && dom.includes('href="#real2sim"'),
+    results: (dom.match(/class="ix-v">[^<–]*\d/g) ?? []).length })
   for (const lang of Object.keys(TITLES)) {
     const { dom, errors } = chrome(`${BASE}?lang=${lang}`, { budget: 6000 })
     const h = heroOf(dom)
-    check(h.link && h.ready, `${lang} home: Ghost Arm hero with its link, 3D scene drawn`)
+    check(h.link && h.ready, `${lang} home: Ghost Arm hero with its link to chapter 1, 3D scene drawn`)
+    check(h.results === HASHES.length, `${lang} home: every chapter is listed with a result (${h.results} of ${HASHES.length})`)
     check(h.frame > 0, `${lang} home: hero moves without a click (frame ${h.frame})`)
     check(errors.length === 0, `${lang} home: no console error${errors.length ? ': ' + errors[0] : ''}`)
   }
@@ -95,10 +97,10 @@ try {
     const c = cursorOf(chrome(BASE + hash, { reduce: true }).dom)
     check(c === LAST[hash], `reduced motion ${hash}: still frame at the last step (cursor ${c})`)
   }
-  for (const lang of Object.keys(TITLES)) for (const hash of HASHES) {
+  for (const lang of Object.keys(TITLES)) for (const hash of ['', ...HASHES]) {
     const phone = chrome(`${BASE}phone.html?lang=${lang}${hash}`, { size: `600,${PHONE_H}`, budget: 4000 }).dom.match(/PHONE (\d+) CUT (\d+) ?([^<]*)/)
-    check(phone && Number(phone[1]) <= 390, `390 px ${lang} ${hash}: no horizontal scroll (scrollWidth ${phone?.[1]})`)
-    check(phone && phone[2] === '0', `390 px ${lang} ${hash}: no chart label sticks out of its chart (${phone?.[2]} cut ${phone?.[3] ?? ''})`)
+    check(phone && Number(phone[1]) <= 390, `390 px ${lang} ${hash || 'home'}: no horizontal scroll (scrollWidth ${phone?.[1]})`)
+    check(phone && phone[2] === '0', `390 px ${lang} ${hash || 'home'}: no chart label sticks out of its chart (${phone?.[2]} cut ${phone?.[3] ?? ''})`)
   }
   for (const hash of HASHES) for (const theme of ['light', 'dark']) {
     const n = hash.slice(1)

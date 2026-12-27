@@ -10,12 +10,14 @@ type Props = {
   delay: number
   peak: boolean
   lessonGap?: number
-  /** Home-screen version: no camera buttons, no lesson line, a lower canvas. */
+  /** false = the recorded arm alone. */
+  twin?: boolean
+  /** Home-screen version: no camera buttons, no lesson line. */
   compact?: boolean
   children: ReactNode
 }
 
-export function GhostArm({ r, c, frame, delay, peak, lessonGap, compact, children }: Props) {
+export function GhostArm({ r, c, frame, delay, peak, lessonGap, twin = true, compact, children }: Props) {
   const canvas = useRef<HTMLCanvasElement>(null)
   const [scene, setScene] = useState<ReturnType<typeof createScene>>()
   const [failed, setFailed] = useState(false)
@@ -47,8 +49,8 @@ export function GhostArm({ r, c, frame, delay, peak, lessonGap, compact, childre
   }, [r, failed])
 
   useEffect(() => {
-    if (!failed) scene?.update(frame, delay, overhead)
-  }, [scene, failed, frame, delay, overhead])
+    if (!failed) scene?.update(frame, delay, overhead, twin)
+  }, [scene, failed, frame, delay, overhead, twin])
 
   if (failed) return <div className="arm-fallback">{children}{!compact && <p className="keys">{c.fallback}</p>}</div>
   return (

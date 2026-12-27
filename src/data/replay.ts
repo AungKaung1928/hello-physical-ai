@@ -23,6 +23,8 @@ export function worstMoment(d: number) {
   REPLAY.real_deg.forEach((r, f) => r.forEach((v, j) => { const g = Math.abs(sim[f][j] - v); if (g > best.gap) best = { frame: f, joint: j, gap: g } }))
   return best
 }
+/** Largest |sim - real| over the arm joints at every frame, for one delay. */
+export const gapTrack = (d: number) => REPLAY.real_deg.map((r, f) => Math.max(...r.map((v, j) => Math.abs(REPLAY.sim_by_delay[d].deg[f][j] - v))))
 /** Real joint speed at a frame (deg per frame, backward difference) times the delay: the gap a pure command lag predicts. */
 export function lagPrediction(frame: number, joint: number, delay: number) {
   const r = REPLAY.real_deg

@@ -68,7 +68,7 @@ try {
     await open(BASE, 'h1')
     check((await js('innerWidth')) === width, `viewport ${width} px`)
     // Home hero: canvas above the fold (phone 844 px, laptop 800 px tall), the box keeps its height while the scene loads,
-    // the frame advances, and the link opens chapter 2 (where the hero is gone).
+    // the frame advances, and the start link opens chapter 1 (where the hero is gone).
     const heroBox = () => js(`(() => { const h = document.querySelector('#hero .hero-stage'), c = document.querySelector('#hero canvas'); return [Math.round(h.getBoundingClientRect().height), c ? Math.round(c.getBoundingClientRect().bottom) : -1, Number(document.querySelector('#hero').dataset.frame ?? -1)] })()`)
     const before = await heroBox()
     await until('hero scene', () => js(`document.querySelector('#hero canvas')?.dataset.ready === 'true'`), 30000)
@@ -78,8 +78,29 @@ try {
     check(a[1] > 0 && a[1] <= (width === 390 ? 844 : 800), `${width} home: hero canvas above the fold (bottom ${a[1]} px)`)
     check(before[0] === a[0], `${width} home: hero box keeps its height while loading (${before[0]} -> ${a[0]} px)`)
     check(b[2] > a[2] || b[2] < 5, `${width} home: hero frame advances (${a[2]} -> ${b[2]})`)
-    await click('#hero-open')
-    check((await js(`location.hash + ' ' + !!document.querySelector('#hero')`)) === '#replay false', `${width} home: hero link opens #replay, hero gone there`)
+    // The four step buttons: each shows its own text, Learn ends on a later frame than Record; Play stops the loop.
+    const step = () => js(`(() => { const h = document.querySelector('#hero'); return { f: Number(h.dataset.frame), n: h.querySelector('h2').innerText, run: h.dataset.running } })()`)
+    const steps = []
+    for (const b of ['record', 'copy', 'delay', 'learn']) { await click(`#hero-${b}`); steps.push(await step()) }
+    check(new Set(steps.map((x) => x.n)).size === 4 && steps.every((x, i) => i === 0 || x.f > steps[i - 1].f), `${width} home: four steps, four texts, frames ${steps.map((x) => x.f).join(' < ')}`)
+    await click('#hero-play')
+    const p = await step(); await sleep(400)
+    check(p.run === 'false' && (await step()).f === p.f, `${width} home: Pause holds the frame (${p.f})`)
+    // Keyboard on the figure: arrows move one frame, Space plays.
+    const key = async (k, code) => { for (const type of ['keyDown', 'keyUp']) await send('Input.dispatchKeyEvent', { type, key: k, code: k === ' ' ? 'Space' : k, windowsVirtualKeyCode: code }); await sleep(120) }
+    await js(`document.querySelector('#hero .instrument').focus()`)
+    await key('ArrowLeft', 37)
+    const back = (await step()).f
+    await key('ArrowRight', 39)
+    check(back === p.f - 1 && (await step()).f === p.f, `${width} home: arrow keys move one frame (${p.f} -> ${back} -> ${p.f})`)
+    await key(' ', 32)
+    check((await step()).run === 'true', `${width} home: Space plays`)
+    await click('#hero-start')
+    check((await js(`location.hash + ' ' + !!document.querySelector('#hero') + ' ' + scrollY`)) === '#real2sim false 0', `${width} home: start link opens chapter 1 at the top, hero gone there`)
+    await click('#step-next')
+    check((await js('location.hash')) === '#replay', `${width}: next link at the end of chapter 1 opens chapter 2`)
+    await click('#home-link')
+    check(await js(`!!document.querySelector('#hero') && !!document.querySelector('#index')`), `${width}: the title leads back to the home screen`)
     for (const lang of ['en', 'ja']) {
       for (const h of HASHES) {
         await open(`${BASE}?lang=${lang}#${h}`, `#${h}`)

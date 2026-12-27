@@ -1,16 +1,18 @@
 # Hello Physical AI
 
-![Ghost Arm: a recorded robot arm and its transparent simulated twin](docs/ghost-arm.gif)
-The home screen of the [live app](https://hello-physical-ai.vercel.app/): a real SO-ARM100 recording (episode 40, 473 frames) and its MuJoCo twin, which gets the same commands 5 frames late. The loop plays at about 2 times real speed.
+[![CI](https://github.com/AungKaung1928/hello-physical-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/AungKaung1928/hello-physical-ai/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/github/license/AungKaung1928/hello-physical-ai)](LICENSE)
+
+Follow one real robot arm: copy it in a simulator, train a policy there, and measure what breaks. Twelve chapters, English and Japanese.
 
 **Live: https://hello-physical-ai.vercel.app**
 
-From demonstrations to intelligent robots. Understand how robots learn.
+![Ghost Arm: a recorded robot arm and its transparent simulated twin, in four steps](docs/ghost-arm.gif)
 
-An interactive study app that follows one SO-ARM100 robot arm from real logs to a fitted MuJoCo simulator,
-then to the policies trained and tested on it.
+The home screen: a real SO-ARM100 recording (episode 40, 473 frames) and its MuJoCo twin. When the twin gets the same commands 5 frames late,
+the largest joint gap reaches 15.54°. The last step shows what late commands cost a learned policy: lift success falls from 0.75 to 0.64. The GIF plays at about 2 times real speed.
+
 Each chapter has one figure that plays on its own: step through it, change one variable, replay it, then read the evidence.
-Text in English and Japanese.
 
 ![Chapter 1: held-out tracking error per joint, before and after the real-to-sim fit](docs/ch1.png)
 
@@ -105,7 +107,7 @@ Chapter 12 reads `runs/scaling_act.json`, `runs/scaling_act_fresh_small.json` an
 Node 22 or newer, no GPU.
 
 ```bash
-git clone <this repo URL>
+git clone https://github.com/AungKaung1928/hello-physical-ai.git
 cd hello-physical-ai
 npm ci          # first time only
 npm run dev     # http://localhost:5173
@@ -121,7 +123,7 @@ and a clone of so-arm100-sim. The command is at the top of the script.
 
 ## Arm model
 
-The 3D replay loads Three.js and the [SO-ARM100 visual meshes](public/so100/NOTICE.txt) only in chapter 2.
+The 3D replay loads Three.js and the [SO-ARM100 visual meshes](public/so100/NOTICE.txt) after the first paint, on the home screen and in chapter 2.
 The Robot Studio model from MuJoCo Menagerie is distributed under [Apache-2.0](public/so100/LICENSE).
 The exported local transforms, fitted offsets and jaw angles drive both poses. Without WebGL 2 the side view
 and joint plot still work. The side view alone hides base rotation.

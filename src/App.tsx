@@ -13,6 +13,7 @@ import { WorldModel } from './chapters/WorldModel'
 import { SmolVla } from './chapters/SmolVla'
 import { Scaling } from './chapters/Scaling'
 import { HomeHero } from './chapters/HomeHero'
+import { ChapterIndex } from './chapters/ChapterIndex'
 
 export const CHAPTERS = [
   { id: 'real2sim', nav: (t: Strings) => t.real2sim.nav, View: Real2Sim },
@@ -42,16 +43,16 @@ const LANG_NAME: Record<Lang, string> = { en: 'EN', ja: '日本語' }
 export function App() {
   const [lang, setLang] = useState<Lang>(initialLang)
   const [ch, setCh] = useState(chapterFromHash)
-  // Home screen = no chapter in the address: it carries the Ghost Arm hero above the chapter list.
+  // Home screen = no chapter in the address: the Ghost Arm hero, then every chapter with its result.
   const [home, setHome] = useState(() => location.hash === '')
   const t = STRINGS[lang]
-  useEffect(() => { const on = () => { setCh(chapterFromHash()); setHome(location.hash === '') }; addEventListener('hashchange', on); return () => removeEventListener('hashchange', on) }, [])
+  useEffect(() => { const on = () => { setCh(chapterFromHash()); setHome(location.hash === ''); scrollTo(0, 0) }; addEventListener('hashchange', on); return () => removeEventListener('hashchange', on) }, [])
   useEffect(() => { document.documentElement.lang = lang; document.title = t.title }, [lang, t.title])
   return (
-    <div className="shell">
+    <div className={home ? 'shell home' : 'shell'}>
       <header className="top">
         <div>
-          <h1>{t.title}</h1>
+          <h1><a id="home-link" href="#">{t.title}</a></h1>
           <p className="tagline">{t.tagline}</p>
         </div>
         <div className="langs" role="group" aria-label={t.langLabel}>
@@ -60,7 +61,7 @@ export function App() {
           ))}
         </div>
       </header>
-      {home && <HomeHero t={t} />}
+      {home ? <main><HomeHero t={t} /><ChapterIndex t={t} /></main> : <>
       <nav aria-label={t.chapters} className="chapters">
         <select id="chapter-picker" className="chapter-picker" aria-label={t.chapters} value={CHAPTERS[ch].id} onChange={e => { location.hash = e.target.value }}>
           {CHAPTERS.map((c, i) => <option key={c.id} value={c.id}>{i + 1} · {c.nav(t)}</option>)}
@@ -70,6 +71,11 @@ export function App() {
         ))}</ol>
       </nav>
       <main>{(() => { const View = CHAPTERS[ch].View; return <View key={CHAPTERS[ch].id} t={t} /> })()}</main>
+      <nav className="steps" aria-label={t.nextLabel}>
+        {ch > 0 ? <a id="step-prev" href={`#${CHAPTERS[ch - 1].id}`}>← {ch} · {CHAPTERS[ch - 1].nav(t)}</a> : <a id="step-prev" href="#">← {t.title}</a>}
+        {ch + 1 < CHAPTERS.length ? <a id="step-next" href={`#${CHAPTERS[ch + 1].id}`}>{ch + 2} · {CHAPTERS[ch + 1].nav(t)} →</a> : <a id="step-next" href="#">{t.chapters} →</a>}
+      </nav>
+      </>}
     </div>
   )
 }

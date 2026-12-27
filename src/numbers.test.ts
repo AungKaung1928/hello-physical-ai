@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { CHAPTERS } from './App'
 import { STRINGS } from './i18n'
-import { ACT } from './data/act'
+import { ACT, teacher } from './data/act'
 import { DRAB, DRBD, paired } from './data/drab'
 import { EDGE, periodMs, range } from './data/edge'
 import { LANGUAGE, cell, score } from './data/language'
@@ -33,7 +33,10 @@ const EXPECTED: Record<string, string[]> = {
   '.real2sim.stages.0': [DEF(0)],
   '.real2sim.stages.1': [DEF(1)],
   '.real2sim.stages.2': [DEF(2)],
-  '.hero.caption': [DEF(100), String(REPLAY.episode), String(REPLAY.real_deg.length), String(HERO_DELAY)],
+  '.hero.start': [DEF(1)],
+  '.hero.beats.2.text': [String(HERO_DELAY)],
+  '.hero.beats.3.text': [String(laggySteps), f(teacher('laggy').success_rate, 2)],
+  '.hero.caption': [DEF(100), String(REPLAY.episode), DEF(3)], // SO-ARM100, 3D
   '.hero.fallback': [DEF(3)],
   '.replay.intro': [String(REPLAY.episode), f((REPLAY.real_deg.length - 1) / REPLAY.fps, 2), String(REPLAY.fps)],
   '.replay.reconstruction': [DEF(3)],

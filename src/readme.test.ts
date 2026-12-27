@@ -9,7 +9,7 @@ import { EDGE, periodMs, range } from './data/edge'
 import { EXPERT, cell as expert } from './data/expert'
 import { LANGUAGE, cell as lang, score } from './data/language'
 import { R2S, mean } from './data/real2sim'
-import { DELAYS, REPLAY, meanErr } from './data/replay'
+import { DELAYS, REPLAY, meanErr, worstMoment } from './data/replay'
 import { HERO_DELAY } from './chapters/heroLoop'
 import { WM, idx, mean as avg, value } from './data/worldmodel'
 import { SPREAD, factor, secondBelow, secondKp } from './data/spread'
@@ -32,8 +32,8 @@ const script = (f: string, name: string) => Number(readFileSync(join(import.meta
 const gifSpeed = script('hero_frames.mjs', 'STEP') / REPLAY.fps / (script('hero_gif.py', 'FRAME_MS') / 1000)
 
 const EXPECTED: Record<string, string[]> = {
-  intro: [DEF(100)],
-  hero: [DEF(100), String(REPLAY.episode), String(REPLAY.real_deg.length), String(HERO_DELAY), String(Math.round(gifSpeed))],
+  hero: [DEF(100), String(REPLAY.episode), String(REPLAY.real_deg.length), String(HERO_DELAY), f(worstMoment(HERO_DELAY).gap, 2),
+    f(ACT.cells.nominal.success_rate, 2), f(ACT.cells.laggy.success_rate, 2), String(Math.round(gifSpeed))],
   figure: [DEF(1), DEF(1)],
   1: [DEF(1), f(mean(pp[0]), 3), f(mean(pp.at(-1)!), 3)],
   2: [DEF(2), String(REPLAY.real_deg.length), String(DELAYS[0]), String(DELAYS.at(-1)), f(meanErr(DELAYS[0]), 3), f(meanErr(DELAYS.at(-1)!), 3), DEF(100)],
@@ -66,8 +66,8 @@ const EXPECTED: Record<string, string[]> = {
 }
 
 const readme = readFileSync(join(import.meta.dirname, '../README.md'), 'utf8')
-const paras = readme.slice(0, readme.indexOf('## Where the numbers come from')).split(/\n\n+/).filter((p) => /\d/.test(p))
-const key = (p: string) => p.match(/^Chapter (\d+)/)?.[1] ?? (p.startsWith('![Ghost Arm') ? 'hero' : p.startsWith('![') ? 'figure' : 'intro')
+const paras = readme.slice(0, readme.indexOf('## Where the numbers come from')).split(/\n\n+/).filter((p) => /\d/.test(p) && !p.startsWith('[![')) // badges: a link, no result
+const key = (p: string) => p.match(/^Chapter (\d+)/)?.[1] ?? (p.startsWith('The home screen:') ? 'hero' : p.startsWith('![') ? 'figure' : 'intro')
 const nums = (s: string) => (s.match(/\d+(?:\.\d+)?/g) ?? []).sort()
 
 describe('README numbers come from the data', () => {

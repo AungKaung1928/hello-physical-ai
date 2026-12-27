@@ -81,7 +81,8 @@ export function createScene(canvas: HTMLCanvasElement, r: ReplayData, parts: Awa
   })
   resize.observe(canvas)
   return {
-    update(frame: number, delay: number, overhead: boolean) {
+    update(frame: number, delay: number, overhead: boolean, twin = true) {
+      sim.base.visible = twin
       const track = r.sim_by_delay[delay]
       real.setPose(r.real_deg[frame], r.real_jaw_deg[frame])
       sim.setPose(track.deg[frame], track.jaw_deg[frame])
