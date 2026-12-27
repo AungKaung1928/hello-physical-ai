@@ -1,22 +1,19 @@
 {
  "_source": {
   "repo": "so-arm100-vla",
-  "commit": "8bae718f11024d03be75cea4db21564260c9a7b8",
+  "commit": "c202b65d52f482d638255b21b70804e2255bcd27",
   "files": [
    "runs/smolvla_zero_shot.json",
    "runs/smolvla_diag_data.json",
    "runs/smolvla_diag_model.json",
-   "runs/smolvla_ft_smoke_seen.json",
-   "runs/smolvla_ft_smoke.json",
    "runs/smolvla_diag_weights.json",
    "runs/smolvla_run2_diag_model.json",
-   "runs/smolvla_run2_smoke.json",
    "runs/smolvla_run2_diag_weights.json",
    "runs/smolvla_run3_diag_model.json",
-   "runs/smolvla_run3_smoke.json",
+   "runs/smolvla_run3_eval.json",
    "runs/smolvla_run3_diag_weights.json",
    "runs/smolvla_run4_diag_model.json",
-   "runs/smolvla_run4_smoke.json"
+   "runs/smolvla_run4_eval.json"
   ]
  },
  "tasks": [
@@ -128,16 +125,6 @@
      }
     }
    },
-   "smoke": {
-    "training": [
-     3,
-     9
-    ],
-    "held_out": [
-     0,
-     3
-    ]
-   },
    "closed_loop": {
     "episodes": 8,
     "success": 1,
@@ -148,7 +135,8 @@
     ]
    },
    "expert_changed": 0.5453,
-   "mujoco": "4.1.0"
+   "mujoco": "4.1.0",
+   "eval": null
   },
   {
    "id": 2,
@@ -203,16 +191,6 @@
      }
     }
    },
-   "smoke": {
-    "training": [
-     1,
-     9
-    ],
-    "held_out": [
-     0,
-     3
-    ]
-   },
    "closed_loop": {
     "episodes": 8,
     "success": 0,
@@ -223,7 +201,8 @@
     ]
    },
    "expert_changed": 1.0,
-   "mujoco": "3.13.0"
+   "mujoco": "3.13.0",
+   "eval": null
   },
   {
    "id": 3,
@@ -278,16 +257,6 @@
      }
     }
    },
-   "smoke": {
-    "training": [
-     4,
-     9
-    ],
-    "held_out": [
-     0,
-     3
-    ]
-   },
    "closed_loop": {
     "episodes": 8,
     "success": 2,
@@ -298,7 +267,41 @@
     ]
    },
    "expert_changed": 1.0,
-   "mujoco": "3.13.0"
+   "mujoco": "3.13.0",
+   "eval": {
+    "training": [
+     33,
+     270
+    ],
+    "reworded": [
+     28,
+     270
+    ],
+    "held_out": [
+     1,
+     90
+    ],
+    "by_task": {
+     "reach": [
+      26,
+      90
+     ],
+     "push": [
+      1,
+      60
+     ],
+     "lift": [
+      6,
+      60
+     ],
+     "pick_place": [
+      0,
+      60
+     ]
+    },
+    "episodes_per_pair": 30,
+    "scene_overlap": 0
+   }
   },
   {
    "id": 4,
@@ -353,16 +356,6 @@
      }
     }
    },
-   "smoke": {
-    "training": [
-     2,
-     9
-    ],
-    "held_out": [
-     0,
-     3
-    ]
-   },
    "closed_loop": {
     "episodes": 8,
     "success": 0,
@@ -373,7 +366,41 @@
     ]
    },
    "expert_changed": null,
-   "mujoco": "3.13.0"
+   "mujoco": "3.13.0",
+   "eval": {
+    "training": [
+     35,
+     270
+    ],
+    "reworded": [
+     23,
+     270
+    ],
+    "held_out": [
+     3,
+     90
+    ],
+    "by_task": {
+     "reach": [
+      28,
+      90
+     ],
+     "push": [
+      2,
+      60
+     ],
+     "lift": [
+      4,
+      60
+     ],
+     "pick_place": [
+      1,
+      60
+     ]
+    },
+    "episodes_per_pair": 30,
+    "scene_overlap": 0
+   }
   }
  ]
 }

@@ -13,7 +13,7 @@ import { DELAYS, REPLAY, meanErr } from './data/replay'
 import { HERO_DELAY } from './chapters/heroLoop'
 import { WM, idx, mean as avg, value } from './data/worldmodel'
 import { SPREAD, factor, secondBelow, secondKp } from './data/spread'
-import { SMOLVLA, TOL_DEG, err, run, smokeTotal, still, tolerance } from './data/smolvla'
+import { SMOLVLA, TOL_DEG, err, evalOf, still, tolerance } from './data/smolvla'
 import { SCALING, gap, mean as netMean, seeds as nets } from './data/scaling'
 
 // The README chapter paragraphs repeat numbers from the data, so they are held to the same rule as the app text:
@@ -62,7 +62,7 @@ const EXPECTED: Record<string, string[]> = {
     f(-gap(0), 2), String(SCALING.sizes[0]), f(-gap(SCALING.sizes.length - 1), 2), String(SCALING.sizes.at(-1))],
   11: [DEF(11), String(SMOLVLA.zero_shot.successes), String(SMOLVLA.zero_shot.episodes), DEF(4), f(err(4, 'lift:red', 'training'), 2),
     f(err(4, 'lift:red', 'new'), 2), f(still(4, 'lift:red', 'new'), 2), String(TOL_DEG), f(tolerance('lift:red'), 2),
-    ...smokeTotal(3).map(String), ...smokeTotal(4).map(String), DEF(3), DEF(4), String(run(1).closed_loop.episodes)],
+    DEF(3), DEF(4), ...[evalOf(3).training[0], ...evalOf(4).training, evalOf(3).reworded[0], ...evalOf(4).reworded, evalOf(3).held_out[0], ...evalOf(4).held_out, evalOf(3).episodes_per_pair].map(String)],
 }
 
 const readme = readFileSync(join(import.meta.dirname, '../README.md'), 'utf8')
@@ -108,7 +108,7 @@ describe('README source list', () => {
     expect(readme).toContain(`${EDGE.control_hz} Hz control rate`)
     for (const file of [...WM._source.files, ...SCALING._source.files]) expect(readme, file).toContain(file)
     for (const file of SMOLVLA._source.files) expect(readme, file).toContain(file.replace(/smolvla_(?:run\d_)?diag_(model|weights)\.json$/, 'smolvla_*diag_$1.json')
-      .replace(/smolvla_run\d_smoke\.json$/, 'smolvla_run*_smoke.json').replace(/smolvla_ft_smoke\w*\.json$/, 'smolvla_ft_smoke*.json'))
+      .replace(/smolvla_run\d_eval\.json$/, 'smolvla_run*_eval.json'))
     for (const file of LANGUAGE._source.files) expect(readme, file).toContain(file.replace(/eval_policy_\w+_s0_\w+\.json$/, 'eval_policy_*_s0_*.json'))
   })
   it('names every chapter 9 run file and script (robot-demo-audit)', () => {

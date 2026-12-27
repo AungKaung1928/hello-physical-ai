@@ -2,6 +2,14 @@ import raw from './smolvla.json'
 
 export type Where = 'training' | 'new'
 type Err = { chunk: number; first10: number; hold_still: number }
+type Eval = {
+  training: number[]; reworded: number[]; held_out: number[]
+  /** Training pairs only, split by task. */
+  by_task: Record<string, number[]>
+  episodes_per_pair: number
+  /** Evaluation scenes that also occur in the training log. */
+  scene_overlap: number
+}
 type Run = {
   id: number
   /** Action chunks averaged per (task, where) cell. */
@@ -9,8 +17,8 @@ type Run = {
   /** MuJoCo version the diagnostic of this run was scored under. */
   mujoco: string
   err: Record<string, Record<Where, Err>>
-  /** One episode per (task, colour) pair: [successes, episodes]. */
-  smoke: { training: number[]; held_out: number[] }
+  /** Success on new cube layouts, [successes, episodes]; null = this run was never evaluated. */
+  eval: Eval | null
   closed_loop: { episodes: number; success: number; grasped: number; closest_cm: number[] }
   /** Fraction of the action expert's main weights that differ from the pretrained model; null = no weight check was run. */
   expert_changed: number | null
@@ -27,11 +35,8 @@ export const run = (id: number) => SMOLVLA.runs.find((r) => r.id === id)!
 export const err = (id: number, task: string, w: Where) => run(id).err[task][w].chunk
 /** The same error when the arm does not move at all. */
 export const still = (id: number, task: string, w: Where) => run(id).err[task][w].hold_still
-/** Smoke check over training and held-out pairs together: [successes, episodes]. */
-export const smokeTotal = (id: number) => {
-  const { training: t, held_out: h } = run(id).smoke
-  return [t[0] + h[0], t[1] + h[1]]
-}
+/** The evaluation of a run that has one. */
+export const evalOf = (id: number) => run(id).eval!
 /** Offset the dashed line marks, and the expert's replay success at that offset. */
 export const TOL_DEG = 1
 export const tolerance = (task: string, sd = TOL_DEG) => SMOLVLA.tolerance.success[task][SMOLVLA.tolerance.sd_deg.indexOf(sd)]

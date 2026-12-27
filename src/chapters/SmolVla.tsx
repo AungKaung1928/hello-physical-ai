@@ -70,20 +70,22 @@ export function SmolVla({ t }: { t: Strings }) {
         <p id="smolvla-what" className="keys">{c.run} {R[cur].id}: {c.what[cur]}</p>
 
         <table className="deltas">
-          <thead><tr><th>{c.run}</th><th>{c.col.smokeTrain}</th><th>{c.col.smokeHeld}</th><th>{c.col.grasp}</th><th>{c.col.changed}</th></tr></thead>
+          <thead><tr><th>{c.run}</th><th>{c.col.train}</th><th>{c.col.reworded}</th><th>{c.col.held}</th><th>{c.col.changed}</th></tr></thead>
           <tbody>{R.map((rn, k) => (
             <tr key={rn.id}>
               <td className={k === cur ? 'out' : ''}>{rn.id}</td>
-              <td>{frac(rn.smoke.training)}</td>
-              <td>{frac(rn.smoke.held_out)}</td>
-              <td>{rn.closed_loop.grasped} / {rn.closed_loop.episodes}</td>
+              <td>{rn.eval ? frac(rn.eval.training) : c.notRun}</td>
+              <td>{rn.eval ? frac(rn.eval.reworded) : c.notRun}</td>
+              <td>{rn.eval ? frac(rn.eval.held_out) : c.notRun}</td>
               <td>{rn.expert_changed == null ? c.notRun : `${(rn.expert_changed * 100).toFixed(1)} %`}</td>
             </tr>
           ))}</tbody>
         </table>
+        <p id="smolvla-tasks" className="delay-summary">{c.byTask}: {R[cur].eval ? Object.entries(R[cur].eval.by_task).map(([k, v]) => `${k} ${frac(v)}`).join(' · ') : c.notRun}</p>
         <p className="keys">{t.keys}</p>
       </div>
 
+      <p id="smolvla-result">{c.result}</p>
       <p className="check">{c.check}</p>
       <p className="lede">{c.limit}</p>
       <p className="src">{t.source}: {SMOLVLA._source.repo} runs/smolvla_*.json @ {SMOLVLA._source.commit.slice(0, 7)}</p>

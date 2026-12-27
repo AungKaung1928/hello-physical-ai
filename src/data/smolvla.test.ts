@@ -3,22 +3,23 @@ import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { STRINGS } from '../i18n'
-import { AXIS_MAX, SMOLVLA, TOL_DEG, err, smokeTotal, still, tolerance, type Where } from './smolvla'
+import { AXIS_MAX, SMOLVLA, TOL_DEG, err, evalOf, still, run, tolerance, type Where } from './smolvla'
 
 // Sibling source repo on the author's machine; CI has no copy, so the cross-check skips there.
 const VLA = join(import.meta.dirname, '../../../ml/so-arm100-vla')
 const show = (f: string) => JSON.parse(execFileSync('git', ['-C', VLA, 'show', `${SMOLVLA._source.commit}:${f}`], { encoding: 'utf8' }))
-type Cell = { success_rate: number; n_episodes: number }
-const count = (cells: Record<string, Cell>, split: string) => {
-  const v = Object.entries(cells).filter(([k]) => k.startsWith(split + '/')).map(([, c]) => c)
-  return [v.reduce((a, c) => a + c.success_rate * c.n_episodes, 0), v.reduce((a, c) => a + c.n_episodes, 0)]
+type Cell = { success_rate: number; n_episodes: number; seeds: number[] }
+const count = (cells: Record<string, Cell>, prefix: string) => {
+  const v = Object.entries(cells).filter(([k]) => k.startsWith(prefix)).map(([, c]) => c)
+  const n = (c: Cell) => c.n_episodes * c.seeds.length
+  return [Math.round(v.reduce((a, c) => a + c.success_rate * n(c), 0)), v.reduce((a, c) => a + n(c), 0)]
 }
-// Run id -> its files in the source repo (run 1 is the unnumbered first fine-tune; run 4 has no weight check).
-const FILES: Record<number, { pre: string; smoke: string[]; weights: boolean }> = {
-  1: { pre: '', smoke: ['runs/smolvla_ft_smoke_seen.json', 'runs/smolvla_ft_smoke.json'], weights: true },
-  2: { pre: 'run2_', smoke: ['runs/smolvla_run2_smoke.json'], weights: true },
-  3: { pre: 'run3_', smoke: ['runs/smolvla_run3_smoke.json'], weights: true },
-  4: { pre: 'run4_', smoke: ['runs/smolvla_run4_smoke.json'], weights: false },
+// Run id -> its files in the source repo (run 1 is the unnumbered first fine-tune; run 4 has no weight check; runs 1 and 2 no evaluation).
+const FILES: Record<number, { pre: string; evaluated: boolean; weights: boolean }> = {
+  1: { pre: '', evaluated: false, weights: true },
+  2: { pre: 'run2_', evaluated: false, weights: true },
+  3: { pre: 'run3_', evaluated: true, weights: true },
+  4: { pre: 'run4_', evaluated: true, weights: false },
 }
 const WHERE: Where[] = ['training', 'new']
 
@@ -42,8 +43,12 @@ describe('SmolVLA fine-tune data', () => {
         expect(chunks).toBe(r.chunks)
       }
       expect(r.mujoco).toBe(m.mujoco)
-      const cells = Object.assign({}, ...f.smoke.map((s) => read(s).cells))
-      expect(r.smoke).toEqual({ training: count(cells, 'seen'), held_out: count(cells, 'combo') })
+      if (f.evaluated) {
+        const e = read(`runs/smolvla_${f.pre}eval.json`)
+        expect(r.eval).toEqual({ training: count(e.cells, 'seen/'), reworded: count(e.cells, 'paraphrase/'), held_out: count(e.cells, 'combo/'),
+          by_task: Object.fromEntries(['reach', 'push', 'lift', 'pick_place'].map((t) => [t, count(e.cells, `seen/${t}:`)])),
+          episodes_per_pair: e.episodes * e.seeds, scene_overlap: e.training_scene_overlap })
+      } else expect(r.eval).toBeNull()
       const cl = (Object.values(m.closed_loop) as { success: boolean; grasped: boolean; closest_cm: number }[][]).flat()
       expect(r.closed_loop).toEqual({ episodes: cl.length, success: cl.filter((e) => e.success).length, grasped: cl.filter((e) => e.grasped).length,
         closest_cm: [Math.min(...cl.map((e) => e.closest_cm)), Math.max(...cl.map((e) => e.closest_cm))] })
@@ -60,7 +65,7 @@ describe('SmolVLA fine-tune data', () => {
     expect(SMOLVLA.runs.map((r) => err(r.id, 'lift:red', 'training').toFixed(2))).toEqual(['8.71', '3.74', '3.70', '4.30'])
     expect(SMOLVLA.runs.map((r) => err(r.id, 'lift:red', 'new').toFixed(2))).toEqual(['12.50', '10.51', '9.00', '10.28'])
     expect(still(4, 'lift:red', 'new').toFixed(2)).toBe('12.39')
-    expect(SMOLVLA.runs.map((r) => smokeTotal(r.id).join('/'))).toEqual(['3/12', '1/12', '4/12', '2/12'])
+    expect([3, 4].map((id) => [evalOf(id).training, evalOf(id).reworded, evalOf(id).held_out].map((x) => x.join('/')))).toEqual([['33/270', '28/270', '1/90'], ['35/270', '23/270', '3/90']])
     expect(SMOLVLA.runs.map((r) => r.chunks)).toEqual([6, 15, 15, 15])
     expect(SMOLVLA.runs.map((r) => `${r.closed_loop.grasped}/${r.closed_loop.episodes}`)).toEqual(['0/8', '0/8', '0/8', '0/8'])
     expect(SMOLVLA.runs.map((r) => r.expert_changed)).toEqual([0.5453, 1, 1, null])
@@ -89,11 +94,21 @@ describe('the chapter text is true', () => {
       expect(h - n, t).toBeLessThan(n - tr)
     }
   })
-  it('no run grasped the cube, and the smoke check is one episode per pair', () => {
-    for (const r of SMOLVLA.runs) {
-      expect(r.closed_loop.grasped).toBe(0)
-      expect([r.smoke.training[1], r.smoke.held_out[1]]).toEqual([9, 3])
+  it('success is low: under 1 in 7 on training pairs, most of it reach, and no evaluation scene was trained on', () => {
+    for (const id of [3, 4]) {
+      const e = evalOf(id)
+      expect(e.training[0] / e.training[1]).toBeLessThan(1 / 7)
+      expect(e.by_task.reach[0] / e.training[0]).toBeGreaterThan(0.75)
+      expect(e.scene_overlap).toBe(0)
+      expect(Object.values(e.by_task).reduce((a, [s, n]) => [a[0] + s, a[1] + n], [0, 0])).toEqual(e.training)
     }
+    for (const l of ['en', 'ja'] as const) expect(STRINGS[l].smolvla.result).toMatch(/low|低い/)
+  })
+  it('the two runs differ by a few episodes per row, so the text ranks neither', () => {
+    for (const k of ['training', 'reworded', 'held_out'] as const) expect(Math.abs(evalOf(3)[k][0] - evalOf(4)[k][0])).toBeLessThanOrEqual(5)
+  })
+  it('runs 1 and 2 never grasped the cube in their closed-loop episodes', () => {
+    for (const id of [1, 2]) expect(run(id).closed_loop.grasped).toBe(0)
   })
   it.each(['en', 'ja'] as const)('%s: names Kaggle as where the training ran, and the check names the toggle', (l) => {
     const c = STRINGS[l].smolvla
