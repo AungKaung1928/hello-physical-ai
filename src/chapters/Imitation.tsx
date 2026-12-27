@@ -70,6 +70,7 @@ export function Imitation({ t }: { t: Strings }) {
         <p className="keys">{t.keys}</p>
       </div>
 
+      <p className="src">{c.note}</p>
       <p className="check">{c.check}</p>
       <p className="src">{t.source}: {ACT._source.repo} {ACT._source.files.join(', ')} @ {ACT._source.commit.slice(0, 7)}</p>
     </section>

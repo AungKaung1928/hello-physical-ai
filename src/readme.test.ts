@@ -40,7 +40,8 @@ const EXPECTED: Record<string, string[]> = {
   3: [DEF(3), String(fric.length), f(Math.min(...fric), 2), f(Math.max(...fric), 2), String(fric.length),
     f(SPREAD.dr.default.frictionloss[1], 1), f(SPREAD.dr.real_informed.frictionloss[1], 1), String(secondBelow), String(secondKp.length)],
   4: [DEF(4), String(EXPERT.n_episodes), String(expert('lift', 'nominal').per_seed.length),
-    f(expert('lift', 'nominal').success_rate, 2), f(expert('lift', 'small').success_rate, 2)],
+    f(expert('lift', 'nominal').success_rate, 2), f(expert('lift', 'heavy').success_rate, 2), f(expert('lift', 'small').success_rate, 2),
+    '2026', '12', '28', '0.90', '0.73'], // the correction: its date and the two values it replaces
   5: [DEF(5), f(ACT.cells.nominal.success_rate, 2), f(ACT.cells.real_fit.success_rate, 2), laggySteps,
     f(ACT.cells.laggy.success_rate, 2), f(teacher('laggy').success_rate, 2), String(ACT.seeds.length), String(teacher('nominal').per_seed.length)],
   6: [DEF(6), String(DRAB.train_seeds.length), laggySteps, String(lag.bAhead), String(lag.n), f(lag.mean, 3), f(lag.sd, 3),

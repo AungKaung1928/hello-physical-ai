@@ -11,7 +11,7 @@ export const EXPERT = raw as {
   cells: Record<string, Cell>
 }
 /** Fixed x range of the ch 4 seed chart. x() clamps low only so a mean - sd bar ends at the axis; a seed dot below min would hide there. */
-export const AXIS = { min: 0.6, max: 1.0 }
+export const AXIS = { min: 0.5, max: 1.0 }
 /** What a physics cell changes, in words when it changes nothing (nominal). */
 export const settings = (phys: string, t: Strings) => (EXPERT.overrides[phys] === '{}' ? t.noChange : EXPERT.overrides[phys])
 export const cell = (task: string, phys: string) => EXPERT.cells[`${task}/${phys}`]

@@ -66,7 +66,7 @@ describe('chapter list on the home screen', () => {
     for (const l of ['en', 'ja'] as const) expect(STRINGS[l].home.parts).toHaveLength(PARTS.length)
   })
   it('pins the numbers on screen', () => {
-    expect(Object.values(RESULT)).toEqual(['0.370° → 0.294°', null, '20 / 20', '0.93 → 0.73', '0.75 → 0.64', '4 / 6', '0.35 – 0.44 ms', '0.102 → 0.036', '0.27 %', '×1.50 / ×0.97', '33, 35 / 270', '0.06 → 0.38'])
+    expect(Object.values(RESULT)).toEqual(['0.370° → 0.294°', null, '20 / 20', '0.93 → 0.70', '0.75 → 0.64', '4 / 6', '0.35 – 0.44 ms', '0.102 → 0.036', '0.27 %', '×1.50 / ×0.97', '33, 35 / 270', '0.06 → 0.38'])
   })
 })
 

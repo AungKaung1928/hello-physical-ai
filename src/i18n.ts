@@ -85,7 +85,7 @@ const en = {
     verdict: 'gap vs seed spread',
     beyond: 'beyond',
     within: 'within',
-    check: 'Check: push sits inside the seed spread under every physics change, while small drops lift by 0.20. Which result says the physics matters, and which says the scripted push itself is the limit? Then pick real_fit and weak: lift rises beyond the spread in both, and the only setting they share is a lower servo gain (kp). What could a softer servo help at the grasp?',
+    check: 'Check: heavy drops lift by 0.32 and small drops it by 0.23, both beyond the seed spread. push leaves the spread only under heavy, yet it is the weakest task even under nominal physics. Which result says the physics matters, and which says the scripted push itself is the limit? Then pick real_fit and weak: lift rises beyond the spread in both, and the only setting they share is a lower servo gain (kp). What could a softer servo help at the grasp?',
   },
   imitation: {
     nav: 'Does the learned policy hold up?',
@@ -96,6 +96,7 @@ const en = {
     seeds: 'seeds shown',
     expert: 'expert',
     drop: 'ACT vs its nominal',
+    note: 'Correction, 2026-12-28: when the cube’s mass or size changed, the simulator kept contact values computed for the normal cube. The expert’s heavy and small rows were measured again with the fix. The ACT rows for heavy and small are still from before it, so do not compare the two there.',
     check: 'Check: on the fitted real-servo physics (real_fit) ACT stays inside its seed spread, but with 3 steps of latency (laggy) it drops while the expert does not. What does the student lack that the teacher has?',
   },
   language: {
@@ -341,7 +342,7 @@ const ja: Strings = {
     verdict: '差とシードばらつき',
     beyond: '超える',
     within: '範囲内',
-    check: '確認: push はどの物理変更でもシードのばらつきの範囲内に収まるが、small では lift が 0.20 下がる。物理が効いていると示すのはどちらで、スクリプトの push 自体が限界だと示すのはどちらか？ 次に real_fit と weak を選ぶ。どちらでも lift がばらつきを超えて上がり、共通する設定はサーボゲイン（kp）が低いことだけ。柔らかいサーボは把持のどこを助けうるか？',
+    check: '確認: lift は heavy で 0.32、small で 0.23 下がり、どちらもシードのばらつきを超える。push がばらつきを超えるのは heavy だけだが、既定の物理でも最も成功率の低いタスクである。物理が効いていると示すのはどちらで、スクリプトの push 自体が限界だと示すのはどちらか？ 次に real_fit と weak を選ぶ。どちらでも lift がばらつきを超えて上がり、共通する設定はサーボゲイン（kp）が低いことだけ。柔らかいサーボは把持のどこを助けうるか？',
   },
   imitation: {
     nav: '学習した方策は耐えるか？',
@@ -352,6 +353,7 @@ const ja: Strings = {
     seeds: '表示中のシード',
     expert: 'エキスパート',
     drop: 'ACT の既定物理との差',
+    note: '訂正 (2026-12-28): キューブの質量や大きさを変えたとき、シミュレータには通常のキューブで計算した接触の値が残っていた。エキスパートの heavy と small は修正後に測り直した。ACT の heavy と small は修正前の値なので、その行では両者を比べないこと。',
     check: '確認: 実機サーボに同定した物理（real_fit）では ACT はシードのばらつきの範囲内だが、3 ステップの遅延（laggy）ではエキスパートは落ちないのに ACT は落ちる。教師にあって生徒にないものは何か？',
   },
   language: {

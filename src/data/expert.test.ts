@@ -29,15 +29,19 @@ describe('expert success data', () => {
     expect(STRINGS.ja.seeds.intro).toContain('push と pick_place では目標地点')
   })
   it('pins the numbers on screen', () => {
-    expect(EXPERT.cells['lift/small'].success_rate.toFixed(2)).toBe('0.73')
+    expect(EXPERT.cells['lift/heavy'].success_rate.toFixed(2)).toBe('0.61')
+    expect(EXPERT.cells['lift/small'].success_rate.toFixed(2)).toBe('0.70')
     expect(EXPERT.cells['lift/nominal'].success_rate.toFixed(2)).toBe('0.93')
     expect(EXPERT.cells['pick_place/real_fit'].success_rate.toFixed(2)).toBe('0.97')
     expect(EXPERT.cells['push/nominal'].per_seed).toEqual([0.83, 0.82, 0.7, 0.67, 0.77])
   })
-  it('the check question is true: push stays inside the seed spread in every column, small drops lift and pick_place', () => {
-    for (const p of EXPERT.physics.slice(1)) expect(vsNominal('push', p).beyondSpread).toBe(false)
-    for (const t of ['lift', 'pick_place']) expect(vsNominal(t, 'small').beyondSpread).toBe(true)
-    expect(vsNominal('lift', 'small').delta.toFixed(2)).toBe('-0.20')
+  it('the check question is true: push leaves the seed spread only on heavy, heavy and small drop lift and pick_place, push is weakest on nominal', () => {
+    for (const p of EXPERT.physics.slice(1)) expect(vsNominal('push', p).beyondSpread, p).toBe(p === 'heavy')
+    for (const t of ['lift', 'pick_place']) for (const p of ['heavy', 'small']) expect(vsNominal(t, p).beyondSpread).toBe(true)
+    expect(vsNominal('lift', 'heavy').delta.toFixed(2)).toBe('-0.32')
+    expect(vsNominal('lift', 'small').delta.toFixed(2)).toBe('-0.23')
+    const nominal = EXPERT.tasks.map((t) => EXPERT.cells[`${t}/nominal`].success_rate)
+    expect(EXPERT.tasks[nominal.indexOf(Math.min(...nominal))]).toBe('push')
   })
   it('the check question is true: lift rises beyond the spread on real_fit and weak, whose only shared change is a lower kp', () => {
     for (const p of ['real_fit', 'weak']) {

@@ -11,7 +11,7 @@ import { CELLS, DRBD, paired } from '../data/drab'
 
 // Every chapter with physics buttons says what the selected cell changes, so a reader who lands on it by link sees it too.
 describe('physics buttons show the selected cell settings', () => {
-  it.each([['seeds', Seeds, 'small'], ['imitation', Imitation, 'laggy'], ['drab', DrAB, 'laggy']] as const)('%s', (_, View, cell) => {
+  it.each([['seeds', Seeds, 'heavy'], ['imitation', Imitation, 'laggy'], ['drab', DrAB, 'laggy']] as const)('%s', (_, View, cell) => {
     const html = renderToString(createElement(View, { t: STRINGS.en })).replace(/<!-- -->/g, '')
     expect(html).toContain(`${cell} = ${EXPERT.overrides[cell]}`.replace(/"/g, '&quot;'))
   })

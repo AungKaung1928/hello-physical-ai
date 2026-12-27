@@ -32,8 +32,9 @@ range (up to 2.0 times). The real-informed range (up to 3.5 times) covers all of
 on a second public recording (stacking) the refitted motor gain is below both ranges in 19 of 20 episodes.
 
 Chapter 4 asks whether a success-rate gap is real or seed noise. A scripted expert, 100 episodes on each of 5 seeds:
-a smaller cube drops lift from 0.93 to 0.73, beyond the seed spread, while push stays inside the spread under every
-physics change.
+lift drops from 0.93 to 0.61 with a cube three times as heavy and to 0.70 with a smaller one, both beyond the seed
+spread, while push leaves the spread only with the heavy cube. Corrected 2026-12-28: the simulator had kept contact
+values of the normal cube, and the heavy cube looked nearly harmless (0.90; the small one 0.73).
 
 Chapter 5 puts an ACT-style imitation policy (reduced ACT, no style variable) next to the scripted expert it learned from (lift task). On the fitted
 real-servo physics it stays inside its seed spread (0.75 to 0.73). With 3 control steps of latency it drops to 0.64

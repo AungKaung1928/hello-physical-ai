@@ -9,7 +9,7 @@ const { min: XMIN, max: XMAX } = AXIS
 
 export function Seeds({ t }: { t: Strings }) {
   const c = t.seeds
-  const [phys, setPhys] = useState('small')
+  const [phys, setPhys] = useState('heavy')
   const { cursor, playing, toggle, scrub, onKey } = usePlayhead(SEEDS - 1, SPEED)
   const shown = Math.floor(cursor + 1e-6) + 1
   const W = 400, left = 92, right = 16, rowH = 44
@@ -34,7 +34,7 @@ export function Seeds({ t }: { t: Strings }) {
         <p className="src">{c.units}</p>
 
         <svg viewBox={`0 0 ${W} ${H}`} className="bars" role="img" aria-label={`${c.axis}. nominal / ${phys}`}>
-          {[0.6, 0.7, 0.8, 0.9, 1.0].map((g) => (
+          {[0.5, 0.6, 0.7, 0.8, 0.9, 1.0].map((g) => (
             <g key={g}>
               <line x1={x(g)} x2={x(g)} y1={0} y2={H - 22} className="grid" />
               <text x={x(g)} y={H - 6} className="tick" textAnchor="middle">{g.toFixed(1)}</text>
