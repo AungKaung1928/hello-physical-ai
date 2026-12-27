@@ -1,7 +1,7 @@
 {
  "_source": {
   "repo": "so-arm100-il",
-  "commit": "b99f24b1abddb26edc1700b427b19c196c419506",
+  "commit": "54aa3232f23da9c13290bf10b2fd41819151ec21",
   "files": [
    "runs/eval_bc_act_lift.json",
    "runs/eval_bc_act_lift_realfit.json"
@@ -46,13 +46,13 @@
   },
   "heavy": {
    "per_seed": [
-    0.79,
-    0.73,
-    0.74,
-    0.77
+    0.45,
+    0.37,
+    0.37,
+    0.44
    ],
-   "success_rate": 0.7575000000000001,
-   "success_std": 0.027537852736430536
+   "success_rate": 0.4075,
+   "success_std": 0.04349329450233297
   },
   "weak": {
    "per_seed": [
@@ -76,13 +76,13 @@
   },
   "small": {
    "per_seed": [
-    0.33,
-    0.35,
-    0.45,
-    0.41
+    0.43,
+    0.41,
+    0.38,
+    0.44
    ],
-   "success_rate": 0.385,
-   "success_std": 0.05507570547286102
+   "success_rate": 0.415,
+   "success_std": 0.026457513110645904
   }
  }
 }

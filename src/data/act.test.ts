@@ -29,21 +29,28 @@ describe('ACT eval data', () => {
     const show = (repo: string, c: string, f: string) => JSON.parse(execFileSync('git', ['-C', repo, 'show', `${c}:${f}`], { encoding: 'utf8' }))
     const r = { ...show(SRC, ACT._source.commit, 'runs/eval_bc_act_lift.json').results, ...show(SRC, ACT._source.commit, 'runs/eval_bc_act_lift_realfit.json').results }
     const e = { ...show(SIM, EXPERT._source.commit, 'runs/expert_success.json').cells, ...show(SIM, EXPERT._source.commit, 'runs/expert_success_realfit.json').cells }
-    const keys = ['task', 'physics', 'dr', 'seeds', 'n_episodes', 'so_arm100_sim'] as const
+    const keys = ['task', 'physics', 'dr', 'n_episodes', 'so_arm100_sim'] as const
     const pick = (o: Record<string, unknown>) => Object.fromEntries(keys.map((k) => [k, o[k]]))
-    for (const p of Object.keys(ACT.cells)) expect(pick(r[p])).toEqual(pick(e[`${ACT.task}/${p}`]))
+    for (const p of Object.keys(ACT.cells)) {
+      const teacherRun = e[`${ACT.task}/${p}`]
+      expect(pick(r[p])).toEqual(pick(teacherRun))
+      for (const s of ACT.seeds) for (const run of [r[p], teacherRun]) expect(run.seeds, p).toContain(s)
+    }
+    // Cells that change the cube need the corrected bench: the one the teacher's numbers come from.
+    for (const p of ['heavy', 'small']) expect(r[p].so_arm100_sim_commit).toBe(EXPERT._source.commit)
   })
   it('pins the numbers on screen', () => {
     expect(ACT.cells.nominal.success_rate.toFixed(2)).toBe('0.75')
     expect(ACT.cells.real_fit.success_rate.toFixed(2)).toBe('0.73')
     expect(ACT.cells.laggy.success_rate.toFixed(2)).toBe('0.64')
-    expect(ACT.cells.small.success_rate.toFixed(2)).toBe('0.39')
+    expect(ACT.cells.small.success_rate.toFixed(2)).toBe('0.41')
+    expect(ACT.cells.heavy.success_rate.toFixed(2)).toBe('0.41')
     expect(teacher('laggy').success_rate.toFixed(2)).toBe('0.92')
   })
-  it('the check question is true: real_fit is within the seed spread, laggy and small are not', () => {
+  it('the check question is true: real_fit is within the seed spread, laggy, heavy and small are not', () => {
     expect(actVsNominal('real_fit').beyondSpread).toBe(false)
     expect(actVsNominal('laggy').beyondSpread).toBe(true)
-    expect(actVsNominal('small').beyondSpread).toBe(true)
+    for (const p of ['heavy', 'small']) expect(actVsNominal(p).beyondSpread, p).toBe(true)
     // ...while the expert does not drop on laggy
     expect(vsNominal(ACT.task, 'laggy').beyondSpread).toBe(false)
   })

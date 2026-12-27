@@ -96,7 +96,7 @@ const en = {
     seeds: 'seeds shown',
     expert: 'expert',
     drop: 'ACT vs its nominal',
-    note: 'Correction, 2026-12-28: when the cube’s mass or size changed, the simulator kept contact values computed for the normal cube. The expert’s heavy and small rows were measured again with the fix. The ACT rows for heavy and small are still from before it, so do not compare the two there.',
+    note: 'Correction, 2026-12-28: when the cube’s mass or size changed, the simulator kept contact values computed for the normal cube. The heavy and small rows of both were measured again with the fix. Before it, ACT on heavy looked as good as on nominal (0.76); it is 0.41.',
     check: 'Check: on the fitted real-servo physics (real_fit) ACT stays inside its seed spread, but with 3 steps of latency (laggy) it drops while the expert does not. What does the student lack that the teacher has?',
   },
   language: {
@@ -353,7 +353,7 @@ const ja: Strings = {
     seeds: '表示中のシード',
     expert: 'エキスパート',
     drop: 'ACT の既定物理との差',
-    note: '訂正 (2026-12-28): キューブの質量や大きさを変えたとき、シミュレータには通常のキューブで計算した接触の値が残っていた。エキスパートの heavy と small は修正後に測り直した。ACT の heavy と small は修正前の値なので、その行では両者を比べないこと。',
+    note: '訂正 (2026-12-28): キューブの質量や大きさを変えたとき、シミュレータには通常のキューブで計算した接触の値が残っていた。両者の heavy と small を修正後に測り直した。修正前の ACT は heavy でも既定の物理と同じくらい良く見えた（0.76）が、正しくは 0.41 である。',
     check: '確認: 実機サーボに同定した物理（real_fit）では ACT はシードのばらつきの範囲内だが、3 ステップの遅延（laggy）ではエキスパートは落ちないのに ACT は落ちる。教師にあって生徒にないものは何か？',
   },
   language: {
