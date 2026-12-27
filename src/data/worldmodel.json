@@ -1,7 +1,7 @@
 {
  "_source": {
   "repo": "so-arm100-world-model",
-  "commit": "aaf321c55346ddfefb806f4a156976969474c884",
+  "commit": "37df213fd2d7d54cf23fa39e4aa9c4e2a03f350f",
   "files": [
    "runs/slice2_ensemble.json",
    "runs/slice4_friction.json",
@@ -77,9 +77,9 @@
     8.703978878379088
    ],
    "sim_mlp": [
-    13.419631862439546,
-    16.52038328623239,
-    9.608214509581764
+    13.430367780014073,
+    16.52365302971153,
+    9.61647438241087
    ]
   },
   "fps": 30,

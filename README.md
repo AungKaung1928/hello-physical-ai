@@ -67,7 +67,7 @@ it is wrong. For an ensemble of 5 networks trained on 40 simulated episodes, dou
 median error to 1.50 times its trained value while the disagreement between the networks stays at 0.97 times, so the
 ensemble gives no warning; a test on the prediction residual flags 10 of 10 such episodes. On tasks it never saw, the
 disagreement does rise (2.45 and 2.80 times). On real SO-100 joints the simulator-trained model is worse than predicting
-no motion over 10 steps (13.18° against 8.70°); trained on a MuJoCo twin of the real commands it reaches 0.770° against
+no motion over 10 steps (13.19° against 8.70°); trained on a MuJoCo twin of the real commands it reaches 0.770° against
 0.700° for a model trained on the real episodes. A friction change on the real arm was not measured.
 
 Chapter 11 fine-tunes SmolVLA, a pretrained vision-language-action model, on the same simulated tasks: four training

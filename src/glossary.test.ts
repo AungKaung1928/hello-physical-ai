@@ -12,7 +12,7 @@ const SHARED: [string, RegExp][] = [
 ]
 const TERMS: Record<Lang, [string, RegExp][]> = {
   en: [['policy', new RegExp(`policy ${B}|policy is`, 'i')], ['ORT', /Runtime \(ORT\)/], ['DR', /randomization \(DR\)/i], ['held-out', /held-out \S+ \(/i], ['cell', /cell \(/i], ['standard error', /standard error \(/i], ['fine-tuned', /fine-tuned \(/], ['nominal', /nominal physics \(/], ['behaviour cloning', /behaviour cloning: /], ...SHARED],
-  ja: [['方策', new RegExp(`方策${B}`)], ['ORT', /Runtime（ORT）/], ['DR', /ランダム化（DR）/], ['ホールドアウト', /ホールドアウトの\S+?（/], ['セル', /セル（/], ['標準誤差', /標準誤差（/], ['ファインチューニング', /ファインチューニング（/], ['行動模倣', /行動模倣で学習した: /], ...SHARED],
+  ja: [['方策', new RegExp(`方策${B}`)], ['ORT', /Runtime（ORT）/], ['DR', /ランダム化（DR）/], ['ホールドアウト', /ホールドアウトの\S+?（/], ['セル', /セル（/], ['標準誤差', /標準誤差（/], ['ファインチューニング', /ファインチューニング（/], ['行動クローニング', /行動クローニングで学習した: /], ...SHARED],
 }
 
 describe('a term is explained the first time a reader meets it', () => {

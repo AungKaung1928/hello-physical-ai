@@ -49,7 +49,7 @@ describe('world model data', () => {
     expect(WM.conditions.map((c) => c.flagged)).toEqual([[1, 10], [1, 10], [10, 10], null, null])
     const r = WM.real
     expect([mean(r.transfer_k10_deg.sim_mlp).toFixed(2), mean(r.transfer_k10_deg.zero).toFixed(2), mean(r.twin_mlp_k10_deg).toFixed(3), mean(r.real_mlp_k10_deg).toFixed(3)])
-      .toEqual(['13.18', '8.70', '0.770', '0.700'])
+      .toEqual(['13.19', '8.70', '0.770', '0.700'])
   })
   it('the check question is true: friction x2 raises the error and not the disagreement, the unseen tasks raise both', () => {
     expect(value(fx2, 'err', 'rel')).toBeGreaterThan(1.4)
