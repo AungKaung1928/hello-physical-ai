@@ -33,11 +33,10 @@ export const CHAPTERS = [
 const IDS = CHAPTERS.map((c) => c.id)
 const chapterFromHash = () => Math.max(0, CHAPTERS.findIndex((c) => '#' + c.id === location.hash))
 
+// English for everyone; Japanese by the button or a ?lang=ja link, never from the browser language.
 function initialLang(): Lang {
   const q = new URLSearchParams(location.search).get('lang')
-  if (q && (LANGS as string[]).includes(q)) return q as Lang
-  const n = navigator.language.slice(0, 2)
-  return (LANGS as string[]).includes(n) ? (n as Lang) : 'en'
+  return q && (LANGS as string[]).includes(q) ? (q as Lang) : 'en'
 }
 
 const LANG_NAME: Record<Lang, string> = { en: 'EN', ja: '日本語' }

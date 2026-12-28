@@ -18,12 +18,13 @@ const CHROME = [process.env.CHROME, 'google-chrome', 'chromium', 'chromium-brows
 if (!CHROME) throw new Error('no Chrome found: set CHROME=/path/to/chrome')
 const winPath = (p) => (CHROME.endsWith('.exe') ? spawnSync('wslpath', ['-w', p], { encoding: 'utf8' }).stdout.trim() : p)
 
-function chrome(url, { size = '1280,1000', shot, reduce = false, budget = 2500 } = {}) {
+function chrome(url, { size = '1280,1000', shot, reduce = false, budget = 2500, browserLang } = {}) {
   // The two swiftshader flags: the home hero and the replay chapter draw with WebGL 2. A current Chrome on a machine with no GPU
   // (the CI runner) gives a page no WebGL context unless software rendering is asked for; the hero check failed there (2026-12-24).
   const args = ['--headless=new', '--disable-gpu', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--no-first-run', '--hide-scrollbars',
     `--window-size=${size}`, `--virtual-time-budget=${budget}`, '--enable-logging=stderr', '--v=0']
   if (reduce) args.push('--force-prefers-reduced-motion')
+  if (browserLang) args.push(`--accept-lang=${browserLang}`)
   if (shot) args.push(`--screenshot=${winPath(join(OUT, shot))}`)
   else args.push('--dump-dom')
   let r = spawnSync(CHROME, [...args, url], { encoding: 'utf8', timeout: 60_000 })
@@ -82,6 +83,7 @@ try {
   ep.real_deg.forEach((r, f) => r.forEach((v, j) => { const g = Math.abs(ep.sim_by_delay[heroDelay].deg[f][j] - v); if (g > still.gap) still = { frame: f, gap: g } }))
   const heroOf = (dom) => ({ frame: Number((dom.match(/id="hero"[^>]*data-frame="(\d+)"/) ?? [])[1] ?? NaN), ready: /<canvas[^>]*data-ready="true"/.test(dom), link: dom.includes('id="hero-start"') && dom.includes('href="#real2sim"'),
     results: (dom.match(/class="ix-v">[^<–]*\d/g) ?? []).length })
+  check(chrome(BASE, { browserLang: 'ja' }).dom.includes('<html lang="en"'), 'a Japanese browser opens the app in English')
   for (const lang of Object.keys(TITLES)) {
     const { dom, errors } = chrome(`${BASE}?lang=${lang}`, { budget: 6000 })
     const h = heroOf(dom)
