@@ -95,6 +95,20 @@ try {
     check(back === p.f - 1 && (await step()).f === p.f, `${width} home: arrow keys move one frame (${p.f} -> ${back} -> ${p.f})`)
     await key(' ', 32)
     check((await step()).run === 'true', `${width} home: Space plays`)
+    // Page keys: Escape leaves the figure, then the arrows change the chapter; inside a chapter's figure they step it.
+    const at = () => js(`location.hash + ' ' + document.documentElement.lang`)
+    const l0 = (await at()).split(' ')[1], went = []
+    for (const [k, c] of [['Escape', 27], ['ArrowRight', 39], ['ArrowRight', 39], ['ArrowLeft', 37], ['l', 76], ['l', 76]]) { await key(k, c); went.push(await at()) }
+    const l1 = l0 === 'en' ? 'ja' : 'en'
+    check(went.join() === [` ${l0}`, `#real2sim ${l0}`, `#replay ${l0}`, `#real2sim ${l0}`, `#real2sim ${l1}`, `#real2sim ${l0}`].join(), `${width}: Escape, right, right, left, L, L -> ${went.join(', ')}`)
+    await js(`document.querySelector('#real2sim-instrument').focus()`)
+    const cur = () => js(`document.querySelector('#real2sim-instrument').dataset.cursor`)
+    await key('ArrowLeft', 37)
+    const c1 = await cur(); await key('ArrowLeft', 37)
+    const stay = (await at()).startsWith('#real2sim ') && (await cur()) <= c1
+    await key('Escape', 27); await key('h', 72)
+    check(stay && (await js(`location.hash === '' && !!document.querySelector('#hero')`)), `${width}: arrows stay in a focused figure, then Escape and H open the home screen`)
+    await until('hero again', () => js(`document.querySelector('#hero canvas')?.dataset.ready === 'true'`), 30000)
     await click('#hero-start')
     check((await js(`location.hash + ' ' + !!document.querySelector('#hero') + ' ' + scrollY`)) === '#real2sim false 0', `${width} home: start link opens chapter 1 at the top, hero gone there`)
     await click('#step-next')

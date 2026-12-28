@@ -78,6 +78,7 @@ h2 { font-size: 1.25rem; }
 .log li.on { color: var(--text); border-left-color: var(--worst); }
 .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
 .keys { font-size: 12px; font-family: var(--mono); }
+@media (hover: none) { .page-keys { display: none; } }
 .check { border-left: 2px solid var(--text); padding-left: 12px; }
 .src { font-size: 12px; font-family: var(--mono); overflow-wrap: anywhere; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

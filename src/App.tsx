@@ -14,6 +14,7 @@ import { SmolVla } from './chapters/SmolVla'
 import { Scaling } from './chapters/Scaling'
 import { HomeHero } from './chapters/HomeHero'
 import { ChapterIndex } from './chapters/ChapterIndex'
+import { usePageKeys } from './pageKeys'
 
 export const CHAPTERS = [
   { id: 'real2sim', nav: (t: Strings) => t.real2sim.nav, View: Real2Sim },
@@ -29,6 +30,7 @@ export const CHAPTERS = [
   { id: 'smolvla', nav: (t: Strings) => t.smolvla.nav, View: SmolVla },
   { id: 'scaling', nav: (t: Strings) => t.scaling.nav, View: Scaling },
 ] as const
+const IDS = CHAPTERS.map((c) => c.id)
 const chapterFromHash = () => Math.max(0, CHAPTERS.findIndex((c) => '#' + c.id === location.hash))
 
 function initialLang(): Lang {
@@ -47,6 +49,7 @@ export function App() {
   const [home, setHome] = useState(() => location.hash === '')
   const t = STRINGS[lang]
   useEffect(() => { const on = () => { setCh(chapterFromHash()); setHome(location.hash === ''); scrollTo(0, 0) }; addEventListener('hashchange', on); return () => removeEventListener('hashchange', on) }, [])
+  usePageKeys(home ? null : ch, IDS, () => setLang((l) => LANGS[(LANGS.indexOf(l) + 1) % LANGS.length]))
   useEffect(() => { document.documentElement.lang = lang; document.title = t.title }, [lang, t.title])
   return (
     <div className={home ? 'shell home' : 'shell'}>
@@ -72,10 +75,11 @@ export function App() {
       </nav>
       <main>{(() => { const View = CHAPTERS[ch].View; return <View key={CHAPTERS[ch].id} t={t} /> })()}</main>
       <nav className="steps" aria-label={t.nextLabel}>
-        {ch > 0 ? <a id="step-prev" href={`#${CHAPTERS[ch - 1].id}`}>← {ch} · {CHAPTERS[ch - 1].nav(t)}</a> : <a id="step-prev" href="#">← {t.title}</a>}
-        {ch + 1 < CHAPTERS.length ? <a id="step-next" href={`#${CHAPTERS[ch + 1].id}`}>{ch + 2} · {CHAPTERS[ch + 1].nav(t)} →</a> : <a id="step-next" href="#">{t.chapters} →</a>}
+        {ch > 0 ? <a id="step-prev" aria-keyshortcuts="ArrowLeft" href={`#${CHAPTERS[ch - 1].id}`}>← {ch} · {CHAPTERS[ch - 1].nav(t)}</a> : <a id="step-prev" aria-keyshortcuts="ArrowLeft" href="#">← {t.title}</a>}
+        {ch + 1 < CHAPTERS.length ? <a id="step-next" aria-keyshortcuts="ArrowRight" href={`#${CHAPTERS[ch + 1].id}`}>{ch + 2} · {CHAPTERS[ch + 1].nav(t)} →</a> : <a id="step-next" aria-keyshortcuts="ArrowRight" href="#">{t.chapters} →</a>}
       </nav>
       </>}
+      <p className="keys page-keys">{t.pageKeys}</p>
     </div>
   )
 }

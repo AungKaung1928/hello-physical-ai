@@ -9,6 +9,7 @@ const en = {
   play: 'Play',
   pause: 'Pause',
   keys: 'Left / Right: step  ·  Space: play',
+  pageKeys: 'Keyboard: ← / → chapter  ·  H home  ·  L language  ·  Esc leaves a figure, so ← / → change the chapter again',
   nextLabel: 'Previous and next chapter',
   hero: {
     label: 'Ghost Arm: a recorded robot arm and its simulated twin',
@@ -266,6 +267,7 @@ const ja: Strings = {
   play: '再生',
   pause: '一時停止',
   keys: '← / →: 1 ステップ移動  ·  Space: 再生',
+  pageKeys: 'キーボード: ← / → 章の移動  ·  H ホーム  ·  L 言語  ·  Esc 図の操作を終える（← / → は章の移動に戻る）',
   nextLabel: '前の章と次の章',
   hero: {
     label: 'Ghost Arm: 記録した実機アームと、シミュレーション上のツイン',
