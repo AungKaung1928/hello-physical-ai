@@ -100,6 +100,7 @@ try {
     const l0 = (await at()).split(' ')[1], went = []
     for (const [k, c] of [['Escape', 27], ['ArrowRight', 39], ['ArrowRight', 39], ['ArrowLeft', 37], ['l', 76], ['l', 76]]) { await key(k, c); went.push(await at()) }
     const l1 = l0 === 'en' ? 'ja' : 'en'
+    check((await js(`document.querySelector('.page-keys').getBoundingClientRect().height`)) > 0, `${width}: the line that names the page keys is visible`)
     check(went.join() === [` ${l0}`, `#real2sim ${l0}`, `#replay ${l0}`, `#real2sim ${l0}`, `#real2sim ${l1}`, `#real2sim ${l0}`].join(), `${width}: Escape, right, right, left, L, L -> ${went.join(', ')}`)
     await js(`document.querySelector('#real2sim-instrument').focus()`)
     const cur = () => js(`document.querySelector('#real2sim-instrument').dataset.cursor`)
