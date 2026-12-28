@@ -2,7 +2,7 @@ import { execFileSync } from 'node:child_process'
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { ACT, AXIS, actVsNominal, teacher } from './act'
+import { ACT, ACT_SEEDS, AXIS, actVsNominal, lowRuns, seedMean, teacher } from './act'
 import { EXPERT, vsNominal } from './expert'
 
 // Sibling source repo on the author's machine; CI has no copy, so the cross-check skips there.
@@ -39,7 +39,17 @@ describe('ACT eval data', () => {
     // Cells that change the cube need the corrected bench: the one the teacher's numbers come from.
     for (const p of ['heavy', 'small']) expect(r[p].so_arm100_sim_commit).toBe(EXPERT._source.commit)
   })
+  it.skipIf(!existsSync(SRC))('the 16 training seeds match the source table', () => {
+    const t = JSON.parse(execFileSync('git', ['-C', SRC, 'show', `${ACT_SEEDS._source.commit}:runs/multiseed_table.json`], { encoding: 'utf8' }))
+    const arm = (k: number) => t.arms.find((a: { chunk: number }) => a.chunk === k)
+    expect(ACT_SEEDS.train_seeds).toEqual(t.seeds)
+    expect(ACT_SEEDS.chunk_1).toEqual(arm(1).per_seed)
+    expect(ACT_SEEDS.chunk_20).toEqual(arm(20).per_seed)
+    expect(seedMean).toBeCloseTo(arm(20).mean, 10)
+  })
   it('pins the numbers on screen', () => {
+    expect(seedMean.toFixed(2)).toBe('0.48')
+    expect([ACT_SEEDS.chunk_20.length, lowRuns.length, Math.max(...lowRuns)]).toEqual([16, 6, 0.32])
     expect(ACT.cells.nominal.success_rate.toFixed(2)).toBe('0.75')
     expect(ACT.cells.real_fit.success_rate.toFixed(2)).toBe('0.73')
     expect(ACT.cells.laggy.success_rate.toFixed(2)).toBe('0.64')

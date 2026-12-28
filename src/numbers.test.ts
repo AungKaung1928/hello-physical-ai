@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { CHAPTERS } from './App'
 import { STRINGS } from './i18n'
-import { ACT, teacher } from './data/act'
+import { ACT, ACT_SEEDS, lowRuns, seedMean, teacher } from './data/act'
 import { DRAB, DRBD, paired } from './data/drab'
 import { EDGE, periodMs, range } from './data/edge'
 import { LANGUAGE, cell, score } from './data/language'
@@ -51,7 +51,8 @@ const EXPECTED: Record<string, string[]> = {
   '.seeds.intro': [String(EXPERT.n_episodes), String(EXPERT.cells['lift/nominal'].per_seed.length), DEF(1)],
   '.seeds.check': [f(-vsNominal('lift', 'heavy').delta, 2), f(-vsNominal('lift', 'small').delta, 2)],
   '.imitation.note': [DEF(2026), DEF(12), DEF(28), '0.76', f(ACT.cells.heavy.success_rate, 2)], // 0.76: the value the correction replaces
-  '.imitation.intro': [String(ACT.n_episodes), String(EXPERT.cells['lift/nominal'].per_seed.length), String(ACT.seeds.length)],
+  '.imitation.intro': [String(ACT.n_episodes), String(EXPERT.cells['lift/nominal'].per_seed.length), String(ACT.seeds.length),
+    String(ACT_SEEDS.train_seeds.length), f(seedMean, 2), String(lowRuns.length), f(Math.max(...lowRuns), 2)],
   '.imitation.check': [String(laggySteps)],
   '.drab.intro': [String(CHAPTERS.findIndex((c) => c.id === 'spread') + 1), DEF(5)],
   '.drab.tLabel': [DEF(5)],

@@ -39,7 +39,8 @@ values of the normal cube, and the heavy cube looked nearly harmless (0.90; the 
 Chapter 5 puts an ACT-style imitation policy (reduced ACT, no style variable) next to the scripted expert it learned from (lift task). On the fitted
 real-servo physics it stays inside its seed spread (0.75 to 0.73). With 3 control steps of latency it drops to 0.64
 while the expert holds 0.92. ACT is scored on 4 evaluation seeds, the expert on 5: the first seed reuses the scenes of the
-demonstrations. The policy is one training run, and repeated runs of the same recipe differ a lot.
+demonstrations. The policy is one training run, one of the better ones: over 16 training seeds (trained and evaluated on
+a Kaggle GPU) the same recipe averages 0.48, and 6 of those runs stay at 0.32 or below.
 
 Chapter 6 compares two RL training recipes over 6 training seeds: default domain randomization against ranges
 centred on the real fit. On 3 steps of latency the centred recipe is ahead in 4 of 6 seeds (+0.122 ± 0.188), but the
@@ -91,7 +92,7 @@ and a vitest test pins every number shown on screen. From [so-arm100-sim](https:
 chapter 1 reads `runs/real2sim_fit.json` and `runs/real2sim_transfer.json`, chapter 2 is regenerated from
 `runs/real2sim_fit.json` and `so_arm100_sim/real_replay.py` (above), chapter 3 reads `runs/real2sim_spread.json`, `runs/real2sim_spread_stacking.json`, the
 arm model and the physics settings in `so_arm100_sim/dr.py`, and chapter 4 reads `runs/expert_success*.json` with the same physics settings.
-Chapter 5 reads `runs/eval_bc_act_lift*.json` from [so-arm100-il](https://github.com/AungKaung1928/so-arm100-il),
+Chapter 5 reads `runs/eval_bc_act_lift*.json` and `runs/multiseed_table.json` from [so-arm100-il](https://github.com/AungKaung1928/so-arm100-il),
 chapter 6 `runs/dr_ab.json` and `runs/dr_ab_centred_lag_vs_centred.json` (arm D) from [so-arm100-rl](https://github.com/AungKaung1928/so-arm100-rl),
 chapters 7 and 8 `runs/act_cpp.json`, `runs/eval_policy_*_s0_*.json` and `runs/scene_overlap.json` from [so-arm100-vla](https://github.com/AungKaung1928/so-arm100-vla).
 The 20 Hz control rate in chapter 7 is read from `so_arm100_sim/env.py` in so-arm100-sim.
