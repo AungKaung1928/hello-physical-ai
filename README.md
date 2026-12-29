@@ -7,7 +7,7 @@ Follow one real robot arm: copy it in a simulator, train a policy there, and mea
 
 **Live: https://hello-physical-ai.vercel.app**
 
-![Ghost Arm: a recorded robot arm and its transparent simulated twin, in four steps](docs/ghost-arm.gif)
+![Ghost Arm: a recorded robot arm and its simulated twin, side by side and from above, in four steps](docs/ghost-arm.gif)
 
 The home screen: a real SO-ARM100 recording (episode 40, 473 frames) and its MuJoCo twin. When the twin gets the same commands 5 frames late,
 the largest joint gap reaches 15.54°. The last step shows what late commands cost a learned policy: lift success falls from 0.75 to 0.64. The GIF plays at about 2 times real speed.
