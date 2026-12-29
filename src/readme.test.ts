@@ -31,6 +31,10 @@ const fx2 = idx('friction_double')
 const script = (f: string, name: string) => Number(readFileSync(join(import.meta.dirname, '../scripts', f), 'utf8').match(new RegExp(`${name} = (\\d+)`))![1])
 const gifSpeed = script('hero_frames.mjs', 'STEP') / REPLAY.fps / (script('hero_gif.py', 'FRAME_MS') / 1000)
 
+const R5 = SMOLVLA.run5
+const run5Nums = [R5.id, 4, R5.demos_per_pair.run5, R5.demos_per_pair.run4, ...R5.eval.training].map(String)
+  .concat([R5.minus_run4.difference, ...R5.minus_run4.ci95].map((x) => Math.abs(x).toFixed(3)), '95') // 4 = run index, 95 = the interval's level
+
 const EXPECTED: Record<string, string[]> = {
   hero: [DEF(100), String(REPLAY.episode), String(REPLAY.real_deg.length), String(HERO_DELAY), f(worstMoment(HERO_DELAY).gap, 2),
     f(ACT.cells.nominal.success_rate, 2), f(ACT.cells.laggy.success_rate, 2), String(Math.round(gifSpeed))],
@@ -63,7 +67,7 @@ const EXPECTED: Record<string, string[]> = {
     f(-gap(0), 2), String(SCALING.sizes[0]), f(-gap(SCALING.sizes.length - 1), 2), String(SCALING.sizes.at(-1))],
   11: [DEF(11), String(SMOLVLA.zero_shot.successes), String(SMOLVLA.zero_shot.episodes), DEF(4), f(err(4, 'lift:red', 'training'), 2),
     f(err(4, 'lift:red', 'new'), 2), f(still(4, 'lift:red', 'new'), 2), String(TOL_DEG), f(tolerance('lift:red'), 2),
-    DEF(3), DEF(4), ...[evalOf(3).training[0], ...evalOf(4).training, evalOf(3).reworded[0], ...evalOf(4).reworded, evalOf(3).held_out[0], ...evalOf(4).held_out, evalOf(3).episodes_per_pair].map(String)],
+    DEF(3), DEF(4), ...[evalOf(3).training[0], ...evalOf(4).training, evalOf(3).reworded[0], ...evalOf(4).reworded, evalOf(3).held_out[0], ...evalOf(4).held_out, evalOf(3).episodes_per_pair].map(String), ...run5Nums],
 }
 
 const readme = readFileSync(join(import.meta.dirname, '../README.md'), 'utf8')
@@ -118,7 +122,7 @@ describe('README source list', () => {
   it('names the dataset file chapter 2 was exported from, and counts the fine-tunes as the data does', () => {
     expect(readme).toContain(`\`data/chunk-000/${REPLAY._source.dataset_file}\``)
     const words = ['zero', 'one', 'two', 'three', 'four', 'five', 'six']
-    expect(readme).toContain(`the ${words[SMOLVLA.runs.length]} fine-tunes behind them`)
+    expect(readme).toContain(`the ${words[SMOLVLA.runs.length + 1]} fine-tunes behind them`)
   })
 })
 

@@ -79,13 +79,22 @@ export function SmolVla({ t }: { t: Strings }) {
               <td>{rn.eval ? frac(rn.eval.held_out) : c.notRun}</td>
               <td>{rn.expert_changed == null ? c.notRun : `${(rn.expert_changed * 100).toFixed(1)} %`}</td>
             </tr>
-          ))}</tbody>
+          ))}
+            <tr id="smolvla-run5">
+              <td>{SMOLVLA.run5.id}</td>
+              <td>{frac(SMOLVLA.run5.eval.training)}</td>
+              <td>{frac(SMOLVLA.run5.eval.reworded)}</td>
+              <td>{frac(SMOLVLA.run5.eval.held_out)}</td>
+              <td>{c.notRun}</td>
+            </tr>
+          </tbody>
         </table>
         <p id="smolvla-tasks" className="delay-summary">{c.byTask}: {R[cur].eval ? Object.entries(R[cur].eval.by_task).map(([k, v]) => `${k} ${frac(v)}`).join(' · ') : c.notRun}</p>
         <p className="keys">{t.keys}</p>
       </div>
 
       <p id="smolvla-result">{c.result}</p>
+      <p id="smolvla-more">{c.more}</p>
       <p className="check">{c.check}</p>
       <p className="lede">{c.limit}</p>
       <p className="src">{t.source}: {SMOLVLA._source.repo} runs/smolvla_*.json @ {SMOLVLA._source.commit.slice(0, 7)}</p>

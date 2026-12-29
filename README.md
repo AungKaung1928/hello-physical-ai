@@ -72,13 +72,14 @@ disagreement does rise (2.45 and 2.80 times). On real SO-100 joints the simulato
 no motion over 10 steps (13.19° against 8.70°); trained on a MuJoCo twin of the real commands it reaches 0.770° against
 0.700° for a model trained on the real episodes. A friction change on the real arm was not measured.
 
-Chapter 11 fine-tunes SmolVLA, a pretrained vision-language-action model, on the same simulated tasks: four training
+Chapter 11 fine-tunes SmolVLA, a pretrained vision-language-action model, on the same simulated tasks: five training
 runs on a free Kaggle notebook GPU. With no training it solves 0 of 40 episodes.
 In run 4 the lift error against the expert is 4.30° on its training demonstrations but 10.28° on cube layouts it never
 saw, close to the 12.39° of not moving at all, and replaying the expert with a 1° offset already drops lift to 0.30. Success is low.
 On new cube layouts, 30 episodes per task and colour pair, runs 3 and 4 solve 33 and 35 of 270 episodes on the pairs they were trained on,
 28 and 23 of 270 with the instruction reworded, and 1 and 3 of 90 on pairs held out of training. Most successes are reach, and
-the two runs are too close to rank.
+the two runs are too close to rank. Run 5 repeats run 4 with 80 instead of 40 demonstrations per pair and solves 33 of 270 on the
+training pairs: a change of -0.007 in success rate, 95 % interval -0.059 to 0.044, so no difference is shown.
 
 Chapter 12 trains the same reduced ACT on the first 10, 25, 50, 100 and 200 demonstrations, 6 training seeds per size, and scores every
 network twice: on 50 scenes the demonstrations were recorded on and on 50 fresh ones. On fresh scenes the mean success rises from 0.06 to 0.38,
@@ -101,7 +102,7 @@ Chapter 9 reads `runs/*_audit.json`, `runs/*_drop.json`, `runs/*_draws.json` and
 Chapter 10 reads `runs/slice2_ensemble.json`, `runs/slice4_friction.json`, `runs/slice8_residual_detector.json`, `runs/slice5_transfer.json`,
 `runs/slice5_twin.json`, `runs/slice5_real.json`, `runs/slice10_rollout.json` and `runs/slice10_rollout_pickplace.json` (these two ran on a Kaggle CPU notebook) from [so-arm100-world-model](https://github.com/AungKaung1928/so-arm100-world-model).
 Chapter 11 reads `runs/smolvla_zero_shot.json`, `runs/smolvla_diag_data.json`, `runs/smolvla_*diag_model.json`, `runs/smolvla_*diag_weights.json`,
-and `runs/smolvla_run*_eval.json` from so-arm100-vla; the four fine-tunes behind them trained on a Kaggle GPU, and the evaluation ran on one too.
+`runs/smolvla_run*_eval.json`, `runs/smolvla_run5_vs_run4.json` and `runs/smolvla_train_runs.json` from so-arm100-vla; the five fine-tunes behind them trained on a Kaggle GPU, and the evaluation ran on one too.
 Chapter 12 reads `runs/scaling_act.json`, `runs/scaling_act_fresh_small.json` and `runs/scaling_act_fresh.json` from so-arm100-il.
 
 ## Run it

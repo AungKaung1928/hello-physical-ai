@@ -29,6 +29,15 @@ export const SMOLVLA = raw as {
   zero_shot: { episodes: number; successes: number }
   tolerance: { episodes_per_pair: number; sd_deg: number[]; success: Record<string, number[]> }
   runs: Run[]
+  /** Run 4 with more demonstrations. It was evaluated, but its joint error was never measured, so it has no dot in the chart. */
+  run5: {
+    id: number
+    demos_per_pair: { run4: number; run5: number }
+    steps: { run4: number; run5: number }
+    eval: Eval
+    /** Success rate on the training pairs, run 5 minus run 4, with its 95 % interval. */
+    minus_run4: { difference: number; ci95: number[]; conclusion: string }
+  }
 }
 export const run = (id: number) => SMOLVLA.runs.find((r) => r.id === id)!
 /** Mean absolute joint error (deg) of one predicted action chunk against the expert. */

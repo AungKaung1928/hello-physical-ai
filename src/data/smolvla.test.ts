@@ -58,6 +58,17 @@ describe('SmolVLA fine-tune data', () => {
         expect(r.expert_changed).toBe(w.changed)
       } else expect(r.expert_changed).toBeNull()
     }
+    const e5 = read('runs/smolvla_run5_eval.json')
+    expect(SMOLVLA.run5.eval).toEqual({ training: count(e5.cells, 'seen/'), reworded: count(e5.cells, 'paraphrase/'), held_out: count(e5.cells, 'combo/'),
+      by_task: Object.fromEntries(['reach', 'push', 'lift', 'pick_place'].map((t) => [t, count(e5.cells, `seen/${t}:`)])),
+      episodes_per_pair: e5.episodes * e5.seeds, scene_overlap: e5.training_scene_overlap })
+    expect(read('runs/smolvla_run5_vs_run4.json')).toMatchObject(SMOLVLA.run5.minus_run4)
+    const tr = read('runs/smolvla_train_runs.json')
+    const pairs = Object.keys(e5.cells).filter((k) => k.startsWith('seen/')).length
+    for (const r of ['run4', 'run5'] as const) {
+      expect(SMOLVLA.run5.demos_per_pair[r]).toBe(tr[r].episodes / pairs)
+      expect(SMOLVLA.run5.steps[r]).toBe(tr[r].steps)
+    }
     expect([...SMOLVLA._source.files].sort()).toEqual(used.sort())
   })
   it('pins the numbers on screen', () => {
@@ -106,6 +117,18 @@ describe('the chapter text is true', () => {
   })
   it('the two runs differ by a few episodes per row, so the text ranks neither', () => {
     for (const k of ['training', 'reworded', 'held_out'] as const) expect(Math.abs(evalOf(3)[k][0] - evalOf(4)[k][0])).toBeLessThanOrEqual(5)
+  })
+  it('run 5 against run 4: equal steps, twice the demonstrations, and an interval on both sides of zero', () => {
+    const { eval: e, steps, demos_per_pair: n, minus_run4: m } = SMOLVLA.run5
+    expect(steps.run5).toBe(steps.run4)
+    expect(n.run5).toBe(2 * n.run4)
+    expect(m.difference).toBeCloseTo((e.training[0] - evalOf(4).training[0]) / e.training[1], 5)
+    expect(m.ci95[0]).toBeLessThan(0)
+    expect(m.ci95[1]).toBeGreaterThan(0)
+    expect(m.conclusion).toBe('no difference shown')
+    expect(e.scene_overlap).toBe(0)
+    expect(STRINGS.en.smolvla.more).toContain('no difference is shown')
+    expect(STRINGS.ja.smolvla.more).toContain('差は示されなかった')
   })
   it('runs 1 and 2 never grasped the cube in their closed-loop episodes', () => {
     for (const id of [1, 2]) expect(run(id).closed_loop.grasped).toBe(0)

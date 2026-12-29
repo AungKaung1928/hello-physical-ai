@@ -1,7 +1,7 @@
 {
  "_source": {
   "repo": "so-arm100-vla",
-  "commit": "c202b65d52f482d638255b21b70804e2255bcd27",
+  "commit": "d9fe03ce86c2e89dc0e41e7e5480e23d1f702c27",
   "files": [
    "runs/smolvla_zero_shot.json",
    "runs/smolvla_diag_data.json",
@@ -13,7 +13,10 @@
    "runs/smolvla_run3_eval.json",
    "runs/smolvla_run3_diag_weights.json",
    "runs/smolvla_run4_diag_model.json",
-   "runs/smolvla_run4_eval.json"
+   "runs/smolvla_run4_eval.json",
+   "runs/smolvla_run5_eval.json",
+   "runs/smolvla_run5_vs_run4.json",
+   "runs/smolvla_train_runs.json"
   ]
  },
  "tasks": [
@@ -402,5 +405,58 @@
     "scene_overlap": 0
    }
   }
- ]
+ ],
+ "run5": {
+  "id": 5,
+  "demos_per_pair": {
+   "run4": 40,
+   "run5": 80
+  },
+  "steps": {
+   "run4": 8327,
+   "run5": 8327
+  },
+  "eval": {
+   "training": [
+    33,
+    270
+   ],
+   "reworded": [
+    20,
+    270
+   ],
+   "held_out": [
+    1,
+    90
+   ],
+   "by_task": {
+    "reach": [
+     22,
+     90
+    ],
+    "push": [
+     0,
+     60
+    ],
+    "lift": [
+     6,
+     60
+    ],
+    "pick_place": [
+     5,
+     60
+    ]
+   },
+   "episodes_per_pair": 30,
+   "scene_overlap": 0
+  },
+  "minus_run4": {
+   "difference": -0.007407,
+   "ci95": [
+    -0.059259,
+    0.044444
+   ],
+   "conclusion": "no difference shown"
+  }
+ }
 }

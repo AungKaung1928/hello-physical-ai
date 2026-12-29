@@ -222,7 +222,7 @@ const en = {
   smolvla: {
     nav: 'Does fine-tuning a big model fix it?',
     title: 'Does fine-tuning a large pretrained model fix the contact tasks?',
-    intro: 'Chapter 8 trained a small policy from scratch. This chapter starts from SmolVLA, a vision-language-action model already trained on many real arms, and adapts it to the simulated arm, with the same tasks and instructions. Used as it is, with no training here, it solved 0 of 40 episodes. It was then fine-tuned four times on demonstrations from the scripted expert. The training and the success rates ran on free Kaggle notebook GPUs, the joint errors on a laptop CPU. Each dot is one run: the mean absolute joint error, in degrees, between the action chunk the model outputs (the next actions, predicted in one go) and what the expert did, on demonstrations it trained on or on cube layouts it never saw. The tall tick is the error of not moving at all (holding still). The dashed line marks 1°: replaying the expert with a random 1° offset per chunk already drops lift from 0.95 to 0.30 (20 episodes).',
+    intro: 'Chapter 8 trained a small policy from scratch. This chapter starts from SmolVLA, a vision-language-action model already trained on many real arms, and adapts it to the simulated arm, with the same tasks and instructions. Used as it is, with no training here, it solved 0 of 40 episodes. It was then fine-tuned five times on demonstrations from the scripted expert. The training and the success rates ran on free Kaggle notebook GPUs, the joint errors on a laptop CPU. Each dot is one of the first four runs: the mean absolute joint error, in degrees, between the action chunk the model outputs (the next actions, predicted in one go) and what the expert did, on demonstrations it trained on or on cube layouts it never saw. The tall tick is the error of not moving at all (holding still). The dashed line marks 1°: replaying the expert with a random 1° offset per chunk already drops lift from 0.95 to 0.30 (20 episodes).',
     whereLabel: 'Scored on',
     where: { training: 'training demos', new: 'new layouts' },
     axis: 'joint error of one action chunk (deg)',
@@ -237,9 +237,10 @@ const en = {
     col: { train: 'solved, training pairs', reworded: 'solved, reworded', held: 'solved, held-out pairs', changed: 'action weights changed' },
     byTask: 'Solved on training pairs, by task',
     result: 'Result: success is low. On cube layouts the model never saw, run 3 solved 33 of 270 episodes on task and colour pairs it was trained on, and run 4 solved 35 of 270. With the instruction in other words it was 28 and 23 of 270. On pairs held out of training it was 1 and 3 of 90. Most of the successes are reach, the one task without contact.',
+    more: 'Do more cube layouts help? Run 5 is run 4 again with 80 instead of 40 demonstrations per pair, each on a cube layout of its own, and the same number of training steps. It solved 33 of 270 episodes on training pairs, against 35 for run 4. The success rate changed by -0.007, with a 95 % interval from -0.059 to 0.044, so no difference is shown. Run 5 has no dot in the chart: its joint error was not measured.',
     notRun: 'not run',
     check: 'Check: switch to new layouts and step through the runs. In run 4, the lift error is 4.30° on training demos and 10.28° on new layouts, where holding still scores 12.39°. Now read the solved counts of runs 3 and 4: 33 and 35 of 270 on training pairs, 28 and 23 of 270 with reworded instructions. Can those counts say which image size is better? Which task would you fix first, and what would you change?',
-    limit: 'Not measured: a success rate for runs 1 and 2; in 8 closed-loop episodes each, neither grasped the cube. Runs 3 and 4 were scored on 30 episodes per pair, and each is one training run, so the few episodes between them can be training luck. Run 1 was scored on 6 action chunks per dot, from other episodes and under another MuJoCo version than runs 2 to 4 (15 chunks), so its dots compare only loosely with theirs. Also not separated: which of the three changes in the second run helped. Nothing here ran on a real arm.',
+    limit: 'Not measured: a success rate for runs 1 and 2; in 8 closed-loop episodes each, neither grasped the cube. Runs 3 to 5 were scored on 30 episodes per pair, and each is one training run, so the few episodes between them can be training luck. Run 1 was scored on 6 action chunks per dot, from other episodes and under another MuJoCo version than runs 2 to 4 (15 chunks), so its dots compare only loosely with theirs. Also not separated: which of the three changes in the second run helped. Nothing here ran on a real arm.',
   },
   scaling: {
     nav: 'What do more demonstrations buy?',
@@ -480,7 +481,7 @@ const ja: Strings = {
   smolvla: {
     nav: '大きなモデルを調整すれば解けるか',
     title: '学習済みの大きなモデルをファインチューニングすれば、接触タスクは解けるか',
-    intro: '第 8 章は小さな方策を一から学習した。この章は SmolVLA から始める。SmolVLA は多くの実機アームのデータで学習済みの視覚・言語・行動モデルで、これをシミュレータのアームに合わせる。タスクと指示文は同じ。ここで何も学習させずにそのまま使うと、40 エピソード中 0 回の成功だった。次に、スクリプトのエキスパートのデモで四回ファインチューニングした。学習と成功率の計測は無料の Kaggle ノートブックの GPU で、関節誤差の計測はノート PC の CPU で行った。点は一回の実行を表す: モデルが出す行動チャンク（一度にまとめて予測する、この先の行動）とエキスパートの行動との、関節角度の平均絶対誤差（度）。学習に使ったデモの上か、見たことのないキューブ配置の上で測る。縦長の線は、まったく動かない場合（静止）の誤差。破線は 1° の位置: エキスパートの行動にチャンクごとに 1° のランダムなずれを足して再生するだけで、lift の成功率は 0.95 から 0.30 に落ちる（20 エピソード）。',
+    intro: '第 8 章は小さな方策を一から学習した。この章は SmolVLA から始める。SmolVLA は多くの実機アームのデータで学習済みの視覚・言語・行動モデルで、これをシミュレータのアームに合わせる。タスクと指示文は同じ。ここで何も学習させずにそのまま使うと、40 エピソード中 0 回の成功だった。次に、スクリプトのエキスパートのデモで五回ファインチューニングした。学習と成功率の計測は無料の Kaggle ノートブックの GPU で、関節誤差の計測はノート PC の CPU で行った。点は最初の四回の実行を一つずつ表す: モデルが出す行動チャンク（一度にまとめて予測する、この先の行動）とエキスパートの行動との、関節角度の平均絶対誤差（度）。学習に使ったデモの上か、見たことのないキューブ配置の上で測る。縦長の線は、まったく動かない場合（静止）の誤差。破線は 1° の位置: エキスパートの行動にチャンクごとに 1° のランダムなずれを足して再生するだけで、lift の成功率は 0.95 から 0.30 に落ちる（20 エピソード）。',
     whereLabel: '評価する場面',
     where: { training: '学習デモ', new: '新しい配置' },
     axis: '行動チャンク一つの関節誤差（度）',
@@ -495,9 +496,10 @@ const ja: Strings = {
     col: { train: '成功、学習した組', reworded: '成功、言い換え', held: '成功、ホールドアウトの組', changed: '変化した行動部分の重み' },
     byTask: '学習した組での成功、タスク別',
     result: '結果: 成功率は低い。見たことのないキューブ配置で、学習したタスクと色の組では、実行 3 が 270 回中 33 回、実行 4 が 270 回中 35 回の成功だった。指示文を言い換えると 270 回中 28 回と 23 回、学習から外した組では 90 回中 1 回と 3 回である。成功の大半は、接触のない唯一のタスク reach である。',
+    more: 'キューブの配置を増やすと良くなるか？ 実行 5 は実行 4 と同じ設定で、デモを組ごとに 40 個から 80 個に増やした。デモは一つずつ別のキューブ配置で、学習のステップ数は同じである。学習した組では 270 回中 33 回の成功で、実行 4 は 35 回だった。成功率の変化は -0.007、95 % 区間は -0.059 から 0.044 なので、差は示されなかった。実行 5 は関節誤差を測っていないため、図に点はない。',
     notRun: '未実施',
     check: '確認: 新しい配置に切り替えて、実行を順に見よう。実行 4 の lift の誤差は、学習デモ上で 4.30°、新しい配置では 10.28° で、そこでの静止の誤差は 12.39°。次に実行 3 と 4 の成功数を読もう: 学習した組で 270 回中 33 回と 35 回、言い換えた指示文で 270 回中 28 回と 23 回。この数で、どちらの画像サイズが良いと言えるか？ 最初に直すべきタスクはどれで、何を変えるか？',
-    limit: '測っていないこと: 実行 1 と 2 の成功率。閉ループの 8 エピソードずつでは、どちらも一度もキューブをつかめなかった。実行 3 と 4 は組ごとに 30 エピソードで評価した。どちらも学習は一回だけなので、二つの間の数エピソードの差は学習の運かもしれない。実行 1 は点ごとに 6 個の行動チャンクで、実行 2 から 4（15 個）とは別のエピソード、別の MuJoCo バージョンで測ったので、その点は大まかにしか比べられない。二回目の実行の三つの変更のうち、どれが効いたのかも切り分けていない。実機のアームでは何も動かしていない。',
+    limit: '測っていないこと: 実行 1 と 2 の成功率。閉ループの 8 エピソードずつでは、どちらも一度もキューブをつかめなかった。実行 3 から 5 は組ごとに 30 エピソードで評価した。どれも学習は一回だけなので、実行の間の数エピソードの差は学習の運かもしれない。実行 1 は点ごとに 6 個の行動チャンクで、実行 2 から 4（15 個）とは別のエピソード、別の MuJoCo バージョンで測ったので、その点は大まかにしか比べられない。二回目の実行の三つの変更のうち、どれが効いたのかも切り分けていない。実機のアームでは何も動かしていない。',
   },
   scaling: {
     nav: 'デモを増やすと何が得られるか',
