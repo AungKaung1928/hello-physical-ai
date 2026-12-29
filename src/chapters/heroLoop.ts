@@ -28,3 +28,25 @@ export function nextTick({ frame, held }: Tick, n: number, peak: number): Tick {
   const wait = frame === peak ? HOLD.peak : frame === n - 1 ? HOLD.end : 0
   return held < wait ? { frame, held: held + 1 } : { frame: (frame + 1) % n, held: 0 }
 }
+
+// All transitions are functions of episode time. A seek has no outstanding camera animation.
+function ramp(frame: number, from: number, to: number) {
+  const u = Math.max(0, Math.min(1, (frame - from) / (to - from)))
+  return u * u * (3 - 2 * u)
+}
+
+export const transition = { split: 24, merge: 26, return: 45 }
+
+export function shot(frame: number, peak: number) {
+  const [, copy, delay] = beats(peak)
+  const split = ramp(frame, copy.from, copy.from + transition.split) - ramp(frame, delay.from, delay.from + transition.merge)
+  const top = ramp(frame, peak - 68, peak - 24) - ramp(frame, peak, peak + transition.return)
+  return { split, top }
+}
+
+// Stretch the last part of the turn without changing the relative timing of the two tracks.
+export function tickDuration(frame: number, peak: number, fps: number) {
+  const extra = frame < peak ? 2 * ramp(frame, peak - 28, peak)
+    : frame === peak ? 0 : 2 * (1 - ramp(frame, peak, peak + 18))
+  return (1000 / fps) * (1 + extra)
+}
