@@ -77,6 +77,7 @@ export function Real2Sim({ t }: { t: Strings }) {
         <p className="keys">{t.keys}</p>
       </div>
 
+      <p id="real2sim-note" className="note">{c.note}</p>
       <p className="check">{c.check}</p>
       <p className="src">{t.source}: {R2S._source.repo} {R2S._source.files.join(', ')} @ {R2S._source.commit.slice(0, 7)}</p>
     </section>

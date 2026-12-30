@@ -1,0 +1,20 @@
+{
+  "_source": {
+    "repo": "so-arm100-sim",
+    "commit": "13261603bc70dae6966c6c4b258e23a9c6eb2a9d",
+    "files": [
+      "docs/DETAILS.md"
+    ]
+  },
+  "date": "2026-12-31",
+  "rows": {
+    "rest": {
+      "kp": 23.2,
+      "frictionloss": 0.204
+    },
+    "middle": {
+      "kp": 22.0,
+      "frictionloss": 0.195
+    }
+  }
+}

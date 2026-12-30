@@ -11,6 +11,7 @@ import { HERO_DELAY } from './chapters/heroLoop'
 import { AUDIT, firstClear, set } from './data/audit'
 import { WM, idx, mean, value } from './data/worldmodel'
 import { SPREAD, outsideCount, secondBelow, secondKp } from './data/spread'
+import { correctedOn, refitFriction, refitKp } from './data/offsets'
 import { SMOLVLA, TOL_DEG, err, evalOf, run, still, tolerance } from './data/smolvla'
 import { SCALING, gap, lowSeeds, mean as avg, seeds as nets, seenAtMost, step } from './data/scaling'
 
@@ -32,6 +33,8 @@ const R5 = SMOLVLA.run5
 const run5Nums = [R5.id, 4, R5.demos_per_pair.run5, R5.demos_per_pair.run4, ...evalOf(5).training].map(String)
   .concat([R5.minus_run4.difference, ...R5.minus_run4.ci95].map((x) => Math.abs(x).toFixed(3)), '95') // 4 = run index, 95 = the interval's level
 
+const chapterNo = (id: string) => String(CHAPTERS.findIndex((c) => c.id === id) + 1)
+
 const EXPECTED: Record<string, string[]> = {
   '.real2sim.intro': [DEF(100)],
   '.real2sim.stages.0': [DEF(0)],
@@ -49,6 +52,10 @@ const EXPECTED: Record<string, string[]> = {
   '.replay.fallback': [DEF(3)],
   '.replay.check': [String(DELAYS[0]), String(DELAYS.at(-1))],
   '.replay.peakLesson': [String(DELAYS.at(-1))],
+  '.real2sim.note': correctedOn,
+  '.replay.note': [chapterNo('real2sim')],
+  '.drab.note': [...correctedOn, chapterNo('spread')],
+  '.spread.note': [...correctedOn, chapterNo('real2sim'), String(outsideCount('default')), ...[...refitFriction, ...refitKp].map((x) => f(x, 2)), String(SPREAD.dr.default.frictionloss[1])],
   '.spread.intro': [String(SPREAD.episodes.length), DEF(1)],
   '.spread.check': [String(outsideCount('default'))],
   '.spread.limit': [String(secondBelow), String(secondKp.length), f(Math.min(...secondKp), 2), f(Math.max(...secondKp), 2)],
@@ -57,7 +64,7 @@ const EXPECTED: Record<string, string[]> = {
   '.imitation.note': [DEF(2026), DEF(12), DEF(28), '0.76', f(ACT.cells.heavy.success_rate, 2)], // 0.76: the value the correction replaces
   '.imitation.intro': [String(ACT.n_episodes), String(EXPERT.cells['lift/nominal'].per_seed.length), String(ACT.seeds.length),
     String(ACT_SEEDS.train_seeds.length), f(seedMean, 2), String(lowRuns.length), f(Math.max(...lowRuns), 2)],
-  '.imitation.check': [String(laggySteps)],
+  '.imitation.check': [String(laggySteps), chapterNo('real2sim')],
   '.drab.intro': [String(CHAPTERS.findIndex((c) => c.id === 'spread') + 1), DEF(5)],
   '.drab.tLabel': [DEF(5)],
   '.drab.check': [String(lag.bAhead), String(lag.n), f(lag.mean, 3), f(lag.t, 2), f(DRAB.t_crit_p05, 2),

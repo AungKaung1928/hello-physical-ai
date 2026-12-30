@@ -89,6 +89,7 @@ export function Body({ t, pair, setPair, cellId, setCellId }: { t: Strings; pair
         <p className="keys">{t.keys}</p>
       </div>
 
+      <p id="drab-note" className="note">{c.note}</p>
       <p className="check">{c.check}</p>
       <p className="src">{t.source}: {set._source.repo} {set._source.files.join(', ')} @ {set._source.commit.slice(0, 7)}</p>
     </section>

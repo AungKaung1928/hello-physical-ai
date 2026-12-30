@@ -13,6 +13,7 @@ import { DELAYS, REPLAY, meanErr, worstMoment } from './data/replay'
 import { HERO_DELAY } from './chapters/heroLoop'
 import { WM, idx, mean as avg, value } from './data/worldmodel'
 import { SPREAD, factor, secondBelow, secondKp } from './data/spread'
+import { correctedOn, refitFriction } from './data/offsets'
 import { SMOLVLA, TOL_DEG, err, evalOf, still, tolerance } from './data/smolvla'
 import { SCALING, gap, mean as netMean, seeds as nets } from './data/scaling'
 
@@ -39,16 +40,17 @@ const EXPECTED: Record<string, string[]> = {
   hero: [DEF(100), String(REPLAY.episode), String(REPLAY.real_deg.length), String(HERO_DELAY), f(worstMoment(HERO_DELAY).gap, 2),
     f(ACT.cells.nominal.success_rate, 2), f(ACT.cells.laggy.success_rate, 2), String(Math.round(gifSpeed))],
   figure: [DEF(1), DEF(1)],
-  1: [DEF(1), f(mean(pp[0]), 3), f(mean(pp.at(-1)!), 3)],
+  1: [DEF(1), f(mean(pp[0]), 3), f(mean(pp.at(-1)!), 3), ...correctedOn],
   2: [DEF(2), String(REPLAY.real_deg.length), String(DELAYS[0]), String(DELAYS.at(-1)), f(meanErr(DELAYS[0]), 3), f(meanErr(DELAYS.at(-1)!), 3), DEF(100)],
   3: [DEF(3), String(fric.length), f(Math.min(...fric), 2), f(Math.max(...fric), 2), String(fric.length),
-    f(SPREAD.dr.default.frictionloss[1], 1), f(SPREAD.dr.real_informed.frictionloss[1], 1), String(secondBelow), String(secondKp.length)],
+    f(SPREAD.dr.default.frictionloss[1], 1), f(SPREAD.dr.real_informed.frictionloss[1], 1), String(secondBelow), String(secondKp.length),
+    ...correctedOn, ...refitFriction.map((x) => f(x, 2))],
   4: [DEF(4), String(EXPERT.n_episodes), String(expert('lift', 'nominal').per_seed.length),
     f(expert('lift', 'nominal').success_rate, 2), f(expert('lift', 'heavy').success_rate, 2), f(expert('lift', 'small').success_rate, 2),
     '2026', '12', '28', '0.90', '0.73'], // the correction: its date and the two values it replaces
   5: [DEF(5), f(ACT.cells.nominal.success_rate, 2), f(ACT.cells.real_fit.success_rate, 2), laggySteps,
     f(ACT.cells.laggy.success_rate, 2), f(teacher('laggy').success_rate, 2), String(ACT.seeds.length), String(teacher('nominal').per_seed.length), String(ACT_SEEDS.train_seeds.length), f(seedMean, 2), String(lowRuns.length), f(Math.max(...lowRuns), 2)],
-  6: [DEF(6), String(DRAB.train_seeds.length), laggySteps, String(lag.bAhead), String(lag.n), f(lag.mean, 3), f(lag.sd, 3),
+  6: [DEF(6), DEF(3), String(DRAB.train_seeds.length), laggySteps, String(lag.bAhead), String(lag.n), f(lag.mean, 3), f(lag.sd, 3),
     f(lag.t, 2), f(DRAB.t_crit_p05, 2), DEF(5), String(DRBD.train_seeds.length), f(Math.abs(lagD.t), 2), f(DRBD.t_crit_p05, 2)],
   7: [DEF(7), String(EDGE.threads), String(EDGE.rounds.length), ...range('torch', 'p50').map((x) => f(x, 2)),
     ...range('cpp', 'p50').map((x) => f(x, 2)), DEF(1), String(periodMs), DEF(99), ...range('cpp', 'p99').map((x) => f(x, 2)), DEF(99)],

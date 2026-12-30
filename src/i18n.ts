@@ -64,6 +64,7 @@ const en = {
     meanLabel: 'Mean over joints',
     log: 'Event log',
     check: 'Check: after the full fit, Elbow is still the worst joint on both tasks, and in both fits the Elbow offset stopped at the edge of its search range. A wrong zero angle and a servo that sags under load would both leave an Elbow error. What extra measurement would tell the two apart?',
+    note: 'Correction, 2026-12-31: the fit chose the joint offsets only by the smallest tracking error. In the videos of these recordings the fingers point steeply down at the grasp; the fitted offsets put them nearly level. So the fitted offsets are not the real ones, and the fitted motor and friction values hold only together with them. The true offsets are still open. The tracking errors above do not change.',
   },
   spread: {
     nav: 'Does training cover the real arm?',
@@ -76,6 +77,7 @@ const en = {
     outsideLabel: 'episodes outside the band',
     check: 'Check: with the default DR, all 20 real friction fits sit above the band. What does a policy trained on that band never see, and why does widening only frictionloss fix it?',
     limit: 'Limit: this is a single recording. A second public recording of the same kind of arm (stacking), fitted the same way, puts kp below both bands in 19 of 20 episodes (×0.36 to ×0.78). Neither DR config covers it.',
+    note: 'Correction, 2026-12-31: these fits use the joint offsets of chapter 1, which do not match the arm in the videos. That all 20 friction values lie above the default range holds only for those offsets. With two likelier sets of offsets, one refit each gives friction ×2.04 and ×1.95, on both sides of the top of the default range (×2), and motor gain ×0.46 and ×0.44, below both bands.',
   },
   seeds: {
     nav: 'Is the gap real or seed noise?',
@@ -101,7 +103,7 @@ const en = {
     expert: 'expert',
     drop: 'ACT vs its nominal',
     note: 'Correction, 2026-12-28: when the cube’s mass or size changed, the simulator kept contact values computed for the normal cube. The heavy and small rows of both were measured again with the fix. Before it, ACT on heavy looked as good as on nominal (0.76); it is 0.41.',
-    check: 'Check: on the fitted real-servo physics (real_fit) ACT stays inside its seed spread, but with 3 steps of latency (laggy) it drops while the expert does not. What does the student lack that the teacher has?',
+    check: 'Check: on the servo settings from the chapter 1 fit (real_fit) ACT stays inside its seed spread, but with 3 steps of latency (laggy) it drops while the expert does not. What does the student lack that the teacher has?',
   },
   language: {
     nav: 'Does the policy follow words it never saw?',
@@ -148,11 +150,13 @@ const en = {
     seedsAhead: 'seeds where the right arm is ahead',
     tLabel: 'paired t vs 5 % threshold',
     check: 'Check: on laggy, B is ahead in 4 of 6 seeds by +0.122 on average, yet t = 1.59 stays under 2.57. With seeds 0 to 3 alone B led in every seed; seeds 4 and 5 both reversed it. How many seeds would you run before calling this an effect? Then switch to B → D: arm D, trained with the lag, is behind B on every cell in every seed (laggy t = -10.59). If training on the lag does not buy lag tolerance, where could B\'s laggy lead come from?',
+    note: 'Correction, 2026-12-31: arm B is centred on the fits of chapter 3, and those depend on joint offsets that do not match the real arm. Read its ranges as chosen settings, not as measurements of a real servo. The success rates do not change.',
   },
   replay: {
     nav: 'Ghost Arm',
     title: 'Ghost Arm',
     intro: 'Replay episode 40 (15.73 s at 30 frames per second). Change when the simulated motors receive each command. Playback pauses at the largest joint error.',
+    note: 'Note: the drawn pose does not match the real arm. Both arms are drawn with the joint offsets fitted in chapter 1, which put the fingers nearly level at the grasp. In the recorded video they point steeply down.',
     camera: 'Camera view', auto: 'Auto', side: 'Oblique', top: 'Top',
     model: 'SO-ARM100 in 3D, recorded pose and simulated twin',
     loading3d: 'Loading the 3D arm…', fallback: '3D unavailable. Side view hides base rotation.',
@@ -327,6 +331,7 @@ const ja: Strings = {
     meanLabel: '関節平均',
     log: 'イベントログ',
     check: '確認: 全同定の後も、両タスクで最悪の関節は Elbow のまま。どちらの同定でも Elbow のオフセットは探索範囲の端で止まった。ゼロ角のずれでも、負荷で目標角より下がるサーボでも、Elbow の誤差は残る。両者を見分けるには、どんな追加の計測が必要か？',
+    note: '訂正 (2026-12-31): 関節オフセットは、追従誤差が最小になることだけを基準に選んでいた。この記録の動画では、つかむ瞬間に指が急な角度で下を向いているが、同定したオフセットでは指がほぼ水平になる。つまり同定したオフセットは実機のものではなく、モータと摩擦の同定値もこのオフセットとの組でしか成り立たない。正しいオフセットはまだ分かっていない。上の追従誤差は変わらない。',
   },
   spread: {
     nav: '学習は実機をカバーしているか？',
@@ -339,6 +344,7 @@ const ja: Strings = {
     outsideLabel: '帯の外のエピソード',
     check: '確認: 既定の DR では、実機の摩擦同定 20 個すべてが帯より上にある。この帯で学習した方策が一度も見ないものは何か？ なぜ frictionloss だけを広げれば解決するのか？',
     limit: '限界: これは単一の記録にすぎない。同じ種類のアームの別の公開記録（積み上げ）を同じ方法で同定すると、20 エピソード中 19 で kp が両方の帯より下になる（×0.36〜×0.78）。どちらの DR 設定もこの記録をカバーしない。',
+    note: '訂正 (2026-12-31): この同定は第 1 章の関節オフセットを使っており、そのオフセットは動画のアームと合わない。摩擦の 20 個すべてが既定の範囲より上にあるという結果は、このオフセットでしか成り立たない。より確からしい二組のオフセットで 1 回ずつ同定し直すと、摩擦は ×2.04 と ×1.95 で既定の範囲の上端（×2）をまたぎ、モータゲインは ×0.46 と ×0.44 でどちらの帯よりも下になる。',
   },
   seeds: {
     nav: '差は本物か、シードのばらつきか？',
@@ -364,7 +370,7 @@ const ja: Strings = {
     expert: 'エキスパート',
     drop: 'ACT の既定物理との差',
     note: '訂正 (2026-12-28): キューブの質量や大きさを変えたとき、シミュレータには通常のキューブで計算した接触の値が残っていた。両者の heavy と small を修正後に測り直した。修正前の ACT は heavy でも既定の物理と同じくらい良く見えた（0.76）が、正しくは 0.41 である。',
-    check: '確認: 実機サーボに同定した物理（real_fit）では ACT はシードのばらつきの範囲内だが、3 ステップの遅延（laggy）ではエキスパートは落ちないのに ACT は落ちる。教師にあって生徒にないものは何か？',
+    check: '確認: 第 1 章の同定で得たサーボ設定（real_fit）では ACT はシードのばらつきの範囲内だが、3 ステップの遅延（laggy）ではエキスパートは落ちないのに ACT は落ちる。教師にあって生徒にないものは何か？',
   },
   language: {
     nav: '見たことのない言葉に従えるか',
@@ -411,11 +417,13 @@ const ja: Strings = {
     seedsAhead: '右側の条件が上回ったシード',
     tLabel: '対応のある t と 5 % の閾値',
     check: '確認: laggy では B が 6 シード中 4 で上回り平均 +0.122 だが、t = 1.59 は 2.57 に届かない。シード 0 から 3 だけなら B はすべてのシードで上だったが、シード 4 と 5 はどちらも逆転した。効果と呼ぶ前に何シード回すか？ 次に B → D に切り替える: 遅延で学習した条件 D は、すべてのセル・すべてのシードで B を下回る（laggy の t = -10.59）。遅延で学習しても遅延に強くならないなら、B の laggy での優位はどこから来うるか？',
+    note: '訂正 (2026-12-31): 条件 B の範囲は第 3 章の同定値が中心で、その値は実機と合わない関節オフセットに依存する。この範囲は実機サーボの測定値ではなく、選んだ設定として読むこと。成功率は変わらない。',
   },
   replay: {
     nav: 'Ghost Arm',
     title: 'Ghost Arm ｜ 実機とシムの比較',
     intro: 'エピソード 40（15.73 秒、毎秒 30 フレーム）を再生。シミュレーションのモーターに指令が届くタイミングを変えてみよう。関節の誤差が最大になると一時停止する。',
+    note: '注意: 描いた姿勢は実機と一致しない。両方のアームは第 1 章で同定した関節オフセットで描いていて、つかむ瞬間に指がほぼ水平になる。記録の動画では、指は急な角度で下を向いている。',
     camera: '視点', auto: '自動', side: '斜め', top: '真上',
     model: 'SO-ARM100 の実機とシミュレーションの姿勢を重ねた 3D 表示',
     loading3d: '3D モデルを読み込み中…', fallback: '3D を利用できないため側面図を表示。台座の回転は見えない。',

@@ -61,6 +61,7 @@ function ReplayView({ t, m }: { t: Strings; m: Mod }) {
     <section id="replay" className="chapter" aria-labelledby="replay-title">
       <h2 id="replay-title">{c.title}</h2>
       <p className="lede">{c.intro}</p>
+      <p id="replay-note" className="note">{c.note}</p>
 
       <div id="replay-instrument" className="instrument" tabIndex={0} onKeyDown={onKey} aria-label={c.title} data-cursor={cursor.toFixed(2)}>
         <div className="arm-legend">

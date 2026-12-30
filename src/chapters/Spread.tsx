@@ -68,6 +68,7 @@ export function Spread({ t }: { t: Strings }) {
         <p className="keys">{t.keys}</p>
       </div>
 
+      <p id="spread-note" className="note">{c.note}</p>
       <p className="check">{c.check}</p>
       <p className="lede">{c.limit}</p>
       <p className="src">{t.source}: {SPREAD._source.repo} {SPREAD._source.files.join(', ')} @ {SPREAD._source.commit.slice(0, 7)}</p>
