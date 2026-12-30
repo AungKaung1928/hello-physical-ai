@@ -32,7 +32,7 @@ const script = (f: string, name: string) => Number(readFileSync(join(import.meta
 const gifSpeed = script('hero_frames.mjs', 'STEP') / REPLAY.fps / (script('hero_gif.py', 'FRAME_MS') / 1000)
 
 const R5 = SMOLVLA.run5
-const run5Nums = [R5.id, 4, R5.demos_per_pair.run5, R5.demos_per_pair.run4, ...R5.eval.training].map(String)
+const run5Nums = [R5.id, 4, R5.demos_per_pair.run5, R5.demos_per_pair.run4, ...evalOf(5).training].map(String)
   .concat([R5.minus_run4.difference, ...R5.minus_run4.ci95].map((x) => Math.abs(x).toFixed(3)), '95') // 4 = run index, 95 = the interval's level
 
 const EXPECTED: Record<string, string[]> = {
@@ -122,7 +122,7 @@ describe('README source list', () => {
   it('names the dataset file chapter 2 was exported from, and counts the fine-tunes as the data does', () => {
     expect(readme).toContain(`\`data/chunk-000/${REPLAY._source.dataset_file}\``)
     const words = ['zero', 'one', 'two', 'three', 'four', 'five', 'six']
-    expect(readme).toContain(`the ${words[SMOLVLA.runs.length + 1]} fine-tunes behind them`)
+    expect(readme).toContain(`the ${words[SMOLVLA.runs.length]} fine-tunes behind them`)
   })
 })
 

@@ -29,7 +29,7 @@ const S = SCALING.sizes, top = S.length - 1, n = String(SCALING.train_seeds), ev
 const low = lowSeeds(0.18, top - 1)
 
 const R5 = SMOLVLA.run5
-const run5Nums = [R5.id, 4, R5.demos_per_pair.run5, R5.demos_per_pair.run4, ...R5.eval.training].map(String)
+const run5Nums = [R5.id, 4, R5.demos_per_pair.run5, R5.demos_per_pair.run4, ...evalOf(5).training].map(String)
   .concat([R5.minus_run4.difference, ...R5.minus_run4.ci95].map((x) => Math.abs(x).toFixed(3)), '95') // 4 = run index, 95 = the interval's level
 
 const EXPECTED: Record<string, string[]> = {
@@ -91,14 +91,14 @@ const EXPECTED: Record<string, string[]> = {
   '.smolvla.check': [DEF(4), f(err(4, 'lift:red', 'training'), 2), f(err(4, 'lift:red', 'new'), 2), f(still(4, 'lift:red', 'new'), 2),
     DEF(3), DEF(4), ...[evalOf(3).training[0], ...evalOf(4).training, evalOf(3).reworded[0], ...evalOf(4).reworded].map(String)], // DEF = run index
   '.smolvla.result': [DEF(3), DEF(4), ...[...evalOf(3).training, ...evalOf(4).training, evalOf(3).reworded[0], ...evalOf(4).reworded, evalOf(3).held_out[0], ...evalOf(4).held_out].map(String)],
-  '.smolvla.more': [...run5Nums, DEF(5), DEF(4), String(evalOf(4).training[0])],
+  '.smolvla.more': [...run5Nums, DEF(4), String(evalOf(4).training[0]), DEF(4), f(err(5, 'lift:red', 'new'), 2), f(err(4, 'lift:red', 'new'), 2), String(TOL_DEG)],
   '.scaling.intro': [String(CHAPTERS.findIndex((c) => c.id === 'imitation') + 1), ...S.map(String), n, n, String(SCALING.epochs), ev, n, ev, ev],
   '.scaling.check': [f(avg(nets('fresh_scenes', 0)), 2), String(S[0]), f(avg(nets('fresh_scenes', top)), 2), String(S[top]), String(S[top]),
     f(Math.min(...nets('fresh_scenes', top)), 2), f(Math.max(...nets('fresh_scenes', top)), 2), String(S[top - 1]), String(S[top]), f(step('fresh_scenes', top), 2),
     n, String(S[top]), String(S[top - 1]), f(-gap(0), 2), String(S[0]), f(-gap(top), 2), String(S[top]), String(S[0]), String(seenAtMost(0)), ev, String(S.find((_, i) => seenAtMost(i) === SCALING.eval_episodes))],
   '.scaling.limit': [ev, String(S[top - 1]), ...low.map(String), f(Math.max(...low.flatMap((k) => SCALING.fresh_scenes.success.slice(0, top).map((r) => r[k]))), 2),
     String(SCALING.train_seeds - low.length), ev, String(SCALING.epochs)],
-  '.smolvla.limit': [DEF(1), DEF(2), String(run(1).closed_loop.episodes), DEF(3), DEF(5), String(evalOf(3).episodes_per_pair), DEF(1), String(run(1).chunks), DEF(2), DEF(4), String(run(2).chunks)],
+  '.smolvla.limit': [DEF(1), DEF(2), String(run(1).closed_loop.episodes), DEF(3), DEF(5), String(evalOf(3).episodes_per_pair), DEF(1), String(run(1).chunks), DEF(2), DEF(5), String(run(2).chunks), DEF(5)],
 }
 
 const leaves = (v: unknown, p = ''): [string, string][] =>

@@ -14,12 +14,13 @@ const count = (cells: Record<string, Cell>, prefix: string) => {
   const n = (c: Cell) => c.n_episodes * c.seeds.length
   return [Math.round(v.reduce((a, c) => a + c.success_rate * n(c), 0)), v.reduce((a, c) => a + n(c), 0)]
 }
-// Run id -> its files in the source repo (run 1 is the unnumbered first fine-tune; run 4 has no weight check; runs 1 and 2 no evaluation).
+// Run id -> its files in the source repo (run 1 is the unnumbered first fine-tune; runs 4 and 5 have no weight check; runs 1 and 2 no evaluation).
 const FILES: Record<number, { pre: string; evaluated: boolean; weights: boolean }> = {
   1: { pre: '', evaluated: false, weights: true },
   2: { pre: 'run2_', evaluated: false, weights: true },
   3: { pre: 'run3_', evaluated: true, weights: true },
   4: { pre: 'run4_', evaluated: true, weights: false },
+  5: { pre: 'run5_', evaluated: true, weights: false },
 }
 const WHERE: Where[] = ['training', 'new']
 
@@ -58,13 +59,9 @@ describe('SmolVLA fine-tune data', () => {
         expect(r.expert_changed).toBe(w.changed)
       } else expect(r.expert_changed).toBeNull()
     }
-    const e5 = read('runs/smolvla_run5_eval.json')
-    expect(SMOLVLA.run5.eval).toEqual({ training: count(e5.cells, 'seen/'), reworded: count(e5.cells, 'paraphrase/'), held_out: count(e5.cells, 'combo/'),
-      by_task: Object.fromEntries(['reach', 'push', 'lift', 'pick_place'].map((t) => [t, count(e5.cells, `seen/${t}:`)])),
-      episodes_per_pair: e5.episodes * e5.seeds, scene_overlap: e5.training_scene_overlap })
     expect(read('runs/smolvla_run5_vs_run4.json')).toMatchObject(SMOLVLA.run5.minus_run4)
     const tr = read('runs/smolvla_train_runs.json')
-    const pairs = Object.keys(e5.cells).filter((k) => k.startsWith('seen/')).length
+    const pairs = Object.keys(show('runs/smolvla_run5_eval.json').cells).filter((k) => k.startsWith('seen/')).length
     for (const r of ['run4', 'run5'] as const) {
       expect(SMOLVLA.run5.demos_per_pair[r]).toBe(tr[r].episodes / pairs)
       expect(SMOLVLA.run5.steps[r]).toBe(tr[r].steps)
@@ -73,13 +70,13 @@ describe('SmolVLA fine-tune data', () => {
   })
   it('pins the numbers on screen', () => {
     expect(SMOLVLA.zero_shot).toEqual({ episodes: 40, successes: 0 })
-    expect(SMOLVLA.runs.map((r) => err(r.id, 'lift:red', 'training').toFixed(2))).toEqual(['8.71', '3.74', '3.70', '4.30'])
-    expect(SMOLVLA.runs.map((r) => err(r.id, 'lift:red', 'new').toFixed(2))).toEqual(['12.50', '10.51', '9.00', '10.28'])
+    expect(SMOLVLA.runs.map((r) => err(r.id, 'lift:red', 'training').toFixed(2))).toEqual(['8.71', '3.74', '3.70', '4.30', '4.93'])
+    expect(SMOLVLA.runs.map((r) => err(r.id, 'lift:red', 'new').toFixed(2))).toEqual(['12.50', '10.51', '9.00', '10.28', '9.51'])
     expect(still(4, 'lift:red', 'new').toFixed(2)).toBe('12.39')
     expect([3, 4].map((id) => [evalOf(id).training, evalOf(id).reworded, evalOf(id).held_out].map((x) => x.join('/')))).toEqual([['33/270', '28/270', '1/90'], ['35/270', '23/270', '3/90']])
-    expect(SMOLVLA.runs.map((r) => r.chunks)).toEqual([6, 15, 15, 15])
-    expect(SMOLVLA.runs.map((r) => `${r.closed_loop.grasped}/${r.closed_loop.episodes}`)).toEqual(['0/8', '0/8', '0/8', '0/8'])
-    expect(SMOLVLA.runs.map((r) => r.expert_changed)).toEqual([0.5453, 1, 1, null])
+    expect(SMOLVLA.runs.map((r) => r.chunks)).toEqual([6, 15, 15, 15, 15])
+    expect(SMOLVLA.runs.map((r) => `${r.closed_loop.grasped}/${r.closed_loop.episodes}`)).toEqual(['0/8', '0/8', '0/8', '0/8', '0/8'])
+    expect(SMOLVLA.runs.map((r) => r.expert_changed)).toEqual([0.5453, 1, 1, null, null])
     expect([tolerance('lift:red', 0), tolerance('lift:red')]).toEqual([0.95, 0.3])
   })
 })
@@ -93,13 +90,13 @@ describe('axis', () => {
 })
 
 describe('the chapter text is true', () => {
-  it('fine-tuning cut the error on training demos for every task, runs 2 to 4 against run 1', () => {
-    for (const t of SMOLVLA.tasks) for (const id of [2, 3, 4]) expect(err(id, t, 'training'), `run ${id} ${t}`).toBeLessThan(err(1, t, 'training'))
+  it('fine-tuning cut the error on training demos for every task, runs 2 to 5 against run 1', () => {
+    for (const t of SMOLVLA.tasks) for (const id of [2, 3, 4, 5]) expect(err(id, t, 'training'), `run ${id} ${t}`).toBeLessThan(err(1, t, 'training'))
   })
   it('no run is near the contact tolerance, on training demos or new layouts', () => {
     for (const r of SMOLVLA.runs) for (const t of SMOLVLA.tasks) for (const w of WHERE) expect(err(r.id, t, w)).toBeGreaterThan(2 * TOL_DEG)
   })
-  it('on new layouts the last run is closer to holding still than to its own training error, on the three contact tasks', () => {
+  it('on new layouts run 4 is closer to holding still than to its own training error, on the three contact tasks', () => {
     for (const t of SMOLVLA.tasks.filter((x) => !x.startsWith('reach'))) {
       const [n, tr, h] = [err(4, t, 'new'), err(4, t, 'training'), still(4, t, 'new')]
       expect(h - n, t).toBeLessThan(n - tr)
@@ -119,7 +116,13 @@ describe('the chapter text is true', () => {
     for (const k of ['training', 'reworded', 'held_out'] as const) expect(Math.abs(evalOf(3)[k][0] - evalOf(4)[k][0])).toBeLessThanOrEqual(5)
   })
   it('run 5 against run 4: equal steps, twice the demonstrations, and an interval on both sides of zero', () => {
-    const { eval: e, steps, demos_per_pair: n, minus_run4: m } = SMOLVLA.run5
+    const { steps, demos_per_pair: n, minus_run4: m } = SMOLVLA.run5
+    const e = evalOf(5)
+    for (const t of SMOLVLA.tasks) {
+      expect(err(5, t, 'new'), t).toBeLessThan(err(4, t, 'new'))
+      expect(still(5, t, 'new'), t).toBe(still(4, t, 'new')) // the same new layouts for both runs
+      expect(still(5, t, 'training'), t).not.toBe(still(4, t, 'training')) // each run's own demonstrations
+    }
     expect(steps.run5).toBe(steps.run4)
     expect(n.run5).toBe(2 * n.run4)
     expect(m.difference).toBeCloseTo((e.training[0] - evalOf(4).training[0]) / e.training[1], 5)
@@ -138,7 +141,7 @@ describe('the chapter text is true', () => {
     expect(c.intro).toContain('Kaggle')
     expect(c.check).toContain(c.where.new)
   })
-  it('run 1 was scored under another MuJoCo version than runs 2 to 4, as the limit text says', () => {
+  it('run 1 was scored under another MuJoCo version than runs 2 to 5, as the limit text says', () => {
     expect(new Set(SMOLVLA.runs.slice(1).map((r) => r.mujoco)).size).toBe(1)
     expect(SMOLVLA.runs[0].mujoco).not.toBe(SMOLVLA.runs[1].mujoco)
     expect(STRINGS.en.smolvla.limit).toContain('another MuJoCo version')

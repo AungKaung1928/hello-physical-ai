@@ -13,7 +13,7 @@ export function SmolVla({ t }: { t: Strings }) {
   const [where, setWhere] = useState<Where>('training')
   const { cursor, playing, toggle, scrub, onKey } = usePlayhead(R.length - 1, SPEED)
   const cur = Math.floor(cursor + 1e-6)
-  const W = 400, left = 92, right = 16, rowH = 62
+  const W = 400, left = 92, right = 16, rowH = 74
   const H = SMOLVLA.tasks.length * rowH + 30
   const x = (v: number) => left + (Math.min(Math.max(v, 0), XMAX) / XMAX) * (W - left - right)
   const frac = (v: number[]) => `${v[0]} / ${v[1]}`
@@ -45,8 +45,8 @@ export function SmolVla({ t }: { t: Strings }) {
             const y = r * rowH + 6
             return (
               <g key={task}>
-                <text x={left - 10} y={y + 28} textAnchor="end" className="jname">{task.split(':')[0]}</text>
-                <g className="third"><line x1={x(still(R[cur].id, task, where))} x2={x(still(R[cur].id, task, where))} y1={y} y2={y + 50} className="sd" /></g>
+                <text x={left - 10} y={y + 34} textAnchor="end" className="jname">{task.split(':')[0]}</text>
+                <g className="third"><line x1={x(still(R[cur].id, task, where))} x2={x(still(R[cur].id, task, where))} y1={y} y2={y + 62} className="sd" /></g>
                 {R.slice(0, cur + 1).map((rn, k) => (
                   <g key={rn.id} className={k === cur ? 'alt' : 'base'}>
                     <circle cx={x(err(rn.id, task, where))} cy={y + 7 + k * 12} r={4} className="seed" />
@@ -80,13 +80,6 @@ export function SmolVla({ t }: { t: Strings }) {
               <td>{rn.expert_changed == null ? c.notRun : `${(rn.expert_changed * 100).toFixed(1)} %`}</td>
             </tr>
           ))}
-            <tr id="smolvla-run5">
-              <td>{SMOLVLA.run5.id}</td>
-              <td>{frac(SMOLVLA.run5.eval.training)}</td>
-              <td>{frac(SMOLVLA.run5.eval.reworded)}</td>
-              <td>{frac(SMOLVLA.run5.eval.held_out)}</td>
-              <td>{c.notRun}</td>
-            </tr>
           </tbody>
         </table>
         <p id="smolvla-tasks" className="delay-summary">{c.byTask}: {R[cur].eval ? Object.entries(R[cur].eval.by_task).map(([k, v]) => `${k} ${frac(v)}`).join(' · ') : c.notRun}</p>

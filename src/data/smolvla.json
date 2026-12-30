@@ -1,7 +1,7 @@
 {
  "_source": {
   "repo": "so-arm100-vla",
-  "commit": "d9fe03ce86c2e89dc0e41e7e5480e23d1f702c27",
+  "commit": "98ad5c0cebe50c12a62201c17ed65d5aea3f2341",
   "files": [
    "runs/smolvla_zero_shot.json",
    "runs/smolvla_diag_data.json",
@@ -14,6 +14,7 @@
    "runs/smolvla_run3_diag_weights.json",
    "runs/smolvla_run4_diag_model.json",
    "runs/smolvla_run4_eval.json",
+   "runs/smolvla_run5_diag_model.json",
    "runs/smolvla_run5_eval.json",
    "runs/smolvla_run5_vs_run4.json",
    "runs/smolvla_train_runs.json"
@@ -404,6 +405,105 @@
     "episodes_per_pair": 30,
     "scene_overlap": 0
    }
+  },
+  {
+   "id": 5,
+   "chunks": 15,
+   "err": {
+    "reach:red": {
+     "training": {
+      "chunk": 4.04,
+      "first10": 3.97,
+      "hold_still": 9.38
+     },
+     "new": {
+      "chunk": 4.44,
+      "first10": 4.13,
+      "hold_still": 10.22
+     }
+    },
+    "push:green": {
+     "training": {
+      "chunk": 4.43,
+      "first10": 3.58,
+      "hold_still": 11.88
+     },
+     "new": {
+      "chunk": 10.03,
+      "first10": 6.67,
+      "hold_still": 15.68
+     }
+    },
+    "lift:red": {
+     "training": {
+      "chunk": 4.93,
+      "first10": 3.03,
+      "hold_still": 13.14
+     },
+     "new": {
+      "chunk": 9.51,
+      "first10": 6.01,
+      "hold_still": 12.39
+     }
+    },
+    "pick_place:red": {
+     "training": {
+      "chunk": 5.32,
+      "first10": 4.1,
+      "hold_still": 15.28
+     },
+     "new": {
+      "chunk": 10.36,
+      "first10": 6.02,
+      "hold_still": 14.97
+     }
+    }
+   },
+   "closed_loop": {
+    "episodes": 8,
+    "success": 0,
+    "grasped": 0,
+    "closest_cm": [
+     3.8,
+     8.6
+    ]
+   },
+   "expert_changed": null,
+   "mujoco": "3.13.0",
+   "eval": {
+    "training": [
+     33,
+     270
+    ],
+    "reworded": [
+     20,
+     270
+    ],
+    "held_out": [
+     1,
+     90
+    ],
+    "by_task": {
+     "reach": [
+      22,
+      90
+     ],
+     "push": [
+      0,
+      60
+     ],
+     "lift": [
+      6,
+      60
+     ],
+     "pick_place": [
+      5,
+      60
+     ]
+    },
+    "episodes_per_pair": 30,
+    "scene_overlap": 0
+   }
   }
  ],
  "run5": {
@@ -415,40 +515,6 @@
   "steps": {
    "run4": 8327,
    "run5": 8327
-  },
-  "eval": {
-   "training": [
-    33,
-    270
-   ],
-   "reworded": [
-    20,
-    270
-   ],
-   "held_out": [
-    1,
-    90
-   ],
-   "by_task": {
-    "reach": [
-     22,
-     90
-    ],
-    "push": [
-     0,
-     60
-    ],
-    "lift": [
-     6,
-     60
-    ],
-    "pick_place": [
-     5,
-     60
-    ]
-   },
-   "episodes_per_pair": 30,
-   "scene_overlap": 0
   },
   "minus_run4": {
    "difference": -0.007407,
