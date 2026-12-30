@@ -27,6 +27,7 @@ const en = {
     ],
     caption: 'SO-ARM100 · Episode 40 · Recorded motion and MuJoCo replay in 3D',
     fallback: 'The 3D arm cannot be drawn in this browser.',
+    note: 'The drawn pose does not match the real arm: see the note in chapter 2',
   },
   home: {
     parts: ['Can you trust the simulator?', 'Does the policy hold up?', 'Do data and bigger models help?'],
@@ -294,6 +295,7 @@ const ja: Strings = {
     ],
     caption: 'SO-ARM100 · エピソード 40 · 実機の記録と MuJoCo の動きを 3D で再現',
     fallback: 'このブラウザでは 3D アームを描画できない。',
+    note: '描いた姿勢は実機と一致しない: 第 2 章の注意を参照',
   },
   home: {
     parts: ['シミュレータを信じてよいか', '方策は持ちこたえるか', 'データと大きなモデルは役に立つか'],

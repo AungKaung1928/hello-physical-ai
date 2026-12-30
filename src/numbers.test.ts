@@ -53,6 +53,7 @@ const EXPECTED: Record<string, string[]> = {
   '.replay.check': [String(DELAYS[0]), String(DELAYS.at(-1))],
   '.replay.peakLesson': [String(DELAYS.at(-1))],
   '.real2sim.note': correctedOn,
+  '.hero.note': [chapterNo('replay')],
   '.replay.note': [chapterNo('real2sim')],
   '.drab.note': [...correctedOn, chapterNo('spread')],
   '.spread.note': [...correctedOn, chapterNo('real2sim'), String(outsideCount('default')), ...[...refitFriction, ...refitKp].map((x) => f(x, 2)), String(SPREAD.dr.default.frictionloss[1])],

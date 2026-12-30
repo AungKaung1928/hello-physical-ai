@@ -149,6 +149,7 @@ export function HomeHero({ t }: { t: Strings }) {
       <div className="hero-caption"><span>{c.caption}</span>
         <a id="hero-open" href={`#${beat.chapter}`}>{chapter + 1} · {CHAPTERS[chapter].nav(t)} →</a>
       </div>
+      <p className="hero-caption"><a id="hero-note" href="#replay">{c.note} →</a></p>
     </section>
   )
 }
