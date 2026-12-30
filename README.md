@@ -72,8 +72,9 @@ Chapter 10 asks whether a learned world model (a network that predicts the arm's
 it is wrong. For an ensemble of 5 networks trained on 40 simulated episodes, doubling the joint friction raises the
 median error to 1.50 times its trained value while the disagreement between the networks stays at 0.97 times, so the
 ensemble gives no warning; a test on the prediction residual flags 10 of 10 such episodes. On tasks it never saw, the
-disagreement does rise (2.45 and 2.80 times). On real SO-100 joints the simulator-trained model is worse than predicting
-no motion over 10 steps (13.19° against 8.70°); trained on a MuJoCo twin of the real commands it reaches 0.770° against
+disagreement does rise (2.45 and 2.80 times). On real SO-100 joints the simulator-trained model has an error of 3.30° or 3.14° over 10 steps,
+depending on which of two possible joint zero positions is used, against 8.70° for predicting no motion (corrected 2026-12-31:
+it was 13.19°, with zero positions that do not match the videos); trained on a MuJoCo twin of the real commands it reaches 0.770° against
 0.700° for a model trained on the real episodes. A friction change on the real arm was not measured.
 
 Chapter 11 fine-tunes SmolVLA, a pretrained vision-language-action model, on the same simulated tasks: five training
@@ -104,6 +105,7 @@ The 20 Hz control rate in chapter 7 is read from `so_arm100_sim/env.py` in so-ar
 Chapter 9 reads `runs/*_audit.json`, `runs/*_drop.json`, `runs/*_draws.json` and `runs/svla_so100_stacking_nonlinear.json` from
 [robot-demo-audit](https://github.com/AungKaung1928/robot-demo-audit), the flag rule from its `drop_test.py` and the width of the noise band from its `draws_check.py`.
 Chapter 10 reads `runs/slice2_ensemble.json`, `runs/slice4_friction.json`, `runs/slice8_residual_detector.json`, `runs/slice5_transfer.json`,
+`runs/slice5_transfer_rest.json`, `runs/slice5_transfer_middle.json`,
 `runs/slice5_twin.json`, `runs/slice5_real.json`, `runs/slice10_rollout.json` and `runs/slice10_rollout_pickplace.json` (these two ran on a Kaggle CPU notebook) from [so-arm100-world-model](https://github.com/AungKaung1928/so-arm100-world-model).
 Chapter 11 reads `runs/smolvla_zero_shot.json`, `runs/smolvla_diag_data.json`, `runs/smolvla_*diag_model.json`, `runs/smolvla_*diag_weights.json`,
 `runs/smolvla_run*_eval.json`, `runs/smolvla_run5_vs_run4.json` and `runs/smolvla_train_runs.json` from so-arm100-vla; the five fine-tunes behind them trained on a Kaggle GPU, and the evaluation ran on one too.

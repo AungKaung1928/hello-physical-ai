@@ -13,8 +13,8 @@ export const WM = raw as {
    * flagged = [episodes flagged, episodes] by the residual test, null where it was not run. */
   conditions: { id: CondId; friction: number | null; err_median: number; dis_median: number; flagged: [number, number] | null }[]
   real: {
-    test_episodes: number; seeds: number; k: number; inside_sim_range: number
-    transfer_unit: string; transfer_hz: number; transfer_k10_deg: { zero: number[]; sim_mlp: number[] }
+    test_episodes: number; seeds: number; k: number; inside_sim_range: { rest: number; middle: number } // share of real poses, per set of joint zero positions
+    transfer_unit: string; transfer_hz: number; transfer_k10_deg: { zero: number[]; sim_mlp_rest: number[]; sim_mlp_middle: number[]; sim_mlp_before_correction: number[] }
     fps: number; twin_mlp_k10_deg: number[]; real_mlp_k10_deg: number[]
     /** Slice 10, error after k steps in deg per split, positions-only state (rollout_prev: with the previous positions too). */
     rollout: Record<'stacking' | 'pickplace', { linear: number[]; one_step: number[]; rollout: number[]; rollout_prev: number[] }>
@@ -28,3 +28,6 @@ export const value = (i: number, s: Signal, m: Mode) => (m === 'abs' ? raw1(i, s
 export const axisMax = (m: Mode) => Math.max(...WM.conditions.flatMap((_, i) => SIGNALS.map((s) => value(i, s, m))))
 export const idx = (id: CondId) => WM.conditions.findIndex((c) => c.id === id)
 export const mean = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length
+/** Error after k steps of the simulator-trained model, for the two sets of joint zero positions that agree with the videos. */
+export const simTransfer = [WM.real.transfer_k10_deg.sim_mlp_rest, WM.real.transfer_k10_deg.sim_mlp_middle]
+export const wasSimTransfer = WM.real.transfer_k10_deg.sim_mlp_before_correction

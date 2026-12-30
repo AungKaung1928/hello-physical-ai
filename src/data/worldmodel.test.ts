@@ -2,7 +2,7 @@ import { execFileSync } from 'node:child_process'
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { MODES, SIGNALS, WM, axisMax, idx, mean, value } from './worldmodel'
+import { MODES, SIGNALS, WM, axisMax, idx, mean, simTransfer, value, wasSimTransfer } from './worldmodel'
 
 // Sibling source repo on the author's machine; CI has no copy, so the cross-check skips there.
 const SRC = join(import.meta.dirname, '../../../ml/so-arm100-world-model')
@@ -23,10 +23,18 @@ describe('world model data', () => {
       const det = c.friction === null ? undefined : s8.results[`x${c.friction}`]
       expect(c.flagged, c.id).toEqual(det ? [det.episode_alarms, det.episodes] : null)
     }
-    const tr = show('runs/slice5_transfer.json'), tw = show('runs/slice5_twin.json'), re = show('runs/slice5_real.json')
+    const [tr, rest, middle] = ['', '_rest', '_middle'].map((x) => show(`runs/slice5_transfer${x}.json`))
+    const tw = show('runs/slice5_twin.json'), re = show('runs/slice5_real.json')
     const r = WM.real
-    expect([r.test_episodes, r.seeds, r.k, r.inside_sim_range, r.transfer_unit]).toEqual([tr.args.test_eps, tr.args.seeds, tr.args.k, tr.coverage.real_rows_inside_all, tr.unit])
-    expect(r.transfer_k10_deg).toEqual({ zero: tr.results.zero.k10, sim_mlp: tr.results['sim MLP'].k10 })
+    expect([r.test_episodes, r.seeds, r.k, r.transfer_unit]).toEqual([tr.args.test_eps, tr.args.seeds, tr.args.k, tr.unit])
+    const sim = (x: typeof tr) => x.results['sim MLP'].k10
+    expect(r.transfer_k10_deg).toEqual({ zero: tr.results.zero.k10, sim_mlp_rest: sim(rest), sim_mlp_middle: sim(middle), sim_mlp_before_correction: sim(tr) })
+    expect(r.inside_sim_range).toEqual({ rest: rest.coverage.real_rows_inside_all, middle: middle.coverage.real_rows_inside_all })
+    // The three runs differ only in the offsets: same splits, and the same "no motion" error.
+    for (const x of [rest, middle]) {
+      for (const k of ['seeds', 'test_eps', 'epochs', 'k']) expect(x.args[k], k).toBe(tr.args[k])
+      x.results.zero.k10.forEach((v: number, i: number) => expect(v).toBeCloseTo(r.transfer_k10_deg.zero[i], 9))
+    }
     expect([r.fps, r.twin_mlp_k10_deg, r.real_mlp_k10_deg]).toEqual([re.fps, tw.results['twin MLP'].k10, re.results.mlp.k10])
     // The text says: some scored episodes were in the servo fit, and without them the twin is still behind.
     const o = show('runs/slice5_twin_fit_overlap.json').results.stacking
@@ -52,8 +60,8 @@ describe('world model data', () => {
       [['1.00', '1.00'], ['1.03', '1.05'], ['1.50', '0.97'], ['2.79', '2.45'], ['5.53', '2.80']])
     expect(WM.conditions.map((c) => c.flagged)).toEqual([[1, 10], [1, 10], [10, 10], null, null])
     const r = WM.real
-    expect([mean(r.transfer_k10_deg.sim_mlp).toFixed(2), mean(r.transfer_k10_deg.zero).toFixed(2), mean(r.twin_mlp_k10_deg).toFixed(3), mean(r.real_mlp_k10_deg).toFixed(3)])
-      .toEqual(['13.19', '8.70', '0.770', '0.700'])
+    expect([...simTransfer.map((x) => mean(x).toFixed(2)), mean(wasSimTransfer).toFixed(2), mean(r.transfer_k10_deg.zero).toFixed(2), mean(r.twin_mlp_k10_deg).toFixed(3), mean(r.real_mlp_k10_deg).toFixed(3)])
+      .toEqual(['3.30', '3.14', '13.19', '8.70', '0.770', '0.700'])
   })
   it('the check question is true: friction x2 raises the error and not the disagreement, the unseen tasks raise both', () => {
     expect(value(fx2, 'err', 'rel')).toBeGreaterThan(1.4)
@@ -64,12 +72,14 @@ describe('world model data', () => {
   })
   it('the real-arm text is true', () => {
     const r = WM.real
-    // Worse than predicting no motion in every split, and no real pose inside the simulated training range.
-    r.transfer_k10_deg.sim_mlp.forEach((v, i) => expect(v, `split ${i}`).toBeGreaterThan(r.transfer_k10_deg.zero[i]))
-    expect(r.inside_sim_range).toBe(0)
+    // Better than predicting no motion in every split with both sets of zero positions; before the correction, worse in every split.
+    for (const xs of simTransfer) xs.forEach((v, i) => expect(v, `split ${i}`).toBeLessThan(r.transfer_k10_deg.zero[i]))
+    wasSimTransfer.forEach((v, i) => expect(v, `split ${i}`).toBeGreaterThan(r.transfer_k10_deg.zero[i]))
+    // Some real poses inside the simulated training range, not all.
+    for (const x of Object.values(r.inside_sim_range)) { expect(x).toBeGreaterThan(0); expect(x).toBeLessThan(1) }
     expect(r.transfer_unit).toContain(`${r.transfer_hz} Hz`)
     expect(mean(r.twin_mlp_k10_deg)).toBeGreaterThan(mean(r.real_mlp_k10_deg))
-    for (const xs of [r.transfer_k10_deg.zero, r.transfer_k10_deg.sim_mlp, r.twin_mlp_k10_deg, r.real_mlp_k10_deg]) expect(xs).toHaveLength(r.seeds)
+    for (const xs of [r.transfer_k10_deg.zero, ...simTransfer, wasSimTransfer, r.twin_mlp_k10_deg, r.real_mlp_k10_deg]) expect(xs).toHaveLength(r.seeds)
   })
   it('the rollout text is true', () => {
     const { stacking: s, pickplace: p } = WM.real.rollout

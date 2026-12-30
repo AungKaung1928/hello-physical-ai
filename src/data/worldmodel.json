@@ -1,12 +1,14 @@
 {
  "_source": {
   "repo": "so-arm100-world-model",
-  "commit": "23915e241e938fa551de13657fd4a0e9cbc7b3f8",
+  "commit": "dcffe3d253da4f8d81208563ed6172030650c332",
   "files": [
    "runs/slice2_ensemble.json",
    "runs/slice4_friction.json",
    "runs/slice8_residual_detector.json",
    "runs/slice5_transfer.json",
+   "runs/slice5_transfer_rest.json",
+   "runs/slice5_transfer_middle.json",
    "runs/slice5_twin.json",
    "runs/slice5_real.json",
    "runs/slice10_rollout.json",
@@ -67,7 +69,10 @@
   "test_episodes": 12,
   "seeds": 3,
   "k": 10,
-  "inside_sim_range": 0.0,
+  "inside_sim_range": {
+   "rest": 0.253,
+   "middle": 0.28
+  },
   "transfer_unit": "deg, 5 arm joints, 20 Hz",
   "transfer_hz": 20,
   "transfer_k10_deg": {
@@ -76,7 +81,17 @@
     8.658970310516839,
     8.703978878379088
    ],
-   "sim_mlp": [
+   "sim_mlp_rest": [
+    3.5235171820357096,
+    3.359152199400122,
+    3.009200439921862
+   ],
+   "sim_mlp_middle": [
+    3.250591306417408,
+    3.206043771749192,
+    2.966489332400331
+   ],
+   "sim_mlp_before_correction": [
     13.430367780014073,
     16.52365302971153,
     9.61647438241087

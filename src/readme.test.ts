@@ -11,7 +11,7 @@ import { LANGUAGE, cell as lang, score } from './data/language'
 import { R2S, mean } from './data/real2sim'
 import { DELAYS, REPLAY, meanErr, worstMoment } from './data/replay'
 import { HERO_DELAY } from './chapters/heroLoop'
-import { WM, idx, mean as avg, value } from './data/worldmodel'
+import { WM, idx, mean as avg, simTransfer, value, wasSimTransfer } from './data/worldmodel'
 import { SPREAD, factor, secondBelow, secondKp } from './data/spread'
 import { correctedOn, refitFriction } from './data/offsets'
 import { SMOLVLA, TOL_DEG, err, evalOf, still, tolerance } from './data/smolvla'
@@ -61,7 +61,7 @@ const EXPECTED: Record<string, string[]> = {
   9: [DEF(9), String(auditSet('svla_so100_stacking').flagged.length), String(auditSet('svla_so100_stacking').episodes),
     f(auditSet('svla_so100_stacking').drop!.mean_percent_of_l1, 2), f(100 * AUDIT.frac, 0), String(firstClear(auditSet('svla_so100_stacking'))), String(AUDIT.draws), String(AUDIT.drop_splits.gaps.length)],
   10: [DEF(10), String(WM.members), String(WM.train_episodes), f(value(fx2, 'err', 'rel'), 2), f(value(fx2, 'dis', 'rel'), 2), ...WM.conditions[fx2].flagged!.map(String),
-    f(value(idx('reach'), 'dis', 'rel'), 2), f(value(idx('push'), 'dis', 'rel'), 2), DEF(100), String(WM.real.k), f(avg(WM.real.transfer_k10_deg.sim_mlp), 2),
+    f(value(idx('reach'), 'dis', 'rel'), 2), f(value(idx('push'), 'dis', 'rel'), 2), DEF(100), String(WM.real.k), ...[...simTransfer, wasSimTransfer].map((x) => f(avg(x), 2)), ...correctedOn,
     f(avg(WM.real.transfer_k10_deg.zero), 2), f(avg(WM.real.twin_mlp_k10_deg), 3), f(avg(WM.real.real_mlp_k10_deg), 3)],
   12: [DEF(12), ...SCALING.sizes.map(String), String(SCALING.train_seeds), String(SCALING.eval_episodes), String(SCALING.eval_episodes),
     f(netMean(nets('fresh_scenes', 0)), 2), f(netMean(nets('fresh_scenes', SCALING.sizes.length - 1)), 2), String(SCALING.train_seeds), String(SCALING.sizes.at(-1)),

@@ -9,7 +9,7 @@ import { EXPERT, vsNominal } from './data/expert'
 import { DELAYS, REPLAY } from './data/replay'
 import { HERO_DELAY } from './chapters/heroLoop'
 import { AUDIT, firstClear, set } from './data/audit'
-import { WM, idx, mean, value } from './data/worldmodel'
+import { WM, idx, mean, simTransfer, value, wasSimTransfer } from './data/worldmodel'
 import { SPREAD, outsideCount, secondBelow, secondKp } from './data/spread'
 import { correctedOn, refitFriction, refitKp } from './data/offsets'
 import { SMOLVLA, TOL_DEG, err, evalOf, run, still, tolerance } from './data/smolvla'
@@ -88,7 +88,8 @@ const EXPECTED: Record<string, string[]> = {
   '.worldmodel.intro': [String(WM.train_episodes), String(WM.members), String(WM.members), String(WM.conditions.length), String(WM.conditions[fx2].friction)],
   '.worldmodel.residual': [String(WM.conditions[fx2].flagged![1]), String(WM.conditions[fx2].flagged![1])],
   '.worldmodel.check': [String(WM.conditions[fx2].friction), f(value(fx2, 'err', 'rel'), 2), f(value(fx2, 'dis', 'rel'), 2), String(WM.members)],
-  '.worldmodel.real': [String(WM.real.test_episodes), DEF(100), String(WM.real.seeds), String(WM.real.k), f(mean(WM.real.transfer_k10_deg.sim_mlp), 2),
+  '.worldmodel.real': [String(WM.real.test_episodes), DEF(100), String(WM.real.seeds), String(WM.real.k), ...[...simTransfer, wasSimTransfer].map((x) => f(mean(x), 2)),
+    ...Object.values(WM.real.inside_sim_range).map((x) => f(100 * x, 0)), ...correctedOn,
     f(mean(WM.real.transfer_k10_deg.zero), 2), f(mean(WM.real.twin_mlp_k10_deg), 3), f(mean(WM.real.real_mlp_k10_deg), 3), String(WM.real.transfer_hz), String(WM.real.fps)],
   '.worldmodel.rollout': [String(WM.real.k), String(WM.real.k), f(mean(WM.real.rollout.stacking.linear), 3), f(mean(WM.real.rollout.stacking.one_step), 3), String(WM.real.k),
     f(mean(WM.real.rollout.stacking.rollout), 3), String(WM.real.seeds), f(mean(WM.real.rollout.pickplace.linear), 3), f(mean(WM.real.rollout.pickplace.one_step), 3),
