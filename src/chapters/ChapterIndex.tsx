@@ -33,7 +33,7 @@ export const RESULT: Record<(typeof CHAPTERS)[number]['id'], string | null> = {
   language: arrow(score('minilm', 'seen', 'all').rate, score('minilm', 'combo', 'all').rate, 3),
   audit: `${f(set('svla_so100_stacking').drop!.mean_percent_of_l1, 2)} %`,
   worldmodel: `×${f(value(fx2, 'err', 'rel'), 2)} / ×${f(value(fx2, 'dis', 'rel'), 2)}`,
-  smolvla: `${evalOf(3).training[0]}, ${evalOf(4).training[0]} / ${evalOf(4).training[1]}`,
+  smolvla: `${[3, 4, 5].map((r) => evalOf(r).training[0]).join(', ')} / ${evalOf(4).training[1]}`,
   scaling: arrow(netMean(seeds('fresh_scenes', 0)), netMean(seeds('fresh_scenes', SCALING.sizes.length - 1)), 2),
 }
 /** First chapter (index) of each part. */

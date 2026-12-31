@@ -171,7 +171,7 @@ export function createScene(canvas: HTMLCanvasElement, r: ReplayData, parts: Awa
       const shoulder = arm.joints[1].body.getWorldPosition(new Vector3()).project(camera)
       return Math.atan2((pivot.y - shoulder.y) * h, (shoulder.x - pivot.x) * w)
     })
-    const radius = Math.min(w - ox - 10, size.x * scale * .88)
+    const radius = Math.max(0, Math.min(w - ox - 10, size.x * scale * .88)) // a very narrow stage: arc() throws below 0
     const ctx = overlay.getContext('2d')!
     overlay.width = w * 2
     overlay.height = h * 2

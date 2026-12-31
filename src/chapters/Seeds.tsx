@@ -58,6 +58,7 @@ export function Seeds({ t }: { t: Strings }) {
             )
           })}
         </svg>
+        <p className="override">{c.axis}</p>
 
         <div className="scrub">
           <input id="seeds-cursor" type="range" min={0} max={SEEDS - 1} step={0.01} value={cursor} aria-label={`${c.seeds} ${shown} / ${SEEDS}`}

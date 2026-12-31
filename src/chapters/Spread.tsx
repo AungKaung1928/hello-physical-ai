@@ -53,6 +53,7 @@ export function Spread({ t }: { t: Strings }) {
             )
           })}
         </svg>
+        <p className="override">{c.axis}</p>
 
         <div className="scrub">
           <input id="spread-cursor" type="range" min={0} max={N - 1} step={0.01} value={cursor} aria-label={`${c.episode} ${SPREAD.episodes[cur]}`}

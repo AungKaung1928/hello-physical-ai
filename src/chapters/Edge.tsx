@@ -53,6 +53,7 @@ export function Edge({ t }: { t: Strings }) {
             )
           })}
         </svg>
+        <p className="override">{c.axis}</p>
 
         <div className="scrub">
           <input id="edge-cursor" type="range" min={0} max={N - 1} step={0.01} value={cursor} aria-label={`${c.round} ${cur + 1} / ${N}`}

@@ -57,6 +57,7 @@ export function Scaling({ t }: { t: Strings }) {
             </g>
           ))}
         </svg>
+        <p className="override">{c.axis}</p>
 
         <div className="scrub">
           <input id="scaling-cursor" type="range" min={0} max={N - 1} step={0.01} value={cursor} aria-label={`${SCALING.sizes[cur]} ${c.demos}`}

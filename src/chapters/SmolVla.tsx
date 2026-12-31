@@ -56,6 +56,7 @@ export function SmolVla({ t }: { t: Strings }) {
             )
           })}
         </svg>
+        <p className="override">{c.axis}</p>
 
         <div className="scrub">
           <input id="smolvla-cursor" type="range" min={0} max={R.length - 1} step={0.01} value={cursor} aria-label={`${c.run} ${R[cur].id}`}

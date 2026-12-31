@@ -147,10 +147,10 @@ h2 { font-size: 1.25rem; }
   .replay-detail { padding: 0; gap: 9px; }
   .replay-detail .bars { max-width: 430px; justify-self: center; }
   .shell:has(#replay) { gap: 14px; padding-top: 16px; }
-  .shell:has(#replay) .top > div:first-child { flex: 1; }
-  .shell:has(#replay) .tagline, .shell:has(#replay) .chapters ol { display: none; }
-  .shell:has(#replay) .chapter-picker { display: block; width: 100%; font: inherit; background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 8px; }
-  .shell:has(#replay) h1 { font-size: 19px; }
+  .shell:not(.home) .top > div:first-child { flex: 1; }
+  .shell:not(.home) .tagline, .shell:not(.home) .chapters ol { display: none; }
+  .shell:not(.home) .chapter-picker { display: block; width: 100%; font: inherit; background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 8px; }
+  .shell:not(.home) h1 { font-size: 19px; }
   #replay { gap: 10px; }
   #replay .lede { font-size: 14px; }
   #replay .gap-label { font-size: 14px; }

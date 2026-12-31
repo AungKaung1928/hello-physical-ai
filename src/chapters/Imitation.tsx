@@ -33,6 +33,7 @@ export function Imitation({ t }: { t: Strings }) {
           <button id="imitation-play" className="play" onClick={toggle} aria-label={playing ? t.pause : t.play}>{playing ? '❚❚' : '▶'}</button>
         </div>
         <p className="mono override">{phys} = {settings(phys, t)}</p>
+        <p className="src">{t.seeds.units}</p>
 
         <svg viewBox={`0 0 ${W} ${H}`} className="bars" role="img" aria-label={`${c.axis}. ${phys}: ACT ${ACT.cells[phys].success_rate.toFixed(2)}, ${c.expert} ${teacher(phys).success_rate.toFixed(2)}`}>
           {[0.3, 0.5, 0.7, 0.9].map((g) => (
@@ -55,6 +56,7 @@ export function Imitation({ t }: { t: Strings }) {
             )
           })}
         </svg>
+        <p className="override">{c.axis}</p>
 
         <div className="scrub">
           <input id="imitation-cursor" type="range" min={0} max={SEEDS - 1} step={0.01} value={cursor} aria-label={`${c.seeds} ${shown} / ${SEEDS}`}

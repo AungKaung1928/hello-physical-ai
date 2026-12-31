@@ -49,6 +49,7 @@ export function Body({ t, pair, setPair, cellId, setCellId }: { t: Strings; pair
           <button id="drab-play" className="play" onClick={toggle} aria-label={playing ? t.pause : t.play}>{playing ? '❚❚' : '▶'}</button>
         </div>
         <p className="mono override">{cellId} = {settings(cellId, t)}</p>
+        <p className="src">{t.seeds.units}</p>
         {pair === 'bd' && <p className="mono override">D = {c.dNote}</p>}
 
         <svg viewBox={`0 0 ${W} ${H}`} className="bars" role="img"
@@ -72,6 +73,7 @@ export function Body({ t, pair, setPair, cellId, setCellId }: { t: Strings; pair
             )
           })}
         </svg>
+        <p className="override">{c.axis}</p>
 
         <p className="mono override">{R} − {L}: {cell.diff.slice(0, shown).map((d, i) => `${c.seed} ${set.train_seeds[i]} ${(d >= 0 ? '+' : '') + d.toFixed(3)}`).join(' · ')}</p>
 

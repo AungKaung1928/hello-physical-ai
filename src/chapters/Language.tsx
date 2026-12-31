@@ -55,6 +55,7 @@ export function Language({ t }: { t: Strings }) {
             )
           })}
         </svg>
+        <p className="override">{c.axis}</p>
 
         <div className="scrub">
           <input id="language-cursor" type="range" min={0} max={S.length - 1} step={0.01} value={cursor} aria-label={c.split[S[shown - 1]]}

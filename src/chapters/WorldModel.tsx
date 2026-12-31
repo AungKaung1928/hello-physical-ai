@@ -61,6 +61,7 @@ export function WorldModel({ t }: { t: Strings }) {
             )
           })}
         </svg>
+        <p className="override">{c.axis[mode]}</p>
 
         <div className="scrub">
           <input id="worldmodel-cursor" type="range" min={0} max={N - 1} step={0.01} value={cursor} aria-label={`${name(cur)}, ${cur + 1} / ${N}`}

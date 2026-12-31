@@ -52,6 +52,7 @@ export function Real2Sim({ t }: { t: Strings }) {
             )
           })}
         </svg>
+        <p className="override">{c.axis}</p>
 
         <div className="scrub">
           <input id="real2sim-cursor" type="range" min={0} max={LAST} step={0.01} value={cursor} aria-label={c.stages[stageNow]}
