@@ -18,9 +18,10 @@ describe('correction of the joint offsets', () => {
       expect([row.kp, row.frictionloss]).toEqual([fit.fitted.kp, fit.fitted.frictionloss])
     }
   })
-  it.skipIf(!existsSync(SRC))('chapter 2 draws the arm with the fitted offsets', () => {
+  it.skipIf(!existsSync(SRC))('chapter 2 no longer draws the arm with the offsets of chapter 1', () => {
     const fit = JSON.parse(show('runs/real2sim_fit.json')).offset_deg as number[]
-    fit.forEach((o, i) => expect(REPLAY.rig[i].offset * 180 / Math.PI).toBeCloseTo(o, 2))
+    const moved = fit.map((o, i) => Math.abs(REPLAY.rig[i].sign * REPLAY.rig[i].offset * 180 / Math.PI - o))
+    expect(Math.max(...moved)).toBeGreaterThan(40)
   })
   it('the text is true: friction inside the default range, motor gain below both bands', () => {
     const [low, top] = SPREAD.dr.default.frictionloss
@@ -28,6 +29,6 @@ describe('correction of the joint offsets', () => {
     for (const k of refitKp) for (const d of Object.values(SPREAD.dr)) expect(k).toBeLessThan(d.kp[0])
   })
   it('every note carries its date in both languages', () => {
-    for (const s of Object.values(STRINGS)) for (const n of [s.real2sim.note, s.spread.note, s.drab.note]) expect(n).toContain(OFFSETS.date)
+    for (const s of Object.values(STRINGS)) for (const n of [s.real2sim.note, s.replay.note, s.spread.note, s.drab.note]) expect(n).toContain(OFFSETS.date)
   })
 })

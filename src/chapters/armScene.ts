@@ -22,7 +22,7 @@ function homeShots(r: ReplayData, real: ReturnType<typeof armPose>, sim: ReturnT
   const delayed = r.sim_by_delay[HERO_DELAY]
   const [, copy, delay] = beats(peak)
   const middle = (r.real_deg[peak][0] + delayed.deg[peak][0]) * Math.PI / 360
-  const overhead = middle + r.rig[0].offset - Math.PI / 2 - .12
+  const overhead = r.rig[0].sign * middle + r.rig[0].offset - Math.PI / 2 - .12
   const matrix = new Matrix4(), local = new Box3()
   const shots = r.real_deg.map((angles, frame) => {
     const { split, top } = shot(frame, peak)

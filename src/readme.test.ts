@@ -41,7 +41,8 @@ const EXPECTED: Record<string, string[]> = {
     f(ACT.cells.nominal.success_rate, 2), f(ACT.cells.laggy.success_rate, 2), String(Math.round(gifSpeed))],
   figure: [DEF(1), DEF(1)],
   1: [DEF(1), f(mean(pp[0]), 3), f(mean(pp.at(-1)!), 3), ...correctedOn],
-  2: [DEF(2), String(REPLAY.real_deg.length), String(DELAYS[0]), String(DELAYS.at(-1)), f(meanErr(DELAYS[0]), 3), f(meanErr(DELAYS.at(-1)!), 3), DEF(100)],
+  2: [DEF(2), String(REPLAY.real_deg.length), String(DELAYS[0]), String(DELAYS.at(-1)), f(meanErr(DELAYS[0]), 3), f(meanErr(DELAYS.at(-1)!), 3),
+    ...correctedOn, DEF(1), '0.346', '1.541', DEF(100)], // the last two: the values the correction replaces
   3: [DEF(3), String(fric.length), f(Math.min(...fric), 2), f(Math.max(...fric), 2), String(fric.length),
     f(SPREAD.dr.default.frictionloss[1], 1), f(SPREAD.dr.real_informed.frictionloss[1], 1), String(secondBelow), String(secondKp.length),
     ...correctedOn, ...[refitFriction, refitKp].flatMap((r) => [...new Set(r.map((x) => f(x, 2)))])], // one number while both offset sets agree

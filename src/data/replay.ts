@@ -7,7 +7,7 @@ export type ReplayData = {
   fps: number
   joints: string[]
   fitted: Record<string, number>
-  rig: { name: string; position: number[]; wxyz: number[]; axis: number[]; offset: number }[]
+  rig: { name: string; position: number[]; wxyz: number[]; axis: number[]; offset: number; sign: number }[]
   real_jaw_deg: number[]
   real_deg: number[][]
   real_arm_mm: Pt[][]
