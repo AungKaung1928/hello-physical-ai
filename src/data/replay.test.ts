@@ -14,6 +14,7 @@ describe('replay data', () => {
   it.skipIf(!existsSync(SRC))('fitted dynamics, joint offsets and directions match runs/zero_offsets_fit.json at the recorded commit', () => {
     const fit = JSON.parse(execFileSync('git', ['-C', SRC, 'show', `${REPLAY._source.commit}:runs/zero_offsets_fit.json`], { encoding: 'utf8' })).cells['pickplace, middle'].fit
     expect(REPLAY.fitted).toEqual(fit.fitted)
+    expect(REPLAY.train_episodes).toEqual(fit.train_episodes)
     expect(fit.heldout_episodes).toContain(REPLAY.episode)
     REPLAY.rig.slice(0, 5).forEach((j, i) => { expect(j.sign).toBe(fit.sign[i]); expect(j.offset * 180 / Math.PI).toBeCloseTo(fit.offset_deg[i], 6) })
   })

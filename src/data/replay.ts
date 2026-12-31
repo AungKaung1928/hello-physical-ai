@@ -7,6 +7,8 @@ export type ReplayData = {
   fps: number
   joints: string[]
   fitted: Record<string, number>
+  /** Episodes the servo values were fitted on. */
+  train_episodes: number[]
   rig: { name: string; position: number[]; wxyz: number[]; axis: number[]; offset: number; sign: number }[]
   real_jaw_deg: number[]
   real_deg: number[][]

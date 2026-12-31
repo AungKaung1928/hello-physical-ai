@@ -4,7 +4,6 @@ import { CHAPTERS } from '../App'
 import index from './ChapterIndex.tsx?raw'
 import { PARTS, RESULT } from './ChapterIndex'
 import hero from './HomeHero.tsx?raw'
-import { R2S } from '../data/real2sim'
 import { DELAYS, REPLAY, gapTrack, worstMoment } from '../data/replay'
 import { STRINGS } from '../i18n'
 import { HERO_DELAY, HOLD, beatAt, beats, heroRuns, nextTick, restFrame } from './heroLoop'
@@ -48,7 +47,8 @@ describe('home hero story', () => {
     expect(joint).toBe(0)
   })
   it('the simulator was fitted on other episodes than the one shown, as the text says', () => {
-    expect(R2S.sets.pickplace.train_episodes).not.toContain(REPLAY.episode)
+    expect(REPLAY.train_episodes.length).toBeGreaterThan(0)
+    expect(REPLAY.train_episodes).not.toContain(REPLAY.episode)
   })
   it('has one text per step in both languages', () => {
     for (const l of ['en', 'ja'] as const) expect(STRINGS[l].hero.beats).toHaveLength(bs.length)

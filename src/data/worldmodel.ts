@@ -28,6 +28,6 @@ export const value = (i: number, s: Signal, m: Mode) => (m === 'abs' ? raw1(i, s
 export const axisMax = (m: Mode) => Math.max(...WM.conditions.flatMap((_, i) => SIGNALS.map((s) => value(i, s, m))))
 export const idx = (id: CondId) => WM.conditions.findIndex((c) => c.id === id)
 export const mean = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length
-/** Error after k steps of the simulator-trained model, for the two sets of joint zero positions that agree with the videos. */
+/** Error after k steps of the simulator-trained model, for the two possible sets of joint zero positions (neither passed the check against the videos). */
 export const simTransfer = [WM.real.transfer_k10_deg.sim_mlp_rest, WM.real.transfer_k10_deg.sim_mlp_middle]
 export const wasSimTransfer = WM.real.transfer_k10_deg.sim_mlp_before_correction

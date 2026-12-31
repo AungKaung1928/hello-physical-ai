@@ -136,7 +136,7 @@ and a clone of so-arm100-sim. The command is at the top of the script.
 
 The 3D replay loads Three.js and the [SO-ARM100 visual meshes](public/so100/NOTICE.txt) after the first paint, on the home screen and in chapter 2.
 The Robot Studio model from MuJoCo Menagerie is distributed under [Apache-2.0](public/so100/LICENSE).
-The exported local transforms, fitted offsets and jaw angles drive both poses. Without WebGL 2 the side view
+The exported local transforms, joint offsets and directions, and jaw angles drive both poses. Without WebGL 2 the side view
 and joint plot still work. The side view alone hides base rotation.
 
 ## License

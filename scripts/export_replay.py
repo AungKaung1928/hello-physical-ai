@@ -82,7 +82,7 @@ out = {
     "_source": {"repo": "so-arm100-sim", "commit": commit, "files": [FIT, "so_arm100_sim/real_replay.py"],
                 "generated_by": "scripts/export_replay.py", "dataset_file": Path(a.parquet).name,
                 "dataset_sha256": hashlib.sha256(Path(a.parquet).read_bytes()).hexdigest(), "mujoco": mujoco.__version__},
-    "episode": a.episode, "fps": 30, "joints": list(ARM_JOINTS), "fitted": fit["fitted"], "offset_set": "middle",
+    "episode": a.episode, "fps": 30, "joints": list(ARM_JOINTS), "fitted": fit["fitted"], "offset_set": "middle", "train_episodes": fit["train_episodes"],
     "rig": rig, "real_jaw_deg": jaw(q_real), "real_deg": deg(q_real), "real_arm_mm": side_view(q_real), "sim_by_delay": sim,
 }
 Path(a.out).write_text(json.dumps(out, separators=(",", ":")))
