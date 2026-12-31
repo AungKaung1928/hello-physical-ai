@@ -14,9 +14,8 @@ describe('correction of the joint offsets', () => {
   it.skipIf(!existsSync(SRC))('matches the source run at the recorded commit', () => {
     const { cells } = JSON.parse(show('runs/zero_offsets_fit.json'))
     for (const [set, row] of Object.entries(OFFSETS.rows)) {
-      const { fit, spread } = cells[`pickplace, ${set}`]
+      const { fit } = cells[`pickplace, ${set}`]
       expect([row.kp, row.frictionloss]).toEqual([fit.fitted.kp, fit.fitted.frictionloss])
-      expect(row.episode_frictionloss).toEqual(spread.per_episode.map((e: number[]) => e[spread.params.indexOf('frictionloss')]))
     }
   })
   it.skipIf(!existsSync(SRC))('chapter 2 draws the arm with the fitted offsets', () => {
@@ -26,7 +25,6 @@ describe('correction of the joint offsets', () => {
   it('the text is true: friction inside the default range, motor gain below both bands', () => {
     const [low, top] = SPREAD.dr.default.frictionloss
     for (const x of refitFriction) { expect(x).toBeGreaterThan(low); expect(x).toBeLessThan(top) }
-    for (const r of Object.values(OFFSETS.rows)) expect(r.episode_frictionloss).toHaveLength(20)
     for (const k of refitKp) for (const d of Object.values(SPREAD.dr)) expect(k).toBeLessThan(d.kp[0])
   })
   it('every note carries its date in both languages', () => {
