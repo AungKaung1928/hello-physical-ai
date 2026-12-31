@@ -13,7 +13,7 @@ import { DELAYS, REPLAY, meanErr, worstMoment } from './data/replay'
 import { HERO_DELAY } from './chapters/heroLoop'
 import { WM, idx, mean as avg, simTransfer, value, wasSimTransfer } from './data/worldmodel'
 import { SPREAD, factor, secondBelow, secondKp } from './data/spread'
-import { correctedOn, refitFriction } from './data/offsets'
+import { correctedOn, refitFriction, refitKp } from './data/offsets'
 import { SMOLVLA, TOL_DEG, err, evalOf, still, tolerance } from './data/smolvla'
 import { SCALING, gap, mean as netMean, seeds as nets } from './data/scaling'
 
@@ -44,7 +44,7 @@ const EXPECTED: Record<string, string[]> = {
   2: [DEF(2), String(REPLAY.real_deg.length), String(DELAYS[0]), String(DELAYS.at(-1)), f(meanErr(DELAYS[0]), 3), f(meanErr(DELAYS.at(-1)!), 3), DEF(100)],
   3: [DEF(3), String(fric.length), f(Math.min(...fric), 2), f(Math.max(...fric), 2), String(fric.length),
     f(SPREAD.dr.default.frictionloss[1], 1), f(SPREAD.dr.real_informed.frictionloss[1], 1), String(secondBelow), String(secondKp.length),
-    ...correctedOn, ...refitFriction.map((x) => f(x, 2))],
+    ...correctedOn, ...[...refitFriction, ...refitKp].map((x) => f(x, 2))],
   4: [DEF(4), String(EXPERT.n_episodes), String(expert('lift', 'nominal').per_seed.length),
     f(expert('lift', 'nominal').success_rate, 2), f(expert('lift', 'heavy').success_rate, 2), f(expert('lift', 'small').success_rate, 2),
     '2026', '12', '28', '0.90', '0.73'], // the correction: its date and the two values it replaces

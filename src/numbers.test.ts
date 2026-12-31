@@ -11,7 +11,7 @@ import { HERO_DELAY } from './chapters/heroLoop'
 import { AUDIT, firstClear, set } from './data/audit'
 import { WM, idx, mean, simTransfer, value, wasSimTransfer } from './data/worldmodel'
 import { SPREAD, outsideCount, secondBelow, secondKp } from './data/spread'
-import { correctedOn, refitFriction, refitKp } from './data/offsets'
+import { correctedOn, refitAbove, refitFriction, refitKp } from './data/offsets'
 import { SMOLVLA, TOL_DEG, err, evalOf, run, still, tolerance } from './data/smolvla'
 import { SCALING, gap, lowSeeds, mean as avg, seeds as nets, seenAtMost, step } from './data/scaling'
 
@@ -56,7 +56,7 @@ const EXPECTED: Record<string, string[]> = {
   '.hero.note': [chapterNo('replay')],
   '.replay.note': [chapterNo('real2sim')],
   '.drab.note': [...correctedOn, chapterNo('spread')],
-  '.spread.note': [...correctedOn, chapterNo('real2sim'), String(outsideCount('default')), ...[...refitFriction, ...refitKp].map((x) => f(x, 2)), String(SPREAD.dr.default.frictionloss[1])],
+  '.spread.note': [...correctedOn, chapterNo('real2sim'), String(outsideCount('default')), ...[...refitFriction, ...refitKp].map((x) => f(x, 2)), ...refitAbove.map(String), DEF(20)],
   '.spread.intro': [String(SPREAD.episodes.length), DEF(1)],
   '.spread.check': [String(outsideCount('default'))],
   '.spread.limit': [String(secondBelow), String(secondKp.length), f(Math.min(...secondKp), 2), f(Math.max(...secondKp), 2)],

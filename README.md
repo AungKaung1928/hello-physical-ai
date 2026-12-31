@@ -33,7 +33,8 @@ Chapter 3 asks whether domain randomization covers the real arm. The joint frict
 episodes alone comes out at 2.13 to 2.96 times the simulator value, so all 20 fall outside the default randomization
 range (up to 2.0 times). The real-informed range (up to 3.5 times) covers all of them. That holds for this one recording:
 on a second public recording (stacking) the refitted motor gain is below both ranges in 19 of 20 episodes.
-Corrected 2026-12-31: this also holds only for the fitted offsets. Two refits with likelier offsets give friction at 2.04 and 1.95 times.
+Corrected 2026-12-31: this also holds only for the fitted offsets. New fits with two likelier offset sets give friction at 1.60 and 1.66 times,
+inside the default range, and motor gain at 0.42 and 0.40 times, below it.
 
 Chapter 4 asks whether a success-rate gap is real or seed noise. A scripted expert, 100 episodes on each of 5 seeds:
 lift drops from 0.93 to 0.61 with a cube three times as heavy and to 0.70 with a smaller one, both beyond the seed

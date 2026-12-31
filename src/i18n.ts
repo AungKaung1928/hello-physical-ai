@@ -78,7 +78,7 @@ const en = {
     outsideLabel: 'episodes outside the band',
     check: 'Check: with the default DR, all 20 real friction fits sit above the band. What does a policy trained on that band never see, and why does widening only frictionloss fix it?',
     limit: 'Limit: this is a single recording. A second public recording of the same kind of arm (stacking), fitted the same way, puts kp below both bands in 19 of 20 episodes (×0.36 to ×0.78). Neither DR config covers it.',
-    note: 'Correction, 2026-12-31: these fits use the joint offsets of chapter 1, which do not match the arm in the videos. That all 20 friction values lie above the default range holds only for those offsets. With two likelier sets of offsets, one refit each gives friction ×2.04 and ×1.95, on both sides of the top of the default range (×2), and motor gain ×0.46 and ×0.44, below both bands.',
+    note: 'Correction, 2026-12-31: these fits use the joint offsets of chapter 1, which do not match the arm in the videos. That all 20 friction values lie above the default range holds only for those offsets. With two likelier sets of offsets, a new fit gives friction ×1.60 and ×1.66, inside the default range, and only 2 and 3 of the 20 single episodes lie above it. The motor gain is ×0.42 and ×0.40, below both bands.',
   },
   seeds: {
     nav: 'Is the gap real or seed noise?',
@@ -346,7 +346,7 @@ const ja: Strings = {
     outsideLabel: '帯の外のエピソード',
     check: '確認: 既定の DR では、実機の摩擦同定 20 個すべてが帯より上にある。この帯で学習した方策が一度も見ないものは何か？ なぜ frictionloss だけを広げれば解決するのか？',
     limit: '限界: これは単一の記録にすぎない。同じ種類のアームの別の公開記録（積み上げ）を同じ方法で同定すると、20 エピソード中 19 で kp が両方の帯より下になる（×0.36〜×0.78）。どちらの DR 設定もこの記録をカバーしない。',
-    note: '訂正 (2026-12-31): この同定は第 1 章の関節オフセットを使っており、そのオフセットは動画のアームと合わない。摩擦の 20 個すべてが既定の範囲より上にあるという結果は、このオフセットでしか成り立たない。より確からしい二組のオフセットで 1 回ずつ同定し直すと、摩擦は ×2.04 と ×1.95 で既定の範囲の上端（×2）をまたぎ、モータゲインは ×0.46 と ×0.44 でどちらの帯よりも下になる。',
+    note: '訂正 (2026-12-31): この同定は第 1 章の関節オフセットを使っており、そのオフセットは動画のアームと合わない。摩擦の 20 個すべてが既定の範囲より上にあるという結果は、このオフセットでしか成り立たない。より確からしい二組のオフセットで同定し直すと、摩擦は ×1.60 と ×1.66 で既定の範囲に入り、範囲より上に出るのは 20 エピソード中 2 個と 3 個だけになる。モータゲインは ×0.42 と ×0.40 で、どちらの帯よりも下になる。',
   },
   seeds: {
     nav: '差は本物か、シードのばらつきか？',
