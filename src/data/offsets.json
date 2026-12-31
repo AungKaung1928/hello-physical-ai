@@ -9,8 +9,8 @@
   "date": "2026-12-31",
   "rows": {
     "rest": {
-      "kp": 20.1761,
-      "frictionloss": 0.1662,
+      "kp": 20.9416,
+      "frictionloss": 0.1604,
       "episode_frictionloss": [
         0.1306,
         0.1646,

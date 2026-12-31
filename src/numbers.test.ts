@@ -56,7 +56,7 @@ const EXPECTED: Record<string, string[]> = {
   '.hero.note': [chapterNo('replay')],
   '.replay.note': [chapterNo('real2sim')],
   '.drab.note': [...correctedOn, chapterNo('spread')],
-  '.spread.note': [...correctedOn, chapterNo('real2sim'), String(outsideCount('default')), ...[...refitFriction, ...refitKp].map((x) => f(x, 2)), ...refitAbove.map(String), DEF(20)],
+  '.spread.note': [...correctedOn, chapterNo('real2sim'), String(outsideCount('default')), ...[refitFriction, refitKp].flatMap((r) => [...new Set(r.map((x) => f(x, 2)))]), ...refitAbove.map(String), DEF(20)],
   '.spread.intro': [String(SPREAD.episodes.length), DEF(1)],
   '.spread.check': [String(outsideCount('default'))],
   '.spread.limit': [String(secondBelow), String(secondKp.length), f(Math.min(...secondKp), 2), f(Math.max(...secondKp), 2)],
