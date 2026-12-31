@@ -1,9 +1,9 @@
 """Build src/data/replay_ep40.json: one real SO-ARM100 episode and its MuJoCo replays at command delay 0..5 frames.
 
-Same replay as so-arm100-sim, with the `middle` joint offsets and directions, the closer of two sets to the videos, and
-the dynamics fitted for them (runs/zero_offsets_fit.json, correction of 2026-12-31), plus side-view link positions from
-MuJoCo forward kinematics so the app can draw the arm. Run from this repo with so-arm100-sim on PYTHONPATH and a Python
-that has mujoco, numpy, pandas, pyarrow:
+Same replay as so-arm100-sim, with the `middle` joint offsets and directions and the dynamics fitted for them
+(runs/zero_offsets_fit.json; how the set was chosen: docs/DETAILS.md there, correction of 2026-12-31), plus side-view
+link positions from MuJoCo forward kinematics so the app can draw the arm. Run from this repo with so-arm100-sim on
+PYTHONPATH and a Python that has mujoco, numpy, pandas, pyarrow:
 
     PYTHONPATH=../ml/so-arm100-sim python scripts/export_replay.py PATH/file-000.parquet ../ml/so-arm100-sim
 """
