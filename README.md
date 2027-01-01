@@ -10,7 +10,7 @@ Follow one real robot arm: copy it in a simulator, train a policy there, and mea
 ![Ghost Arm: a recorded robot arm and its simulated twin, side by side and from above, in four steps](docs/ghost-arm.gif)
 
 The home screen: a real SO-ARM100 recording (episode 40, 473 frames) and its MuJoCo twin. When the twin gets the same commands 5 frames late,
-the largest joint gap reaches 15.03°. The last step shows what late commands cost a learned policy: lift success falls from 0.75 to 0.64. The GIF plays at about 2 times real speed.
+the largest joint gap reaches 15.03°. The last step shows what late commands cost a learned policy in the simulator: lift success falls from 0.75 to 0.64. The GIF plays at about 2 times real speed.
 The recording does not contain the zero positions of the joints, so the drawn pose is an estimate; the Ghost Arm chapter says how it was chosen.
 
 Each chapter has one figure that plays on its own: step through it, change one variable, replay it, then read the evidence.
@@ -42,13 +42,13 @@ lift drops from 0.93 to 0.61 with a cube three times as heavy and to 0.70 with a
 spread, while push leaves the spread only with the heavy cube. Corrected 2026-12-28: the simulator had kept contact
 values of the normal cube, and the heavy cube looked nearly harmless (0.90; the small one 0.73).
 
-Chapter 5 puts an ACT-style imitation policy (reduced ACT, no style variable) next to the scripted expert it learned from (lift task). On the servo
+Chapter 5 puts an ACT-style imitation policy (reduced ACT, no style variable) next to the scripted expert it learned from (lift task, both in the simulator). On the servo
 settings of that fit (`real_fit`) it stays inside its seed spread (0.75 to 0.73). With 3 control steps of latency it drops to 0.64
 while the expert holds 0.92. ACT is scored on 4 evaluation seeds, the expert on 5: the first seed reuses the scenes of the
 demonstrations. The policy is one training run, one of the better ones: over 16 training seeds (trained and evaluated on
 a Kaggle GPU) the same recipe averages 0.48, and 6 of those runs stay at 0.32 or below.
 
-Chapter 6 compares two RL training recipes over 6 training seeds: default domain randomization against ranges
+Chapter 6 compares two RL training recipes in the simulator over 6 training seeds: default domain randomization against ranges
 centred on the fits of chapter 3 (chosen settings, not a measured servo). On 3 steps of latency the centred recipe is ahead in 4 of 6 seeds (+0.122 ± 0.188), but the
 paired t of 1.59 stays under the 2.57 needed at 5 %, so it is a lead, not a shown effect.
 A third recipe, arm D, adds random action lag during training: on 3 seeds it is behind the centred recipe on every
@@ -58,7 +58,7 @@ Chapter 7 times one policy step (instruction already encoded; the text encoder i
 from C++ with ONNX Runtime, under 1 % of the 50 ms control period. The C++ p99 moves between 0.66 and 2.75 ms across
 rounds on a laptop running other jobs, so the chapter makes no p99 claim.
 
-Chapter 8 scores a language-conditioned policy on instructions it was not trained on, 20 episodes on each of 3 or
+Chapter 8 scores a language-conditioned policy in the simulator on instructions it was not trained on, 20 episodes on each of 3 or
 4 seeds per (task, colour) cell; evaluation seeds that reuse a scene from the training demonstrations are left out. With
 a MiniLM text encoder and FiLM, success is 0.102 on training sentences, 0.098 on new sentence templates and 0.036 on
 task and colour pairs never trained together. The combo split holds no reach cell, and reach is the easiest task (0.217 on seen). With reach dropped from every split it is 0.044 on seen against 0.036 on
