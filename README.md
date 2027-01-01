@@ -42,7 +42,7 @@ lift drops from 0.93 to 0.61 with a cube three times as heavy and to 0.70 with a
 spread, while push leaves the spread only with the heavy cube. Corrected 2026-12-28: the simulator had kept contact
 values of the normal cube, and the heavy cube looked nearly harmless (0.90; the small one 0.73).
 
-Chapter 5 puts an ACT-style imitation policy (reduced ACT, no style variable) next to the scripted expert it learned from (lift task, both in the simulator). On the servo
+Chapter 5 puts an ACT-style imitation policy (reduced ACT, no style variable, overlapping predictions averaged at run time) next to the scripted expert it learned from (lift task, both in the simulator). On the servo
 settings of that fit (`real_fit`) it stays inside its seed spread (0.75 to 0.73). With 3 control steps of latency it drops to 0.64
 while the expert holds 0.92. ACT is scored on 4 evaluation seeds, the expert on 5: the first seed reuses the scenes of the
 demonstrations. The policy is one training run, one of the better ones: over 16 training seeds (trained and evaluated on
@@ -92,6 +92,7 @@ Chapter 12 trains the same reduced ACT on the first 10, 25, 50, 100 and 200 demo
 network twice: on 50 scenes the demonstrations were recorded on and on 50 fresh ones. On fresh scenes the mean success rises from 0.06 to 0.38,
 while the 6 networks at 200 demonstrations run from 0.08 to 0.60. On the demonstration scenes every mean is higher, by 0.02 at 10 demonstrations
 and by 0.12 at 200. Not separated: seen scenes and scene difficulty, because the two scores use two different sets of scenes.
+Also not separated: every run makes the same number of passes, so more demonstrations also mean more training steps.
 
 ## Where the numbers come from
 

@@ -97,7 +97,7 @@ const en = {
   imitation: {
     nav: 'Does the learned policy hold up?',
     title: 'Does the imitation policy hold up when physics changes?',
-    intro: 'ACT (Action Chunking with Transformers: it predicts a chunk of the next several actions at once, not one step at a time; here a reduced version without the original random style variable) was trained by behaviour cloning: it copies the scripted expert from recorded demonstrations on the lift task. Both were run in the simulator on the same physics cells, 100 episodes per seed: 5 seeds for the expert, 4 for ACT, because the first seed reuses the scenes of the demonstrations. ACT here is one training run, one of the better ones: over 16 training seeds the same recipe averages 0.48 on the normal physics, and 6 of those runs stay at 0.32 or below. Blue = expert (the teacher), orange = ACT (the student).',
+    intro: 'ACT (Action Chunking with Transformers: it predicts a chunk of the next several actions at once, not one step at a time; here a reduced version without the original random style variable, and overlapping predictions are averaged at run time) was trained by behaviour cloning: it copies the scripted expert from recorded demonstrations on the lift task. Both were run in the simulator on the same physics cells, 100 episodes per seed: 5 seeds for the expert, 4 for ACT, because the first seed reuses the scenes of the demonstrations. ACT here is one training run, one of the better ones: over 16 training seeds, trained and evaluated on a Kaggle GPU, the same recipe averages 0.48 on the normal physics, and 6 of those runs stay at 0.32 or below. Blue = expert (the teacher), orange = ACT (the student).',
     physLabel: 'Physics',
     axis: 'lift success rate per seed',
     seeds: 'seeds shown',
@@ -264,7 +264,7 @@ const en = {
     range: 'lowest – highest network',
     gap: 'fresh − demonstration scenes',
     check: 'Check: step through the sizes on fresh scenes. The mean rises at every step, from 0.06 with 10 demonstrations to 0.38 with 200. Now read the dots at 200: they run from 0.08 to 0.60. From 100 to 200 the mean rises by 0.05. Can 6 networks per size tell you that 200 demonstrations beat 100? Then switch to demonstration scenes. Every mean is higher there: by 0.02 at 10 demonstrations and by 0.12 at 200. A training set of 10 demonstrations can hold at most 10 of those 50 scenes; from 50 demonstrations on it can hold all of them. What does that say about a score measured on the scenes of the training data?',
-    limit: 'Not measured: how much of the gap is scenes the network had seen and how much is scene difficulty. The two scores come from two different sets of 50 scenes, so one set may simply be easier. Up to 100 demonstrations, training seeds 1, 3 and 5 stay at or below 0.18 on fresh scenes: the rise of the mean comes from the other 3 seeds. Each network was scored on 50 episodes per scene set and trained for 20 passes only. One task, one cube colour, simulation only: nothing here ran on a real arm.',
+    limit: 'Not measured: how much of the gap is scenes the network had seen and how much is scene difficulty. The two scores come from two different sets of 50 scenes, so one set may simply be easier. Also not separated: every run makes the same number of passes, so more demonstrations also mean more training steps. Up to 100 demonstrations, training seeds 1, 3 and 5 stay at or below 0.18 on fresh scenes: the rise of the mean comes from the other 3 seeds. Each network was scored on 50 episodes per scene set and trained for 20 passes only. One task, one cube colour, simulation only: nothing here ran on a real arm.',
   },
 }
 type Strings = typeof en
@@ -365,7 +365,7 @@ const ja: Strings = {
   imitation: {
     nav: '学習した方策は耐えるか？',
     title: '模倣学習の方策は物理が変わっても耐えるか？',
-    intro: 'ACT（Action Chunking with Transformers。1 ステップずつではなく、次の数ステップ分の行動をまとめて（チャンクとして）予測する。ここでは元の手法のランダムなスタイル変数を省いた縮小版）は行動クローニングで学習した: lift タスクで記録したデモから、スクリプト制御のエキスパートを真似る。両者をシミュレータの同じ物理セルで、シードごとに 100 エピソード実行した。エキスパートは 5 シード、ACT は 4 シード（最初のシードはデモと同じ場面を使うため除いた）。ACT は学習を一度だけ行った結果で、良い方の一回である: 同じ手順を学習シード 16 個で行うと、通常の物理での平均は 0.48 で、そのうち 6 回は 0.32 以下にとどまる。青 = エキスパート（教師）、橙 = ACT（生徒）。',
+    intro: 'ACT（Action Chunking with Transformers。1 ステップずつではなく、次の数ステップ分の行動をまとめて（チャンクとして）予測する。ここでは元の手法のランダムなスタイル変数を省いた縮小版で、実行時には重なり合う予測を平均する）は行動クローニングで学習した: lift タスクで記録したデモから、スクリプト制御のエキスパートを真似る。両者をシミュレータの同じ物理セルで、シードごとに 100 エピソード実行した。エキスパートは 5 シード、ACT は 4 シード（最初のシードはデモと同じ場面を使うため除いた）。ACT は学習を一度だけ行った結果で、良い方の一回である: 同じ手順を学習シード 16 個で行うと（学習も評価も Kaggle の GPU）、通常の物理での平均は 0.48 で、そのうち 6 回は 0.32 以下にとどまる。青 = エキスパート（教師）、橙 = ACT（生徒）。',
     physLabel: '物理',
     axis: 'シードごとの lift 成功率',
     seeds: '表示中のシード',
@@ -532,7 +532,7 @@ const ja: Strings = {
     range: '最低 – 最高のネットワーク',
     gap: '新しい場面 − デモの場面',
     check: '確認: 新しい場面でサイズを順に進めよう。平均は毎回上がり、デモ 10 本の 0.06 から 200 本の 0.38 になる。次に 200 本の点を見よう: 0.08 から 0.60 まで広がっている。100 本から 200 本で平均は 0.05 上がる。サイズごとに 6 個のネットワークで、200 本が 100 本より良いと言えるか？ 次にデモの場面に切り替えよう。平均はどのサイズでも高い: 10 本で 0.02、200 本で 0.12 の差である。デモ 10 本の学習データに入るのは、その 50 場面のうち多くても 10 個で、50 本以上ならすべて入りうる。学習データの場面で測った成績について、これは何を意味するか？',
-    limit: '測っていないこと: この差のうち、ネットワークが見たことのある場面による分と、場面の難しさによる分。二つの成績は別々の 50 場面で測ったので、片方が単に易しいだけかもしれない。デモ 100 本までは、学習シード 1、3、5 は新しい場面で 0.18 以下にとどまる: 平均の上昇は残りの 3 シードによる。各ネットワークの評価は場面の組ごとに 50 エピソードで、学習は 20 周だけである。タスクは一つ、キューブの色も一つで、シミュレーションのみ: 実機のアームでは何も動かしていない。',
+    limit: '測っていないこと: この差のうち、ネットワークが見たことのある場面による分と、場面の難しさによる分。二つの成績は別々の 50 場面で測ったので、片方が単に易しいだけかもしれない。もう一つ切り分けていないこと: 周回数はどの実行も同じなので、デモが多いほど学習のステップ数も多い。デモ 100 本までは、学習シード 1、3、5 は新しい場面で 0.18 以下にとどまる: 平均の上昇は残りの 3 シードによる。各ネットワークの評価は場面の組ごとに 50 エピソードで、学習は 20 周だけである。タスクは一つ、キューブの色も一つで、シミュレーションのみ: 実機のアームでは何も動かしていない。',
   },
 }
 
