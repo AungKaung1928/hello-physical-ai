@@ -82,10 +82,18 @@ try {
     check(b[2] > a[2] || b[2] < 5, `${width} home: hero frame advances (${a[2]} -> ${b[2]})`)
     // The four step buttons: each shows its own text, Learn ends on a later frame than Record; Play stops the loop.
     const step = () => js(`(() => { const h = document.querySelector('#hero'); return { f: Number(h.dataset.frame), n: h.querySelector('h2').innerText, run: h.dataset.running } })()`)
+    for (const mode of ['overlay','guide','top','split']) {
+      await click('#view-' + mode)
+      check(await js(`document.querySelector('#view-${mode}').getAttribute('aria-pressed') === 'true' && !!document.querySelector('.twin')`), `${width} home: ${mode} view`)
+    }
+    await click('#peak')
+    check((await step()).run === 'false' && await js("document.querySelector('#view-top').getAttribute('aria-pressed') === 'true'"), `${width} home: peak pauses overhead`)
+    await click('#hero-play')
     const steps = []
     for (const b of ['record', 'copy', 'delay', 'learn']) { await click(`#hero-${b}`); steps.push(await step()) }
     check(new Set(steps.map((x) => x.n)).size === 4 && steps.every((x, i) => i === 0 || x.f > steps[i - 1].f), `${width} home: four steps, four texts, frames ${steps.map((x) => x.f).join(' < ')}`)
     await click('#hero-play')
+    await until('guided tour meshes', () => js(`document.querySelector('#hero .arm-studio canvas')?.dataset.ready === 'true'`), 30000)
     const p = await step(); await sleep(400)
     check(p.run === 'false' && (await step()).f === p.f, `${width} home: Pause holds the frame (${p.f})`)
     // Keyboard on the figure: arrows move one frame, Space plays.

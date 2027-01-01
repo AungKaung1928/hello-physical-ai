@@ -363,6 +363,7 @@ button[aria-pressed=true], .cta, .play { background:var(--bar); color:var(--pane
   .hero .transport { padding:8px 10px 14px }
   .hero-steps { grid-template-columns:repeat(4,1fr); padding:6px }
   .hero-steps span { grid-column:1/-1; padding:4px }
+  .hero-steps button { white-space:normal }
   .hero-steps button { font-size:.78rem; padding:7px 1px }
   .index a { grid-template-columns:22px 2ch minmax(0,1fr); gap:5px 9px; padding:14px 0 }
   .ix-v, .ix-note { grid-column:3 }

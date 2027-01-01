@@ -34,7 +34,7 @@ export function Twin({r,frame,view,label}: {r:ReplayData;frame:number;view:View;
     c.clearRect(0,0,720,340)
     c.lineCap = c.lineJoin = 'round'
     const split = view==='split', guide = view==='guide', top = view==='top'
-    const scale = split ? .81 : top ? .85 : 1.04
+    const scale = split ? .81 : top ? 1.15 : 1.04
     const ink = '#132741', paper = '#e2f4ff'
     function path(points:Point[], color:string, width:number) {
       c.beginPath()
@@ -55,7 +55,7 @@ export function Twin({r,frame,view,label}: {r:ReplayData;frame:number;view:View;
       const color = i ? '#ff852b' : '#428aff'
       const anchor = split ? 76+360*i : 247
       const project = ({x,y,z}:Vector3):Point => top
-        ? [305-y*850,155-x*850]
+        ? [198-y*1370,126-x*1370]
         : [anchor+(-y*.91+x*.415)*1000*scale,298+(-z*.98+(x*.91+y*.415)*.18)*1000*scale]
       const [a,b,d,e,f,g,h,j] = track[frame].map(project)
       c.globalAlpha=.55

@@ -135,7 +135,8 @@ and a clone of so-arm100-sim. The command is at the top of the script.
 
 ## Arm model
 
-The 3D replay loads Three.js and the [SO-ARM100 visual meshes](public/so100/NOTICE.txt) after the first paint, on the home screen and in chapter 2.
+Twin replay uses Three.js joint transforms to draw both arms. Switch to Overlay to compare poses, or choose Peak gap to pause the overhead view at the largest difference. Arm guide follows the recording alone.
+The guided tour and chapter 2 load the [SO-ARM100 visual meshes](public/so100/NOTICE.txt) when opened.
 The Robot Studio model from MuJoCo Menagerie is distributed under [Apache-2.0](public/so100/LICENSE).
 The exported local transforms, joint offsets and directions, and jaw angles drive both poses. Without WebGL 2 the side view
 and joint plot still work. The side view alone hides base rotation.

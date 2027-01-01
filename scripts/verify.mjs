@@ -77,7 +77,7 @@ try {
     '#smolvla': lastOf(data('smolvla.json').runs),
     '#scaling': lastOf(data('scaling.json').sizes),
   }
-  // Home screen (no chapter in the address): the Ghost Arm hero is there, its 3D scene is drawn, it moves without a click,
+  // Home screen (no chapter in the address): the Ghost Arm hero is there, the twin replay is drawn, it moves without a click,
   // and under reduced motion it holds one frame: the largest joint gap at the hero's delay (same rule as data/replay.ts worstMoment).
   const ep = data('replay_ep40.json')
   const heroDelay = Number((readFileSync(join(ROOT, 'src/chapters/heroLoop.ts'), 'utf8').match(/HERO_DELAY = (\d+)/) ?? [])[1])
@@ -89,7 +89,7 @@ try {
   for (const lang of Object.keys(TITLES)) {
     const { dom, errors } = chrome(`${BASE}?lang=${lang}`, { budget: 6000 })
     const h = heroOf(dom)
-    check(h.link && h.ready, `${lang} home: Ghost Arm hero with its link to chapter 1, 3D scene drawn`)
+    check(h.link && h.ready, `${lang} home: Ghost Arm hero with its link to chapter 1, twin replay drawn`)
     check(h.results === HASHES.length, `${lang} home: every chapter is listed with a result (${h.results} of ${HASHES.length})`)
     check(h.frame > 0, `${lang} home: hero moves without a click (frame ${h.frame})`)
     check(errors.length === 0, `${lang} home: no console error${errors.length ? ': ' + errors[0] : ''}`)

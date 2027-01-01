@@ -13,7 +13,7 @@ const en = {
   nextLabel: 'Previous and next chapter',
   hero: {
     views: ['Twin replay', 'Overlay', 'Delay scope', 'Arm guide'],
-    peak: 'Peak gap', tour: '3D tour',
+    peak: 'Peak gap', tour: 'Guided tour',
     label: 'Ghost Arm: a recorded robot arm and its simulated twin',
     lede: 'Follow one real robot arm: copy it in a simulator, train a policy there, and measure what breaks.',
     start: 'Start chapter 1',
@@ -283,7 +283,7 @@ const ja: Strings = {
   nextLabel: '前の章と次の章',
   hero: {
     views: ['並べて再生', '重ね合わせ', '遅延の比較', 'アームガイド'],
-    peak: '最大の差', tour: '3D 解説',
+    peak: '最大の差', tour: '解説',
     label: 'Ghost Arm: 記録した実機アームと、シミュレーション上のツイン',
     lede: '一台の実機アームを追う。シミュレータで再現し、そこで方策を学習させ、何が壊れるかを測る。',
     start: '第 1 章から始める',
