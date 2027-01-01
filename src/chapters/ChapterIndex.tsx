@@ -1,3 +1,4 @@
+import { ChapterIcon } from './ChapterIcon'
 import { useEffect, useState } from 'react'
 import { CHAPTERS } from '../App'
 import { ACT } from '../data/act'
@@ -52,6 +53,7 @@ export function ChapterIndex({ t }: { t: Strings }) {
             {CHAPTERS.slice(from, PARTS[p + 1]).map((ch, i) => (
               <li key={ch.id}>
                 <a id={`nav-${ch.id}`} href={`#${ch.id}`}>
+                  <ChapterIcon index={from+i}/>
                   <span className="ix-n">{from + i + 1}</span>
                   <span className="ix-name">{ch.nav(t)}</span>
                   <span className="ix-v">{RESULT[ch.id] ?? gap}</span>

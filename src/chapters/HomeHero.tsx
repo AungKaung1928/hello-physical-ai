@@ -1,3 +1,4 @@
+import { Twin, type View } from './Twin'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { CHAPTERS } from '../App'
 import { ACT } from '../data/act'
@@ -7,6 +8,7 @@ import { GhostArm } from './GhostArm'
 import { HERO_DELAY, beatAt, beats, heroRuns, nextTick, restFrame, shot, tickDuration, transition, type Tick } from './heroLoop'
 
 type Mod = typeof import('../data/replay')
+const modes: View[] = ['split','overlay','top','guide']
 const reducedMotion = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches
 
 /** The home figure: a recorded arm, its simulated twin, the gap a late command opens, and what that gap costs a
@@ -19,6 +21,9 @@ export function HomeHero({ t }: { t: Strings }) {
   const [tabHidden, setTabHidden] = useState(() => typeof document !== 'undefined' && document.hidden)
   const [still] = useState(reducedMotion)
   const [playing, setPlaying] = useState(!still)
+  const [view, setView] = useState<View>('split')
+  const tour = view === 'tour'
+  const guide = view === 'guide'
   const [frame, setFrame] = useState(0)
   const clock = useRef<Tick>({ frame: 0, held: 0 })
   const put = useCallback((f: number) => {
@@ -76,12 +81,12 @@ export function HomeHero({ t }: { t: Strings }) {
 
   const c = t.hero
   const bs = story?.bs ?? beats(1)
-  const at = story ? beatAt(bs, frame) : 0
+  const at = tour ? (story ? beatAt(bs, frame) : 0) : guide ? 0 : 2
   const beat = bs[at], words = c.beats[at]
   const chapter = CHAPTERS.findIndex((x) => x.id === beat.chapter)
   const lift = [ACT.cells.nominal, ACT.cells.laggy].map((x) => x.success_rate.toFixed(2)).join(' → ')
   const delay = beat.id === 'delay'
-  const split = story ? shot(frame, story.peak).split : 0
+  const split = tour && story ? shot(frame, story.peak).split : 0
   const angles = story?.base.map(track => track[frame])
   const value = !story || !angles ? '–' : {
     record: String(story.n),
@@ -93,6 +98,7 @@ export function HomeHero({ t }: { t: Strings }) {
   const scrub = (f: number) => { setPlaying(false); put(f) }
   const goTo = (i: number) => {
     if (!story) return
+    setView('tour')
     if (still || !playing) put(restFrame(bs, i, story.n))
     else put([0, bs[1].from + transition.split, bs[2].from + transition.merge, story.peak + transition.return][i])
   }
@@ -112,8 +118,14 @@ export function HomeHero({ t }: { t: Strings }) {
         <a id="hero-start" className="cta" href={`#${CHAPTERS[0].id}`}>{c.start} →</a>
       </div>
       <div className="instrument" tabIndex={0} onKeyDown={onKey} role="group" aria-label={c.label}>
+        <div className="views" role="group" aria-label={t.replay.camera}>
+          {modes.map((mode,i) =>
+            <button key={mode} id={'view-'+mode} aria-pressed={view===mode} onClick={()=>setView(mode)}>{c.views[i]}</button>)}
+          <button id="peak" disabled={!story} onClick={()=>{if (story) {setView('top'); scrub(story.peak)}}}>{c.peak} ↗</button>
+        </div>
         <div className="seg hero-steps" role="group" aria-label={c.step}>
-          {bs.map((b, i) => <button key={b.id} id={`hero-${b.id}`} aria-pressed={i === at} onClick={() => goTo(i)}>{i + 1} · {c.beats[i].short}</button>)}
+          <span>{c.tour}</span>
+          {bs.map((b, i) => <button key={b.id} id={`hero-${b.id}`} aria-pressed={tour && i === at} onClick={() => goTo(i)}>{i + 1} · {c.beats[i].short}</button>)}
         </div>
         <div className="hero-stage">
           <div className="hero-panels" style={{ opacity: split }} />
@@ -124,13 +136,14 @@ export function HomeHero({ t }: { t: Strings }) {
               </span>
             ))}
           </div>
-          {mod && story && (
+          {mod && story && (tour ?
             <GhostArm r={mod.REPLAY} c={t.replay} frame={frame} delay={beat.delay} peak={frame === story.peak} twin={beat.twin} homePeak={story.peak}>
               <p className="keys">{c.fallback}</p>
-            </GhostArm>
+            </GhostArm> : <Twin r={mod.REPLAY} frame={frame} view={view} label={guide ? c.recorded : c.label}/>
           )}
         </div>
         <div className="hero-text">
+          <span className="mode-title">{tour ? c.tour : c.views[modes.indexOf(view)]}</span>
           <div className="hero-stat"><strong>{value}</strong><span>{words.unit}</span></div>
           <div><h2>{words.name}</h2><p>{words.text}</p></div>
         </div>

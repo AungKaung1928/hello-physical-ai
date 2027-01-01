@@ -1,3 +1,5 @@
+import { Theme } from './Theme'
+import { ChapterIcon } from './chapters/ChapterIcon'
 import { useEffect, useState } from 'react'
 import { LANGS, STRINGS, type Lang, type Strings } from './i18n'
 import { Real2Sim } from './chapters/Real2Sim'
@@ -61,6 +63,7 @@ export function App() {
           {LANGS.map((l) => (
             <button key={l} id={`lang-${l}`} aria-pressed={l === lang} onClick={() => setLang(l)}>{LANG_NAME[l]}</button>
           ))}
+          <Theme ja={lang==='ja'} />
         </div>
       </header>
       {home ? <main><HomeHero t={t} /><ChapterIndex t={t} /></main> : <>
@@ -69,7 +72,7 @@ export function App() {
           {CHAPTERS.map((c, i) => <option key={c.id} value={c.id}>{i + 1} · {c.nav(t)}</option>)}
         </select>
         <ol>{CHAPTERS.map((c, i) => (
-          <li key={c.id}><a id={`nav-${c.id}`} href={`#${c.id}`} aria-current={i === ch ? 'page' : undefined}>{i + 1} · {c.nav(t)}</a></li>
+          <li key={c.id}><a id={`nav-${c.id}`} href={`#${c.id}`} aria-current={i === ch ? 'page' : undefined}><ChapterIcon index={i}/><span>{i + 1} · {c.nav(t)}</span></a></li>
         ))}</ol>
       </nav>
       <main>{(() => { const View = CHAPTERS[ch].View; return <View key={CHAPTERS[ch].id} t={t} /> })()}</main>
