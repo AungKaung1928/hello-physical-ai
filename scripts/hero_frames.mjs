@@ -55,27 +55,31 @@ try {
 
   await send('Page.enable')
   await send('Page.navigate', { url: BASE + '?lang=en' })
-  await until('3D scene drawn', () => js(`!!document.querySelector('#hero canvas[data-ready="true"]')`))
+  await until('twin replay drawn', () => js(`!!document.querySelector('#hero canvas[data-ready="true"]')`))
+  await js("document.querySelector('#peak').click()")
+  await until('playback paused', () => js("document.querySelector('#hero').dataset.running === 'false'"))
   const clip = await js(`(() => { const b = document.querySelector('#hero .instrument').getBoundingClientRect(); return { x: b.x, y: b.y, width: b.width, height: b.height, scale: 1 } })()`)
   const painted = `new Promise((r) => { setTimeout(r, 500); requestAnimationFrame(() => requestAnimationFrame(r)) })`
   const shots = []
-  const shoot = async (f, swing = '') => {
+  const shoot = async (f) => {
     await send('Runtime.evaluate', { expression: painted, awaitPromise: true })
     const { data } = await send('Page.captureScreenshot', { format: 'png', clip })
-    const name = `f${String(f).padStart(3, '0')}${swing}.png`
+    const name = `f${String(f).padStart(3, '0')}.png`
     writeFileSync(join(OUT, name), Buffer.from(data, 'base64'))
     shots.push({ file: name, frame: f })
   }
-  // The largest gap (same rule as src/data/replay.ts worstMoment): always shot, and shot again while the camera swings up.
+  // Show the same replay side by side, overlaid and finally from above at the largest gap.
   const delay = Object.keys(ep.sim_by_delay).at(-1)
   let peak = 0, gap = 0
   ep.real_deg.forEach((r, f) => r.forEach((v, j) => { const g = Math.abs(ep.sim_by_delay[delay].deg[f][j] - v); if (g > gap) [peak, gap] = [f, g] }))
   const wanted = [...new Set([...Array.from({ length: Math.ceil(N / STEP) }, (_, i) => i * STEP), peak, N - 1])].sort((a, b) => a - b)
   for (const f of wanted) {
+    const view = f < peak / 2 ? 'split' : f < peak * .85 ? 'overlay' : 'top'
+    await js(`document.querySelector('#view-${view}').click()`)
     await js(`(() => { const i = document.querySelector('#hero-cursor'); Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(i, ${f}); i.dispatchEvent(new Event('input', { bubbles: true })) })()`)
     await until(`frame ${f}`, async () => (await frameNow()) === f)
-    if (f !== peak) { await shoot(f); continue }
-    for (const t = Date.now(), k = { n: 0 }; Date.now() - t < 1400; k.n++) await shoot(f, String.fromCharCode(97 + k.n))
+    await until(view, () => js(`document.querySelector('#view-${view}').getAttribute('aria-pressed') === 'true'`))
+    await shoot(f)
   }
   writeFileSync(join(OUT, 'frames.json'), JSON.stringify({ episode: ep.episode, episode_frames: N, fps: ep.fps, step: STEP, peak, width: clip.width, height: clip.height, shots }, null, 1))
   console.log(`${shots.length} PNG frames (every ${STEP}th of ${N}, the largest gap at ${peak}) in ${OUT}, ${clip.width} x ${clip.height} px`)
